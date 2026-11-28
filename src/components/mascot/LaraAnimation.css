@@ -1,0 +1,389 @@
+/* LARA ANIMATION */
+
+.lara-animation {
+  --lara-primary: #075b75;
+  --lara-primary-dark: #063a4a;
+  --lara-accent: #d9b47c;
+  --lara-cream: #fff4e2;
+  --lara-coral: #f17a50;
+  --lara-ink: #183b45;
+
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+/* ANIMATION STAGE */
+
+.lara-animation__stage {
+  position: relative;
+  display: grid;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  perspective: 1000px;
+
+  --lara-tilt-x: 0deg;
+  --lara-tilt-y: 0deg;
+}
+
+.lara-animation__art {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  transform-style: preserve-3d;
+  transition: transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+
+.lara-animation__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* POINTER INTERACTION */
+
+.lara-animation__stage.is-interactive .lara-animation__art {
+  transform:
+    rotateX(var(--lara-tilt-y))
+    rotateY(var(--lara-tilt-x));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lara-animation__stage.is-interactive {
+    cursor: default;
+  }
+
+  .lara-animation__stage.is-interactive:hover .lara-animation__art {
+    transition-duration: 180ms;
+  }
+}
+
+/* FLOATING ANIMATION */
+
+.lara-animation__stage.is-playing .lara-animation__art {
+  animation: lara-floating 3.5s ease-in-out infinite;
+}
+
+.lara-animation__stage.is-paused .lara-animation__art {
+  animation-play-state: paused;
+}
+
+@keyframes lara-floating {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -7px;
+  }
+}
+
+/* LOADING STATE */
+
+.lara-animation__status {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--lara-primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.lara-animation__status::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  margin-right: 10px;
+  border: 2px solid rgb(7 91 117 / 15%);
+  border-top-color: var(--lara-primary);
+  border-radius: 50%;
+  animation: lara-loading 700ms linear infinite;
+}
+
+.lara-animation__status--error {
+  padding: 1.5rem;
+  color: #b45335;
+  text-align: center;
+}
+
+.lara-animation__status--error::before {
+  display: none;
+}
+
+@keyframes lara-loading {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* PLAYBACK CONTROLS */
+
+.lara-animation__controls {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px auto 0;
+  padding: 10px 14px;
+
+  background: rgb(255 244 226 / 94%);
+  border: 1px solid rgb(137 83 47 / 12%);
+  border-radius: 999px;
+  box-shadow:
+    0 8px 24px rgb(6 58 74 / 8%),
+    inset 0 1px 0 rgb(255 255 255 / 80%);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.lara-animation__buttons {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.lara-animation__control-button {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+
+  color: var(--lara-primary);
+  background: transparent;
+  border: 1px solid rgb(7 91 117 / 15%);
+  border-radius: 50%;
+
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease,
+    border-color 180ms ease;
+}
+
+.lara-animation__control-button:hover:not(:disabled) {
+  color: white;
+  background: var(--lara-primary);
+  border-color: var(--lara-primary);
+  transform: translateY(-2px);
+}
+
+.lara-animation__control-button:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.lara-animation__control-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.lara-animation__control-button--primary {
+  color: white;
+  background: var(--lara-primary);
+  border-color: var(--lara-primary);
+}
+
+/* TIMELINE */
+
+.lara-animation__timeline {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 100px;
+}
+
+.lara-animation__scrubber {
+  width: clamp(75px, 12vw, 145px);
+  height: 5px;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: linear-gradient(
+    to right,
+    var(--lara-primary) 0%,
+    var(--lara-primary) var(--lara-progress),
+    rgb(7 91 117 / 15%) var(--lara-progress),
+    rgb(7 91 117 / 15%) 100%
+  );
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+.lara-animation__scrubber::-webkit-slider-thumb {
+  width: 13px;
+  height: 13px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--lara-cream);
+  border: 3px solid var(--lara-primary);
+  border-radius: 50%;
+  box-shadow: 0 2px 5px rgb(6 58 74 / 15%);
+  transition: transform 150ms ease;
+}
+
+.lara-animation__scrubber::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  background: var(--lara-cream);
+  border: 3px solid var(--lara-primary);
+  border-radius: 50%;
+  box-shadow: 0 2px 5px rgb(6 58 74 / 15%);
+  transition: transform 150ms ease;
+}
+
+.lara-animation__scrubber::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.lara-animation__frame-count {
+  min-width: 38px;
+  color: var(--lara-ink);
+  font-family: monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* SPEED CONTROL */
+
+.lara-animation__speed-control {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.lara-animation__speed-control select {
+  min-width: 55px;
+  padding: 7px 8px;
+
+  color: var(--lara-primary-dark);
+  background: transparent;
+  border: 1px solid rgb(7 91 117 / 15%);
+  border-radius: 999px;
+
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 180ms ease;
+}
+
+.lara-animation__speed-control select:hover {
+  border-color: var(--lara-primary);
+}
+
+.lara-animation__speed-control select:focus-visible,
+.lara-animation__control-button:focus-visible,
+.lara-animation__scrubber:focus-visible {
+  outline: 2px solid var(--lara-coral);
+  outline-offset: 4px;
+}
+
+/* RESPONSIVE TABLET */
+
+@media (max-width: 768px) {
+  .lara-animation__controls {
+    gap: 10px;
+    padding: 9px 12px;
+  }
+
+  .lara-animation__control-button {
+    width: 34px;
+    height: 34px;
+  }
+
+  .lara-animation__scrubber {
+    width: clamp(65px, 15vw, 110px);
+  }
+}
+
+/* RESPONSIVE MOBILE */
+
+@media (max-width: 480px) {
+  .lara-animation {
+    width: 100%;
+  }
+
+  .lara-animation__stage {
+    aspect-ratio: 1 / 1;
+  }
+
+  .lara-animation__controls {
+    gap: 8px;
+    margin-top: 4px;
+    padding: 7px 9px;
+  }
+
+  .lara-animation__buttons {
+    gap: 5px;
+  }
+
+  .lara-animation__control-button {
+    width: 32px;
+    height: 32px;
+  }
+
+  .lara-animation__timeline {
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .lara-animation__scrubber {
+    width: clamp(55px, 18vw, 85px);
+  }
+
+  .lara-animation__frame-count {
+    min-width: 32px;
+    font-size: 0.65rem;
+  }
+
+  .lara-animation__speed-control select {
+    min-width: 48px;
+    padding: 6px;
+    font-size: 0.7rem;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .lara-animation *,
+  .lara-animation *::before,
+  .lara-animation *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .lara-animation__art {
+    transform: none !important;
+    translate: none !important;
+  }
+}
