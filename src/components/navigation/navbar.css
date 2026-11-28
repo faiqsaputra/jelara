@@ -1,0 +1,374 @@
+/* Desktop navbar */
+
+.jj-desktop-header {
+  position: fixed;
+  inset: 16px 0 auto;
+  z-index: 100;
+  display: none;
+  width: 100%;
+  padding-inline: 24px;
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .jj-desktop-header {
+    display: block;
+  }
+}
+
+.jj-desktop-pill {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  max-width: 1320px;
+  height: 76px;
+  margin-inline: auto;
+  padding: 0 16px 0 22px;
+  overflow: hidden;
+  border: 1px solid rgba(217, 180, 124, 0.55);
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.94);
+  box-shadow:
+    0 12px 36px rgba(6, 58, 74, 0.15),
+    0 3px 10px rgba(6, 58, 74, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  pointer-events: auto;
+}
+
+/* Ornamen latar */
+
+.jj-nav-surface {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      ellipse at 10% 0%,
+      rgba(117, 217, 232, 0.19),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 90% 100%,
+      rgba(217, 180, 124, 0.16),
+      transparent 38%
+    ),
+    linear-gradient(
+      110deg,
+      #fffdf8 0%,
+      #fff8ed 50%,
+      #fffdf8 100%
+    );
+}
+
+.jj-nav-ornament {
+  position: absolute;
+  top: 0;
+  right: 150px;
+  z-index: -1;
+  width: 300px;
+  height: 100%;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+/* Logo resmi */
+
+.jj-nav-logo {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  outline: none;
+}
+
+.jj-nav-logo:focus-visible {
+  border-radius: 8px;
+  outline: 2px solid #075b75;
+  outline-offset: 4px;
+}
+
+/* Area navigasi */
+
+.jj-nav-links {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.jj-nav-item {
+  position: relative;
+  isolation: isolate;
+  flex-shrink: 0;
+}
+
+/* Jelly hover */
+
+.jj-nav-jelly {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border: 1px solid rgba(217, 180, 124, 0.6);
+  border-radius: 999px;
+  background:
+    radial-gradient(
+      circle at 28% 10%,
+      rgba(255, 255, 255, 0.96),
+      transparent 42%
+    ),
+    linear-gradient(
+      145deg,
+      #fff1d9 0%,
+      #f5e7ca 55%,
+      #eee0c0 100%
+    );
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 4px rgba(137, 83, 47, 0.08),
+    0 3px 9px rgba(137, 83, 47, 0.1);
+  pointer-events: none;
+}
+
+.jj-nav-jelly::before {
+  position: absolute;
+  top: 3px;
+  left: 20%;
+  width: 35%;
+  height: 5px;
+  content: "";
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  filter: blur(2px);
+}
+
+.jj-nav-jelly::after {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  width: 4px;
+  height: 4px;
+  content: "";
+  border-radius: 50%;
+  background: rgba(7, 91, 117, 0.22);
+}
+
+/* Teks menu */
+
+.jj-nav-link {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  height: 43px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 13px;
+  border-radius: 999px;
+  color: #31545a;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition:
+    color 220ms ease,
+    transform 220ms ease;
+  outline: none;
+}
+
+.jj-nav-link:hover,
+.jj-nav-link-active {
+  color: #075b75;
+}
+
+.jj-nav-link:focus-visible {
+  outline: 2px solid #075b75;
+  outline-offset: 3px;
+}
+
+/* Penanda halaman aktif */
+
+.jj-nav-active-dot {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #c18a55;
+  box-shadow: 0 0 0 3px rgba(217, 180, 124, 0.19);
+  transform: translateX(-50%);
+}
+
+/* Buih hover */
+
+.jj-nav-bubbles {
+  position: absolute;
+  top: -5px;
+  left: 0;
+  z-index: 4;
+  width: 100%;
+  height: 16px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.jj-nav-bubbles span {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border: 1px solid rgba(193, 138, 85, 0.3);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  animation: jj-nav-bubble 1.2s ease-out infinite;
+}
+
+.jj-nav-bubbles span:nth-child(1) {
+  margin-left: -17px;
+  width: 4px;
+  height: 4px;
+}
+
+.jj-nav-bubbles span:nth-child(2) {
+  margin-left: -4px;
+  animation-delay: 180ms;
+}
+
+.jj-nav-bubbles span:nth-child(3) {
+  margin-left: 10px;
+  width: 3px;
+  height: 3px;
+  animation-delay: 360ms;
+}
+
+.jj-nav-bubbles span:nth-child(4) {
+  margin-left: 21px;
+  width: 4px;
+  height: 4px;
+  animation-delay: 540ms;
+}
+
+/* CTA */
+
+.jj-nav-cta {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex: 0 0 auto;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 19px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: linear-gradient(
+    145deg,
+    #f58b63 0%,
+    #f17a50 55%,
+    #e86b48 100%
+  );
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 900;
+  white-space: nowrap;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -2px 0 rgba(137, 65, 44, 0.18),
+    0 3px 0 rgba(137, 83, 47, 0.25),
+    0 6px 13px rgba(137, 83, 47, 0.13);
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    filter 220ms ease;
+}
+
+.jj-nav-cta:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 5px 0 rgba(137, 83, 47, 0.25),
+    0 9px 16px rgba(137, 83, 47, 0.18);
+}
+
+.jj-nav-cta:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 rgba(137, 83, 47, 0.25);
+}
+
+/* Animasi gelembung */
+
+@keyframes jj-nav-bubble {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 5px, 0) scale(0.5);
+  }
+
+  30% {
+    opacity: 0.8;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(3px, -22px, 0) scale(1.25);
+  }
+}
+
+/* Responsive desktop */
+
+@media (max-width: 1150px) and (min-width: 1024px) {
+  .jj-desktop-pill {
+    gap: 10px;
+    padding-inline: 14px;
+  }
+
+  .jj-nav-logo img {
+    width: 135px;
+  }
+
+  .jj-nav-links {
+    gap: 0;
+  }
+
+  .jj-nav-link {
+    padding-inline: 8px;
+    font-size: 10px;
+  }
+
+  .jj-nav-cta {
+    padding-inline: 12px;
+    font-size: 10px;
+  }
+}
+
+/* Aksesibilitas */
+
+@media (prefers-reduced-motion: reduce) {
+  .jj-nav-bubbles span {
+    display: none;
+    animation: none;
+  }
+
+  .jj-nav-link,
+  .jj-nav-cta {
+    transition: none;
+  }
+}

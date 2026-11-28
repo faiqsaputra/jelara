@@ -1,0 +1,78 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Nunito+Sans:wght@400;500;600;700;800&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Bricolage Grotesque", sans-serif;
+  --font-body: "Nunito Sans", sans-serif;
+
+  --color-ocean-950: #063A4A;
+  --color-ocean-900: #075B75;
+  --color-ocean-700: #078FB5;
+  --color-ocean-500: #20B8D5;
+  --color-aqua-300: #75D9E8;
+  --color-sky-100: #C5F0F5;
+
+  --color-teak-700: #89532F;
+  --color-wood-400: #C18A55;
+
+  --color-tropical-500: #59A96A;
+  --color-coral-500: #F17A50;
+
+  --color-cream: #FFF4E2;
+  --color-ink: #183B45;
+}
+
+:root {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-cream);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--color-ocean-500);
+  color: white;
+}
+
+#root {
+  min-height: 100vh;
+}

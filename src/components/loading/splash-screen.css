@@ -1,0 +1,733 @@
+/* =========================================
+   JELAJAH JEPARA
+   CINEMATIC UNDERWATER EXPERIENCE
+========================================= */
+
+/* =========================================
+   01. SVG FOUNDATION
+========================================= */
+
+.splash-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: pan-y;
+  isolation: isolate;
+}
+
+/* =========================================
+   02. PARALLAX DEPTH SYSTEM
+========================================= */
+
+.splash-art__parallax-back,
+.splash-art__parallax-mid,
+.splash-art__parallax-figures,
+.splash-art__parallax-front {
+  will-change: transform;
+  transition:
+    transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.splash-art__parallax-back {
+  transform: translate3d(
+    var(--parallax-back-x, 0px),
+    var(--parallax-back-y, 0px),
+    0
+  );
+}
+
+.splash-art__parallax-mid {
+  transform: translate3d(
+    var(--parallax-mid-x, 0px),
+    var(--parallax-mid-y, 0px),
+    0
+  );
+}
+
+.splash-art__parallax-figures {
+  transform: translate3d(
+    var(--parallax-mid-x, 0px),
+    var(--parallax-mid-y, 0px),
+    0
+  );
+}
+
+.splash-art__parallax-front {
+  transform: translate3d(
+    var(--parallax-front-x, 0px),
+    var(--parallax-front-y, 0px),
+    0
+  );
+}
+
+/* =========================================
+   03. UNDERWATER LIGHTING
+========================================= */
+
+.splash-art__rays {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: underwater-rays 14s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.splash-art__water-surface {
+  animation: water-caustics 12s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.splash-art__distant-reef {
+  animation: distant-reef-drift 11s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.splash-art__light-shimmer {
+  animation: light-refraction 7s ease-in-out infinite alternate;
+}
+
+.splash-art__water-surface path:nth-child(1) {
+  animation: surface-wave 9s ease-in-out infinite alternate;
+}
+
+.splash-art__water-surface path:nth-child(2) {
+  animation: surface-wave 12s ease-in-out infinite alternate-reverse;
+}
+
+.splash-art__water-surface path:nth-child(3) {
+  animation: surface-wave 15s ease-in-out infinite alternate;
+}
+
+/* =========================================
+   04. CARVED GATE DETAILS
+========================================= */
+
+.splash-art__gate {
+  filter:
+    drop-shadow(0 12px 15px rgba(1, 36, 47, 0.2))
+    drop-shadow(0 3px 4px rgba(0, 15, 25, 0.15));
+}
+
+.splash-art__gate-motion {
+  animation: gate-illumination 9s ease-in-out infinite;
+}
+
+.splash-art__arch {
+  filter: drop-shadow(0 15px 20px rgba(0, 25, 35, 0.22));
+}
+
+.splash-art__arch-ornament {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ornament-radiance 7s ease-in-out infinite;
+  will-change: opacity, filter;
+}
+
+.splash-art__carving-lines {
+  stroke-dasharray: 12 5 2 5;
+  animation: carving-trace 24s linear infinite;
+}
+
+.splash-art__carving-lines path:nth-child(odd) {
+  animation: carving-highlight 5s ease-in-out infinite alternate;
+}
+
+/* =========================================
+   05. BRONZE STATUES
+========================================= */
+
+.splash-art__statue-motion {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: bronze-reflection 9s ease-in-out infinite alternate;
+  will-change: filter;
+}
+
+.splash-art__statue-motion::after {
+  content: none;
+}
+
+.splash-art__statue-motion--left {
+  animation-delay: -2s;
+}
+
+.splash-art__statue-motion--right {
+  animation-delay: -4s;
+}
+
+.splash-art__statue-motion--center {
+  animation-duration: 11s;
+}
+
+.splash-art__crown {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bronze-highlight 7s ease-in-out infinite;
+}
+
+.splash-art__body-ornament {
+  animation: ornament-radiance 6s ease-in-out infinite;
+}
+
+.splash-art__pedestal {
+  filter:
+    drop-shadow(0 12px 18px rgba(0, 35, 43, 0.25))
+    drop-shadow(0 3px 5px rgba(0, 20, 30, 0.15));
+}
+
+/* Pose-specific detailing */
+
+.splash-art__pose-archer,
+.splash-art__pose-warrior,
+.splash-art__pose-scholar {
+  filter: brightness(1);
+}
+
+.splash-art__pose-archer {
+  animation: statue-detail-light 8s ease-in-out infinite;
+}
+
+.splash-art__pose-warrior {
+  animation: statue-detail-light 9s ease-in-out infinite;
+}
+
+.splash-art__pose-scholar {
+  animation: statue-detail-light 10s ease-in-out infinite;
+}
+
+/* =========================================
+   06. FISH MOVEMENT
+========================================= */
+
+.splash-art__fish-motion {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fish-gliding 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+.splash-art__fish-motion:nth-of-type(2) {
+  animation-duration: 11s;
+  animation-delay: -3s;
+}
+
+.splash-art__fish-motion:nth-of-type(3) {
+  animation-duration: 8s;
+  animation-delay: -5s;
+}
+
+/* =========================================
+   07. BUBBLE PHYSICS
+========================================= */
+
+.splash-art__bubble {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bubble-floating 7s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.splash-art__bubble--two {
+  animation-delay: -2s;
+}
+
+.splash-art__bubble--three {
+  animation-delay: -4s;
+}
+
+.splash-art__bubble--four {
+  animation-delay: -1.5s;
+}
+
+.splash-art__bubble--five {
+  animation-delay: -5s;
+}
+
+/* =========================================
+   08. CORAL AND SEAWEED
+========================================= */
+
+.splash-art__coral {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: coral-current 8s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.splash-art__coral-small {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: coral-current 10s ease-in-out infinite alternate-reverse;
+}
+
+.splash-art__plant-motion {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: seaweed-current 6s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* =========================================
+   09. TITLE TYPOGRAPHY
+========================================= */
+
+.splash-title {
+  color: #fff1d9;
+
+  transform: perspective(1000px) rotateX(3deg);
+  transform-style: preserve-3d;
+
+  text-shadow:
+    0 1px 0 #e7cfac,
+    0 2px 0 #c8a77e,
+    0 3px 0 #a17d5b,
+    0 5px 0 #805d43,
+    0 9px 18px rgba(0, 28, 41, 0.32),
+    0 18px 35px rgba(0, 28, 41, 0.2);
+
+  -webkit-text-stroke: 0.4px rgba(255, 255, 255, 0.35);
+}
+
+.splash-title__accent {
+  background: linear-gradient(
+    180deg,
+    #e3ffff 0%,
+    #a5f2ed 25%,
+    #62d5d7 55%,
+    #269bad 82%,
+    #12677f 100%
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  filter:
+    drop-shadow(0 2px 0 #167d91)
+    drop-shadow(0 5px 0 #0b586f)
+    drop-shadow(0 12px 12px rgba(0, 25, 38, 0.3));
+}
+
+/* =========================================
+   10. IDENTITY EMBLEM
+========================================= */
+
+.splash-emblem {
+  position: relative;
+  isolation: isolate;
+
+  border: 1px solid rgba(226, 190, 140, 0.4);
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 239, 207, 0.15),
+    rgba(10, 71, 88, 0.5)
+  );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -3px 8px rgba(0, 30, 42, 0.18),
+    0 7px 22px rgba(0, 20, 30, 0.2);
+
+  backdrop-filter: blur(12px);
+}
+
+.splash-emblem::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: -1;
+  border-radius: inherit;
+  border: 1px solid rgba(191, 245, 231, 0.1);
+  opacity: 0;
+  animation: emblem-radiance 5s ease-in-out infinite;
+}
+
+.splash-tagline {
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.15),
+    0 3px 12px rgba(0, 25, 35, 0.4);
+}
+
+/* =========================================
+   11. LOADING PARTICLES
+========================================= */
+
+@keyframes screen-bubble {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.7);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.6;
+  }
+
+  85% {
+    opacity: 0.45;
+  }
+
+  100% {
+    transform: translate3d(25px, -110svh, 0) scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* =========================================
+   12. KEYFRAMES
+========================================= */
+
+@keyframes underwater-rays {
+  0% {
+    transform: rotate(-3deg) scaleX(0.95);
+    opacity: 0.14;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
+
+  100% {
+    transform: rotate(3deg) scaleX(1.05);
+    opacity: 0.2;
+  }
+}
+
+@keyframes water-caustics {
+  0% {
+    transform: translate3d(-8px, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(7px, -3px, 0);
+  }
+
+  100% {
+    transform: translate3d(12px, 2px, 0);
+  }
+}
+
+@keyframes surface-wave {
+  0% {
+    translate: -8px 0;
+  }
+
+  100% {
+    translate: 12px 3px;
+  }
+}
+
+@keyframes distant-reef-drift {
+  0% {
+    translate: 0 0;
+  }
+
+  100% {
+    translate: 0 -7px;
+  }
+}
+
+@keyframes light-refraction {
+  0% {
+    opacity: 0.15;
+  }
+
+  40% {
+    opacity: 0.38;
+  }
+
+  70% {
+    opacity: 0.2;
+  }
+
+  100% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes gate-illumination {
+  0%,
+  100% {
+    opacity: 0.95;
+    filter: brightness(1);
+  }
+
+  50% {
+    opacity: 1;
+    filter: brightness(1.08);
+  }
+}
+
+@keyframes ornament-radiance {
+  0%,
+  100% {
+    opacity: 0.78;
+    filter: drop-shadow(0 0 0 rgba(255, 222, 164, 0));
+  }
+
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px rgba(255, 222, 164, 0.45));
+  }
+}
+
+@keyframes carving-highlight {
+  0% {
+    opacity: 0.7;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes carving-trace {
+  to {
+    stroke-dashoffset: -240;
+  }
+}
+
+@keyframes bronze-reflection {
+  0% {
+    filter: brightness(0.96) contrast(1);
+  }
+
+  50% {
+    filter: brightness(1.07) contrast(1.03);
+  }
+
+  100% {
+    filter: brightness(0.99) contrast(1);
+  }
+}
+
+@keyframes bronze-highlight {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+
+  50% {
+    filter: brightness(1.2) drop-shadow(0 0 5px rgba(255, 224, 173, 0.35));
+  }
+}
+
+@keyframes statue-detail-light {
+  0%,
+  100% {
+    filter: brightness(0.98);
+  }
+
+  50% {
+    filter: brightness(1.05);
+  }
+}
+
+@keyframes fish-gliding {
+  0%,
+  100% {
+    transform: translate3d(-8px, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(12px, -4px, 0);
+  }
+}
+
+@keyframes bubble-floating {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.9);
+    opacity: 0.45;
+  }
+
+  50% {
+    transform: translate3d(7px, -25px, 0) scale(1.12);
+    opacity: 0.9;
+  }
+}
+
+@keyframes coral-current {
+  0% {
+    transform: rotate(-1deg) translateY(0);
+  }
+
+  100% {
+    transform: rotate(1.5deg) translateY(-3px);
+  }
+}
+
+@keyframes seaweed-current {
+  0% {
+    transform: rotate(-4deg) scaleY(0.98);
+  }
+
+  100% {
+    transform: rotate(4deg) scaleY(1.02);
+  }
+}
+
+@keyframes emblem-radiance {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   13. RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+  .splash-art__parallax-back,
+  .splash-art__parallax-mid,
+  .splash-art__parallax-figures,
+  .splash-art__parallax-front {
+    transition: none;
+    transform: none;
+    will-change: auto;
+  }
+
+  .splash-art__gate {
+    filter: drop-shadow(0 7px 12px rgba(1, 36, 47, 0.2));
+  }
+
+  .splash-art__statue-motion {
+    animation-duration: 11s;
+  }
+
+  .splash-art__rays {
+    animation-duration: 18s;
+  }
+
+  .splash-art__fish-motion {
+    animation-duration: 12s;
+  }
+
+  .splash-title {
+    transform: perspective(700px) rotateX(2deg);
+    letter-spacing: -0.085em;
+  }
+
+  .splash-title__accent {
+    filter:
+      drop-shadow(0 2px 0 #167d91)
+      drop-shadow(0 5px 8px rgba(0, 25, 38, 0.35));
+  }
+}
+
+@media (max-width: 380px) {
+  .splash-title {
+    letter-spacing: -0.09em;
+  }
+}
+
+/* =========================================
+   14. TOUCH DEVICE OPTIMIZATION
+========================================= */
+
+@media (hover: none) and (pointer: coarse) {
+  .splash-art__parallax-back,
+  .splash-art__parallax-mid,
+  .splash-art__parallax-figures,
+  .splash-art__parallax-front {
+    transition: none;
+    will-change: auto;
+  }
+}
+
+/* =========================================
+   15. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-art *,
+  .splash-art *::before,
+  .splash-art *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .splash-art__parallax-back,
+  .splash-art__parallax-mid,
+  .splash-art__parallax-figures,
+  .splash-art__parallax-front {
+    transform: none !important;
+    will-change: auto;
+  }
+}
+
+/* =========================================
+   MOBILE PORTRAIT EXPERIENCE
+========================================= */
+
+.splash-art-mobile {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+@media (max-width: 767px) {
+  .splash-art-mobile {
+    display: block;
+    object-fit: contain;
+  }
+
+  .splash-art-mobile .splash-art__parallax-back,
+  .splash-art-mobile .splash-art__parallax-mid,
+  .splash-art-mobile .splash-art__parallax-figures,
+  .splash-art-mobile .splash-art__parallax-front {
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+
+  .splash-art-mobile .splash-art__gate {
+    filter: drop-shadow(0 8px 12px rgba(1, 36, 47, 0.22));
+  }
+
+  .splash-art-mobile .splash-art__statue-motion {
+    animation-duration: 11s;
+  }
+
+  .splash-art-mobile .splash-art__coral {
+    animation-duration: 9s;
+  }
+
+  .splash-art-mobile .splash-art__plant-motion {
+    animation-duration: 7s;
+  }
+
+  .splash-art-mobile .splash-art__rays {
+    animation-duration: 18s;
+  }
+}
+
+@media (max-width: 380px) {
+  .splash-art-mobile {
+    overflow: hidden;
+  }
+}
+
+@media (max-height: 700px) and (max-width: 767px) {
+  .splash-art-mobile {
+    opacity: 0.9;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-art-mobile *,
+  .splash-art-mobile *::before,
+  .splash-art-mobile *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
