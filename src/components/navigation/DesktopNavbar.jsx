@@ -5,12 +5,10 @@ import { ArrowUpRight } from "lucide-react";
 import { isNavActive } from "./navigation-data";
 
 const DESKTOP_LINKS = [
-  { id: "beranda", label: "Beranda", path: "/" },
-  { id: "jelajah", label: "Jelajah", path: "/jelajah" },
-  { id: "ukir", label: "Seni Ukir", path: "/ukir" },
-  { id: "budaya", label: "Seni & Budaya", path: "/budaya" },
-  { id: "kuliner", label: "Kuliner", path: "/kuliner" },
-  { id: "peta", label: "Peta Jepara", path: "/peta" },
+  { id: "beranda", label: "Beranda", path: "/#beranda" },
+  { id: "jelajah", label: "Jelajah", path: "/#jelajah" },
+  { id: "warisan", label: "Warisan Jepara", path: "/#warisan" },
+  { id: "jejak", label: "Jejak Jepara", path: "/#jejak" },
 ];
 
 function CarvedOrnament() {

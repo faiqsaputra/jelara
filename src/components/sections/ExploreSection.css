@@ -1,0 +1,628 @@
+/* =========================================
+   JELAJAH JEPARA ADVENTURE BOARD
+========================================= */
+
+.jj-adventure {
+  --jj-ocean-dark: #063a4a;
+  --jj-ocean: #075b75;
+  --jj-aqua: #75d9e8;
+  --jj-gold: #f2c879;
+  --jj-wood: #9b683c;
+  --jj-cream: #fff4dd;
+
+  background:
+    radial-gradient(circle at 12% 20%, rgba(117,217,232,.24), transparent 28%),
+    radial-gradient(circle at 88% 80%, rgba(242,200,121,.18), transparent 25%),
+    #075b75;
+}
+
+/* MAP */
+
+.jj-adventure__map {
+  position: absolute;
+  z-index: 0;
+  inset: 9px;
+  overflow: hidden;
+  background: #075b75;
+  border-radius: 26px;
+}
+
+.jj-adventure__map .leaflet-container {
+  width: 100%;
+  height: 100%;
+  background: #075b75;
+  font-family: "Nunito Sans", sans-serif;
+}
+
+.jj-adventure__map .leaflet-tile-pane {
+  filter: saturate(1.14) contrast(1.06) brightness(.93);
+}
+
+.jj-adventure__map .leaflet-control-attribution {
+  position: absolute;
+  right: 0;
+  bottom: 180px;
+  max-width: 270px;
+  margin: 0;
+  padding: 5px 9px;
+  color: rgba(255,255,255,.8);
+  background: rgba(3,43,54,.76);
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 9px 0 0 9px;
+  font-size: 8px;
+  line-height: 1.5;
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+
+.jj-adventure__map .leaflet-control-attribution a {
+  color: #f2c879;
+}
+
+.jj-adventure__map .leaflet-control-attribution a:hover {
+  color: #fff;
+}
+
+/* COLOR GRADING */
+
+.jj-adventure__map-grade {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3,42,53,.58) 0%,
+      rgba(3,42,53,.23) 23%,
+      transparent 53%,
+      rgba(3,42,53,.17) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(3,42,53,.24) 0%,
+      transparent 27%,
+      transparent 59%,
+      rgba(3,42,53,.32) 100%
+    );
+}
+
+/* WOODEN BOARD FRAME */
+
+.jj-adventure__wood-frame {
+  border: 8px solid #8e5a34;
+  box-shadow:
+    inset 0 0 0 2px rgba(255,228,174,.7),
+    inset 0 0 0 5px rgba(72,41,24,.35),
+    0 0 0 2px #e4bd7b,
+    0 14px 36px rgba(0,20,30,.24);
+}
+
+.jj-adventure__wood-frame::before {
+  position: absolute;
+  inset: 3px;
+  content: "";
+  border: 1px solid rgba(255,236,195,.6);
+  border-radius: 20px;
+}
+
+.jj-adventure__wood-frame::after {
+  position: absolute;
+  inset: -8px;
+  content: "";
+  border-radius: 30px;
+  background:
+    repeating-linear-gradient(
+      165deg,
+      transparent 0,
+      transparent 15px,
+      rgba(255,231,184,.08) 16px,
+      transparent 18px
+    );
+  pointer-events: none;
+}
+
+.jj-adventure__wood-frame {
+  animation: jj-board-frame-enter 900ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+/* INTRO PANEL */
+
+.jj-adventure__intro {
+  animation: jj-board-intro-enter 850ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+.jj-adventure__intro h2 {
+  text-wrap: balance;
+}
+
+/* PROPERTY CARD */
+
+.jj-property-card {
+  isolation: isolate;
+  transform-origin: 80% 20%;
+  animation: jj-property-enter 700ms cubic-bezier(.18,.8,.2,1) both;
+  transition:
+    transform 350ms cubic-bezier(.2,.8,.2,1),
+    box-shadow 350ms ease;
+}
+
+.jj-property-card:hover {
+  transform: translateY(-4px) rotateY(-1deg);
+  box-shadow:
+    0 30px 65px rgba(0,20,30,.35),
+    0 0 0 1px rgba(255,255,255,.3);
+}
+
+.jj-property-card__grain {
+  z-index: -1;
+  opacity: .2;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 5px,
+      rgba(148,102,54,.1) 6px,
+      transparent 8px
+    ),
+    linear-gradient(145deg, #fff9e9, #f5e7c9);
+}
+
+.jj-property-card__grain::before {
+  position: absolute;
+  top: 0;
+  right: 18%;
+  width: 120px;
+  height: 2px;
+  content: "";
+  background: linear-gradient(90deg, transparent, #bd9255, transparent);
+}
+
+.jj-property-card__photo img {
+  transform: scale(1);
+  backface-visibility: hidden;
+}
+
+.jj-property-card__photo img:hover {
+  transform: scale(1.08);
+}
+
+.jj-property-card__photo img.is-broken {
+  display: none;
+}
+
+.jj-property-card__photo:has(img.is-broken) {
+  background:
+    radial-gradient(circle at 70% 20%, rgba(255,255,255,.45), transparent 25%),
+    linear-gradient(135deg, #7ccbc5, #237a89 55%, #075b75);
+}
+
+.jj-property-card__notch {
+  position: absolute;
+  z-index: 20;
+  top: 48%;
+  width: 29px;
+  height: 29px;
+  background: #075b75;
+  border: 6px solid #d7bd8b;
+  border-radius: 50%;
+}
+
+.jj-property-card__notch--left {
+  left: -20px;
+}
+
+.jj-property-card__notch--right {
+  right: -20px;
+}
+
+/* LEAFLET GAME ROUTES */
+
+.jj-map-route {
+  stroke-dasharray: 3 14;
+  animation: jj-route-flow 22s linear infinite;
+  filter: drop-shadow(0 2px 2px rgba(3,35,45,.25));
+}
+
+.jj-map-route-highlight {
+  stroke-dasharray: 4 13;
+  animation: jj-route-flow 15s linear infinite reverse;
+}
+
+@keyframes jj-route-flow {
+  to {
+    stroke-dashoffset: -300;
+  }
+}
+
+/* DESTINATION MARKERS */
+
+.jj-map-marker-host {
+  background: transparent;
+  border: 0;
+}
+
+.jj-map-marker {
+  position: relative;
+  display: grid;
+  width: 46px;
+  height: 52px;
+  place-items: center;
+  cursor: pointer;
+  transform: translateY(0);
+  transition: transform 250ms ease;
+}
+
+.jj-map-marker__body {
+  position: relative;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  color: #075b75;
+  background: linear-gradient(145deg, #fffdf3, #e9dfc7);
+  border: 3px solid white;
+  border-radius: 12px 12px 12px 4px;
+  box-shadow:
+    0 5px 13px rgba(0,25,35,.33),
+    inset 0 1px 3px rgba(255,255,255,.9);
+  transform: rotate(-45deg);
+  transition:
+    background 250ms ease,
+    box-shadow 250ms ease,
+    color 250ms ease;
+}
+
+.jj-map-marker__number {
+  display: block;
+  font-size: 9px;
+  font-weight: 1000;
+  transform: rotate(45deg);
+}
+
+.jj-map-marker:hover {
+  z-index: 10;
+  transform: translateY(-5px) scale(1.1);
+}
+
+.jj-map-marker.is-active {
+  z-index: 20;
+  animation: jj-marker-bob 2.6s ease-in-out infinite;
+}
+
+.jj-map-marker.is-active .jj-map-marker__body {
+  color: white;
+  background: linear-gradient(145deg, #1aa3bd, #075b75);
+  box-shadow:
+    0 0 0 5px rgba(255,255,255,.4),
+    0 0 0 11px rgba(117,217,232,.2),
+    0 8px 20px rgba(0,20,30,.4);
+}
+
+.jj-map-marker.is-active .jj-map-marker__body::after {
+  position: absolute;
+  inset: -11px;
+  content: "";
+  border: 1px solid rgba(255,255,255,.85);
+  border-radius: 15px 15px 15px 5px;
+  animation: jj-marker-pulse 1.8s ease-out infinite;
+}
+
+.jj-map-tooltip {
+  padding: 7px 10px !important;
+  color: white !important;
+  background: rgba(6,58,74,.94) !important;
+  border: 1px solid rgba(255,255,255,.3) !important;
+  border-radius: 9px !important;
+  box-shadow: 0 5px 14px rgba(0,20,30,.25) !important;
+  font-family: "Nunito Sans", sans-serif !important;
+  font-size: 9px !important;
+  font-weight: 900 !important;
+}
+
+.jj-map-tooltip::before {
+  border-top-color: rgba(6,58,74,.94) !important;
+}
+
+/* DESTINATION DECK */
+
+.jj-adventure__deck {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(242,200,121,.7) transparent;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-inline: contain;
+}
+
+.jj-adventure__deck-card {
+  scroll-snap-align: start;
+}
+
+.jj-adventure__deck-card img.is-broken {
+  display: none;
+}
+
+.jj-adventure__deck-card:has(img.is-broken) > span:first-child {
+  background: linear-gradient(135deg, #7ccbc5, #075b75);
+}
+
+.jj-adventure__filters {
+  scrollbar-width: none;
+}
+
+.jj-adventure__filters::-webkit-scrollbar {
+  display: none;
+}
+
+/* SEA FOAM */
+
+.jj-adventure__foam {
+  height: 130px;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(
+    0deg,
+    rgba(72,181,187,.18),
+    rgba(72,181,187,.06) 45%,
+    transparent
+  );
+}
+
+.jj-adventure__foam::before,
+.jj-adventure__foam::after {
+  position: absolute;
+  left: -10%;
+  width: 120%;
+  height: 40px;
+  content: "";
+  border-top: 2px solid rgba(224,252,246,.4);
+  border-radius: 50%;
+}
+
+.jj-adventure__foam::before {
+  bottom: 14px;
+  animation: jj-foam-wave 9s ease-in-out infinite alternate;
+}
+
+.jj-adventure__foam::after {
+  bottom: 4px;
+  border-color: rgba(224,252,246,.2);
+  animation: jj-foam-wave 12s ease-in-out infinite alternate-reverse;
+}
+
+.jj-adventure__foam-bubble {
+  position: absolute;
+  bottom: -20px;
+  left: var(--bubble-left);
+  width: var(--bubble-size);
+  height: var(--bubble-size);
+  background: rgba(238,255,250,.75);
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 50%;
+  box-shadow:
+    inset -2px -2px 3px rgba(7,91,117,.18),
+    0 0 8px rgba(255,255,255,.25);
+  animation: jj-sea-bubble var(--bubble-duration) ease-in var(--bubble-delay) infinite;
+}
+
+/* ENTRY / EXIT ANIMATIONS */
+
+@keyframes jj-board-frame-enter {
+  from {
+    opacity: 0;
+    transform: scale(.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes jj-board-intro-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(-35px,18px,0);
+    filter: blur(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0,0,0);
+    filter: blur(0);
+  }
+}
+
+@keyframes jj-property-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(24px,18px,0) rotateY(-8deg) scale(.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0,0,0) rotateY(0) scale(1);
+  }
+}
+
+@keyframes jj-marker-bob {
+  0%, 100% {
+    margin-top: 0;
+  }
+
+  50% {
+    margin-top: -5px;
+  }
+}
+
+@keyframes jj-marker-pulse {
+  0% {
+    opacity: .9;
+    transform: scale(.72);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+@keyframes jj-sea-bubble {
+  0% {
+    opacity: 0;
+    transform: translate3d(0,0,0) scale(.65);
+  }
+
+  15% {
+    opacity: .8;
+  }
+
+  85% {
+    opacity: .45;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(13px,-145px,0) scale(1.25);
+  }
+}
+
+@keyframes jj-foam-wave {
+  from {
+    transform: translateX(-2%) rotate(-1deg);
+  }
+
+  to {
+    transform: translateX(2%) rotate(1deg);
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) and (min-width: 768px) {
+  .jj-adventure__intro {
+    width: 32vw;
+  }
+
+  .jj-adventure__property-wrap {
+    width: min(315px, 33vw);
+  }
+
+  .jj-property-card__photo {
+    aspect-ratio: 16 / 8;
+  }
+
+  .jj-property-card .text-\[11px\] {
+    font-size: 10px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+  .jj-adventure {
+    height: auto;
+    min-height: 1450px;
+  }
+
+  .jj-adventure__map {
+    inset: 8px;
+    border-radius: 21px;
+  }
+
+  .jj-adventure__map-grade {
+    background:
+      linear-gradient(180deg, rgba(3,42,53,.48), rgba(3,42,53,.05) 38%, rgba(3,42,53,.28));
+  }
+
+  .jj-adventure__wood-frame {
+    border-width: 5px;
+    border-radius: 24px;
+  }
+
+  .jj-adventure__content {
+    height: auto;
+    min-height: 1450px;
+    gap: 18px;
+    padding: 7.5rem 1rem 1rem;
+  }
+
+  .jj-adventure__content > div:first-child {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .jj-adventure__intro {
+    width: 100%;
+    max-width: 520px;
+    margin-top: 0;
+  }
+
+  .jj-adventure__intro h2 {
+    font-size: clamp(2.7rem, 11vw, 4rem);
+  }
+
+  .jj-adventure__property-wrap {
+    width: min(100%, 470px);
+    margin-inline: auto;
+  }
+
+  .jj-adventure__property-wrap > .mt-3 {
+    margin-top: 9px;
+  }
+
+  .jj-property-card__photo {
+    aspect-ratio: 16 / 8;
+  }
+
+  .jj-adventure__dock {
+    position: relative;
+    margin-top: auto;
+  }
+
+  .jj-adventure__map-controls {
+    position: absolute !important;
+    top: 43%;
+    right: 12px;
+    bottom: auto !important;
+    left: auto !important;
+  }
+
+  .jj-adventure__foam {
+    height: 90px;
+  }
+
+  .jj-adventure__map .leaflet-control-attribution {
+    bottom: 8px;
+    max-width: 180px;
+    font-size: 7px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 420px) {
+  .jj-adventure__content {
+    padding-inline: 13px;
+  }
+
+  .jj-property-card {
+    border-width: 5px;
+  }
+
+  .jj-adventure__dock > div {
+    padding: 10px;
+  }
+
+  .jj-adventure__deck-card {
+    min-width: 160px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .jj-adventure *,
+  .jj-adventure *::before,
+  .jj-adventure *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

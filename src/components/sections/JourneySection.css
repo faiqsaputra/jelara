@@ -1,0 +1,527 @@
+/* =========================================
+   JELAJAH JEPARA - JOURNEY SECTION
+========================================= */
+
+.jj-journey {
+  --journey-ocean: #063a4a;
+  --journey-teal: #075b75;
+  --journey-aqua: #75d9e8;
+  --journey-gold: #f2c879;
+
+  isolation: isolate;
+  background: #063a4a;
+}
+
+/* BACKGROUND */
+
+.jj-journey__background {
+  background:
+    radial-gradient(ellipse at 14% 17%, rgba(32,184,213,.3), transparent 34%),
+    radial-gradient(ellipse at 88% 40%, rgba(117,217,232,.17), transparent 32%),
+    radial-gradient(ellipse at 53% 100%, rgba(193,138,85,.17), transparent 37%),
+    linear-gradient(135deg, #063a4a 0%, #075b75 49%, #063a4a 100%);
+}
+
+.jj-journey__texture {
+  opacity: .2;
+  background-image:
+    radial-gradient(rgba(255,255,255,.48) .8px, transparent .8px),
+    linear-gradient(115deg, transparent 45%, rgba(255,255,255,.05) 50%, transparent 55%);
+  background-position: 0 0, center;
+  background-size: 27px 27px, 100% 100%;
+  mask-image: linear-gradient(180deg, transparent, black 12%, black 88%, transparent);
+}
+
+.jj-journey__orb {
+  position: absolute;
+  z-index: -5;
+  width: 350px;
+  aspect-ratio: 1;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 50%;
+  background: rgba(117,217,232,.045);
+  pointer-events: none;
+  animation: jj-journey-orbit 14s ease-in-out infinite alternate;
+}
+
+.jj-journey__orb::before,
+.jj-journey__orb::after {
+  position: absolute;
+  inset: 25px;
+  content: "";
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: inherit;
+}
+
+.jj-journey__orb::after {
+  inset: 54px;
+  border-color: rgba(242,200,121,.17);
+}
+
+.jj-journey__orb--one {
+  top: 10%;
+  left: -220px;
+}
+
+.jj-journey__orb--two {
+  right: -230px;
+  bottom: 5%;
+  width: 450px;
+  background: rgba(242,200,121,.045);
+  animation-delay: -6s;
+}
+
+/* BUBBLES */
+
+.jj-journey__bubble {
+  position: absolute;
+  bottom: -20px;
+  left: var(--bubble-x);
+  width: var(--bubble-size);
+  height: var(--bubble-size);
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 50%;
+  background: rgba(255,255,255,.22);
+  box-shadow: inset -2px -2px 4px rgba(0,0,0,.12);
+  animation: jj-journey-bubble var(--bubble-duration) linear var(--bubble-delay) infinite;
+}
+
+/* HEADER */
+
+.jj-journey__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 14px;
+  color: #f2d49c;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.1);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .16em;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.jj-journey__eyebrow svg {
+  color: var(--journey-aqua);
+}
+
+.jj-journey__heading-accent {
+  background: linear-gradient(100deg, #75d9e8 0%, #9ee6d4 60%, #f2c879 110%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* JOURNEY CHOICES */
+
+.jj-journey__choice {
+  isolation: isolate;
+  min-width: 0;
+  backdrop-filter: blur(17px);
+  -webkit-backdrop-filter: blur(17px);
+  transform-style: preserve-3d;
+}
+
+.jj-journey__choice::before {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  content: "";
+  background: linear-gradient(135deg, rgba(255,255,255,.1), transparent 55%);
+  opacity: .6;
+}
+
+.jj-journey__choice-glow {
+  position: absolute;
+  z-index: -1;
+  right: -50px;
+  bottom: -80px;
+  width: 185px;
+  height: 185px;
+  background: var(--journey-accent);
+  border-radius: 50%;
+  filter: blur(75px);
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+.jj-journey__choice:hover .jj-journey__choice-glow,
+.jj-journey__choice.is-active .jj-journey__choice-glow {
+  opacity: .18;
+}
+
+.jj-journey__choice-icon {
+  display: grid;
+  width: 47px;
+  height: 47px;
+  place-items: center;
+  color: var(--journey-accent);
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 15px;
+  transition:
+    transform 350ms ease,
+    color 350ms ease,
+    background 350ms ease,
+    box-shadow 350ms ease;
+}
+
+.jj-journey__choice:hover .jj-journey__choice-icon,
+.jj-journey__choice-icon.is-active {
+  color: var(--journey-accent);
+  background: rgba(255,255,255,.17);
+  box-shadow: 0 7px 20px rgba(0,0,0,.12);
+  transform: rotate(-7deg) scale(1.08);
+}
+
+.jj-journey__choice-arrow {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  color: white;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 50%;
+  transition:
+    transform 300ms ease,
+    background 300ms ease,
+    color 300ms ease;
+}
+
+.jj-journey__choice-arrow.is-active,
+.jj-journey__choice:hover .jj-journey__choice-arrow {
+  color: var(--journey-ocean);
+  background: var(--journey-accent);
+  transform: rotate(45deg);
+}
+
+/* FEATURE PANEL */
+
+.jj-journey__feature {
+  isolation: isolate;
+}
+
+.jj-journey__feature::before {
+  position: absolute;
+  top: 0;
+  left: 12%;
+  width: 180px;
+  height: 1px;
+  content: "";
+  background: linear-gradient(90deg, transparent, rgba(242,200,121,.9), transparent);
+}
+
+.jj-journey__feature-orb {
+  position: absolute;
+  z-index: -1;
+  top: -170px;
+  right: -80px;
+  width: 400px;
+  height: 400px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 50%;
+  background: rgba(117,217,232,.055);
+  pointer-events: none;
+}
+
+.jj-journey__feature-orb::before,
+.jj-journey__feature-orb::after {
+  position: absolute;
+  inset: 25px;
+  content: "";
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: inherit;
+}
+
+.jj-journey__feature-orb::after {
+  inset: 55px;
+  border-color: rgba(242,200,121,.18);
+}
+
+.jj-journey__feature-content {
+  animation: jj-journey-content-enter 650ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+/* JOURNEY TIMELINE */
+
+.jj-journey__timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.jj-journey__stop {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 39px minmax(0, 1fr);
+  gap: 12px;
+  animation: jj-journey-stop-enter 550ms cubic-bezier(.2,.8,.2,1) both;
+  animation-delay: var(--stop-delay);
+}
+
+.jj-journey__stop-marker {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.jj-journey__stop-marker > span {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: 33px;
+  height: 33px;
+  flex-shrink: 0;
+  place-items: center;
+  color: #063a4a;
+  background: #f2c879;
+  border: 3px solid rgba(255,255,255,.58);
+  border-radius: 50%;
+  box-shadow: 0 3px 12px rgba(0,0,0,.15);
+  font-size: 8px;
+  font-weight: 1000;
+  transition:
+    transform 300ms ease,
+    background 300ms ease;
+}
+
+.jj-journey__stop:hover .jj-journey__stop-marker > span {
+  background: #a5e2dc;
+  transform: scale(1.12);
+}
+
+.jj-journey__stop-marker > i {
+  display: block;
+  width: 2px;
+  min-height: 32px;
+  flex: 1;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,.5) 0,
+    rgba(255,255,255,.5) 3px,
+    transparent 3px,
+    transparent 7px
+  );
+}
+
+.jj-journey__stop-card {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 9px;
+  padding: 11px 13px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 15px;
+  background: rgba(255,255,255,.055);
+  transition:
+    border-color 250ms ease,
+    background 250ms ease,
+    transform 250ms ease;
+}
+
+.jj-journey__stop-card:hover {
+  border-color: rgba(255,255,255,.27);
+  background: rgba(255,255,255,.11);
+  transform: translateX(5px);
+}
+
+.jj-journey__stop-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 11px;
+}
+
+/* CLOSING */
+
+.jj-journey__closing {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(117,217,232,.11), transparent 52%),
+    rgba(3,45,58,.7);
+}
+
+.jj-journey__closing::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 210px;
+  height: 1px;
+  content: "";
+  background: linear-gradient(90deg, transparent, #f2c879, transparent);
+  transform: translateX(-50%);
+}
+
+.jj-journey__closing-accent {
+  background: linear-gradient(100deg, #75d9e8, #f2c879);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.jj-journey__closing-ornament {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  width: 170px;
+  height: 170px;
+  border: 1px solid rgba(242,200,121,.17);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.jj-journey__closing-ornament::before,
+.jj-journey__closing-ornament::after {
+  position: absolute;
+  inset: 17px;
+  content: "";
+  border: 1px solid rgba(242,200,121,.15);
+  border-radius: inherit;
+}
+
+.jj-journey__closing-ornament::after {
+  inset: 35px;
+}
+
+.jj-journey__closing-ornament--left {
+  left: -80px;
+}
+
+.jj-journey__closing-ornament--right {
+  right: -80px;
+}
+
+.jj-journey__conservation-note {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 250ms ease, background 250ms ease;
+}
+
+.jj-journey__conservation-note::after {
+  position: absolute;
+  z-index: -1;
+  top: -35px;
+  right: -25px;
+  width: 110px;
+  height: 110px;
+  content: "";
+  border: 1px solid rgba(242, 200, 121, 0.18);
+  border-radius: 50%;
+  box-shadow: 0 0 0 12px rgba(242, 200, 121, 0.04), 0 0 0 25px rgba(242, 200, 121, 0.025);
+}
+
+.jj-journey__conservation-note:hover {
+  transform: translateY(-3px);
+  background-color: rgba(242, 200, 121, 0.13);
+}
+
+/* ANIMATIONS */
+
+@keyframes jj-journey-content-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 17px, 0);
+    filter: blur(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+@keyframes jj-journey-stop-enter {
+  from {
+    opacity: 0;
+    transform: translateX(13px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes jj-journey-orbit {
+  from {
+    transform: translate3d(-10px, 0, 0) scale(.96);
+  }
+
+  to {
+    transform: translate3d(14px, -19px, 0) scale(1.04);
+  }
+}
+
+@keyframes jj-journey-bubble {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(.7);
+  }
+
+  15% {
+    opacity: .65;
+  }
+
+  85% {
+    opacity: .3;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(12px, -230px, 0) scale(1.2);
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 767px) {
+  .jj-journey {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .jj-journey__stop-card {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .jj-journey__closing-ornament {
+    width: 110px;
+    height: 110px;
+  }
+
+  .jj-journey__closing-ornament--left {
+    left: -85px;
+  }
+
+  .jj-journey__closing-ornament--right {
+    right: -85px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jj-journey *,
+  .jj-journey *::before,
+  .jj-journey *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

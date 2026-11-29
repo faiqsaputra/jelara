@@ -108,10 +108,7 @@ export default function HeroSection() {
         <div className="jj-hero__main">
           {/* LEFT: BRAND STORY */}
           <div className="jj-hero__intro">
-            <div className="jj-hero__eyebrow">
-              <Compass size={15} />
-              <span>SELAMAT DATANG DI BUMI KARTINI</span>
-            </div>
+            
 
             <p className="jj-hero__pretitle">Sebuah perjalanan untuk mengenal lebih dekat.</p>
 
@@ -122,7 +119,7 @@ export default function HeroSection() {
 
             <div className="jj-hero__tagline">
               <span className="jj-hero__tagline-line" />
-              <p>Jejak Terukir, Alam Bercerita.</p>
+              <p>Terus Karyo, Tataning Bumi.</p>
             </div>
 
             <p className="jj-hero__description">

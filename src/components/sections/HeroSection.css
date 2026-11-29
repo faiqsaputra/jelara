@@ -1127,3 +1127,52 @@
     transform: none;
   }
 }
+
+/* FULLSCREEN HERO */
+
+.jj-hero {
+  width: 100%;
+  min-height: 100svh;
+  margin: 0;
+  padding-top: clamp(6.5rem, 11vh, 8.5rem);
+  padding-bottom: 1.5rem;
+}
+
+.jj-hero__inner {
+  width: 100%;
+  max-width: 1580px;
+  margin-inline: auto;
+}
+
+@media (min-width: 1201px) {
+  .jj-hero__main {
+    min-height: clamp(350px, 45vh, 470px);
+  }
+
+  .jj-hero__mascot-area {
+    min-height: clamp(350px, 45vh, 420px);
+  }
+
+  .jj-hero__discoveries {
+    margin-top: 12px;
+  }
+
+  .jj-hero__discoveries-heading {
+    margin-bottom: 9px;
+  }
+
+  .jj-hero__photo-card {
+    height: clamp(88px, 10vh, 118px);
+  }
+
+  .jj-hero__scroll {
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 767px) {
+  .jj-hero {
+    min-height: 100svh;
+    padding-top: 7rem;
+  }
+}
