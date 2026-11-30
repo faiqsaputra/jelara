@@ -26,6 +26,7 @@ Fokus utama website adalah **Kabupaten Jepara, Provinsi Jawa Tengah**, termasuk 
 | **Warisan Jepara** | Cerita seni, kerajinan, tradisi, dan peninggalan budaya. |
 | **Jejak Jepara** | Kumpulan cerita tematik tentang alam, kriya, dan tradisi. |
 | **Komunitas** | Ruang percakapan berdasarkan topik, seperti perjalanan, tanya warga, kuliner, kriya, serta tradisi. |
+| **Kuis Buday** | Culture Quest dibuat sebagai petualangan berbasis misi dengan cerita dan tantangan bercabang, bukan kumpulan soal pilihan ganda biasa.
 
 Informasi destinasi, akses, harga, jam operasional, dan agenda dapat berubah. Pengunjung tetap perlu memeriksa informasi terbaru dari pengelola atau instansi terkait sebelum melakukan perjalanan.
 

@@ -616,13 +616,9 @@ export default function JourneySection() {
               <span>↗</span>
             </Link>
 
-            <button
-              type="button"
-              onClick={scrollToTop}
-              className="jj-journey__back-button"
-            >
-              ↑ KEMBALI KE AWAL
-            </button>
+            <Link to="/culture-quest" className="jj-journey__back-button">
+              ↑ JELAJAHI KUIS BUDAYA
+            </Link>
           </div>
         </section>
 
