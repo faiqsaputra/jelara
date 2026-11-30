@@ -922,3 +922,9 @@
     transform: none;
   }
 }
+
+.jj-mobile-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}

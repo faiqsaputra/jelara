@@ -14,6 +14,8 @@ import {
   Menu,
   X,
 } from "lucide-react";
+
+import SearchTrigger from "../search/SearchTrigger";
 import "./navbar-mobile.css";
 
 const MOBILE_TABS = [
@@ -106,6 +108,10 @@ function getHashSection(hash) {
   return SECTION_IDS.includes(sectionId) ? sectionId : null;
 }
 
+function openGlobalSearch() {
+  window.dispatchEvent(new Event("jj:open-search"));
+}
+
 function MobileHeader({ reducedMotion, communityActive }) {
   return (
     <motion.header
@@ -123,17 +129,28 @@ function MobileHeader({ reducedMotion, communityActive }) {
         aria-label="Jelajah Jepara, kembali ke beranda"
         className="jj-mobile-top-logo"
       >
-        <img src="/images/logo.svg" alt="Jelajah Jepara" draggable="false" />
+        <img
+          src="/images/logo.svg"
+          alt="Jelajah Jepara"
+          draggable="false"
+        />
       </Link>
 
-      <Link
-        to="/komunitas"
-        aria-current={communityActive ? "page" : undefined}
-        className={`jj-mobile-start-button ${communityActive ? "is-active" : ""}`}
-      >
-        <span>Join Komunitas</span>
-        <ArrowUpRight size={15} />
-      </Link>
+      <div className="jj-mobile-header-actions">
+        <SearchTrigger
+          onClick={openGlobalSearch}
+          variant="mobile"
+        />
+
+        <Link
+          to="/komunitas"
+          aria-current={communityActive ? "page" : undefined}
+          className={`jj-mobile-start-button ${communityActive ? "is-active" : ""}`}
+        >
+          <span>Join Komunitas</span>
+          <ArrowUpRight size={15} />
+        </Link>
+      </div>
     </motion.header>
   );
 }
@@ -356,12 +373,9 @@ export default function MobileNavbar() {
 
       SECTION_IDS.forEach((id) => {
         const element = document.getElementById(id);
-
         if (!element) return;
 
-        const rect = element.getBoundingClientRect();
-
-        if (rect.top <= activationLine) {
+        if (element.getBoundingClientRect().top <= activationLine) {
           currentSection = id;
         }
       });
@@ -374,7 +388,9 @@ export default function MobileNavbar() {
         currentSection = SECTION_IDS[SECTION_IDS.length - 1];
       }
 
-      setActiveSection(currentSection);
+      setActiveSection((previous) =>
+        previous === currentSection ? previous : currentSection
+      );
     };
 
     const scheduleUpdate = () => {
