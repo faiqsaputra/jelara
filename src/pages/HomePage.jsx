@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import HeroSection from "../components/sections/HeroSection";
 import AboutJeparaSection from "../components/sections/AboutJeparaSection";
 import ExploreSection from "../components/sections/ExploreSection";
+import CulinaryGallery from "../components/sections/CulinaryGallery";
 import HeritageSection from "../components/sections/HeritageSection";
 import JourneySection from "../components/sections/JourneySection";
 
@@ -138,6 +139,10 @@ export default function HomePage() {
         <ExploreSection />
       </div>
 
+      <div id="kuliner" className="scroll-mt-24">
+        <CulinaryGallery />
+      </div>
+      
       <div id="warisan" className="scroll-mt-24">
         <HeritageSection />
       </div>

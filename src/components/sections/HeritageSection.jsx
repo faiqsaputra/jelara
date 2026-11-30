@@ -15,7 +15,6 @@ import {
   RotateCcw,
   Shirt,
   Ship,
-  Sparkles,
 } from "lucide-react";
 
 import {
@@ -115,6 +114,11 @@ export default function HeritageSection() {
       id="cerita"
       className="jj-heritage relative isolate overflow-hidden scroll-mt-20 px-5 pt-20 pb-[190px] sm:px-8 sm:pt-24 md:pb-[280px] lg:px-12 lg:pt-28"
     >
+      <div className="jj-heritage__culinary-transition" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" preserveAspectRatio="none">
+          <path fill="#FFF4E2" d="M0,96L80,85.3C160,75,320,53,480,85.3C640,117,800,203,960,202.7C1120,203,1280,117,1360,74.7L1440,32L1440,0L1360,0C1280,0,1120,0,960,0C800,0,640,0,480,0C320,0,160,0,80,0L0,0Z" />
+        </svg>
+      </div>
       <div className="jj-heritage__background pointer-events-none absolute inset-0 -z-20" />
       <div className="jj-heritage__grain pointer-events-none absolute inset-0 -z-10" />
 
