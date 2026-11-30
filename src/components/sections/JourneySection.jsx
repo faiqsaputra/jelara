@@ -1,570 +1,647 @@
-import { useState } from "react";
-import {
-  ArrowRight,
-  ArrowUp,
-  ArrowUpRight,
-  Bird,
-  CakeSlice,
-  Check,
-  Coffee,
-  Compass,
-  Cookie,
-  CookingPot,
-  Fish,
-  Hammer,
-  Leaf,
-  MapPin,
-  Palette,
-  ShieldAlert,
-  Sparkles,
-  Soup,
-  TreePine,
-  Utensils,
-  Waves,
-  Wheat,
-} from "lucide-react";
+import { useLayoutEffect, useRef, useState } from "react";
+import { Link } from "react-router";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+import { JOURNEY_THEMES } from "../../data/journeyData";
 import "./JourneySection.css";
 
-const journeys = [
-  {
-    id: "hayati",
-    number: "01",
-    label: "FLORA, FAUNA & CONSERVATION",
-    title: "Jejak Hayati",
-    subtitle: "Mengenal kekayaan alam Jepara dan kehidupan yang perlu dijaga.",
-    description:
-      "Karimunjawa menyimpan beragam ekosistem, mulai dari hutan tropis, mangrove, hutan pantai, hingga terumbu karang. Di dalamnya hidup berbagai flora dan fauna khas. Namun, perubahan iklim dan aktivitas manusia menghadirkan tantangan bagi keberlangsungan habitat tersebut.",
-    icon: Leaf,
-    color: "#8ED09A",
-    stops: [
-      {
-        name: "Dewadaru & Kalimosodo",
-        detail: "Flora khas hutan tropis Karimunjawa",
-        icon: TreePine,
-      },
-      {
-        name: "Hutan Mangrove Kemujan",
-        detail: "Rhizophora, Sonneratia, dan Bruguiera",
-        icon: TreePine,
-      },
-      {
-        name: "Vegetasi Hutan Pantai",
-        detail: "Cemara laut, ketapang, setigi, dan pandan",
-        icon: Leaf,
-      },
-      {
-        name: "Elang Laut Dada Putih",
-        detail: "Salah satu burung yang hidup di kawasan Karimunjawa",
-        icon: Bird,
-      },
-      {
-        name: "Penyu Laut",
-        detail: "Penyu sisik, penyu hijau, dan penyu lekang",
-        icon: Fish,
-      },
-      {
-        name: "Terumbu Karang & Ikan",
-        detail: "Habitat karang dan ratusan spesies ikan karang",
-        icon: Waves,
-      },
-      {
-        name: "Ancaman Habitat",
-        detail: "Perubahan iklim, aktivitas manusia, dan kerusakan ekosistem",
-        icon: ShieldAlert,
-      },
-    ],
-    summary: "7 CATATAN KEHATI",
-    fact:
-      "Keanekaragaman alam Jepara bukan hanya untuk dinikmati, tetapi juga perlu dijaga keberlangsungannya.",
-    note: {
-      title: "Apa yang mengancam ekosistemnya?",
-      description:
-        "Perubahan iklim dan aktivitas manusia menjadi tekanan bagi ekosistem Karimunjawa. Laporan KLHK juga mendokumentasikan kerusakan fisik terumbu karang yang diduga berkaitan dengan praktik perikanan tidak ramah lingkungan dan penggunaan jangkar wisata. Pengurangan sampah, perlindungan mangrove, serta pemulihan terumbu karang menjadi bagian penting upaya konservasi.",
-    },
-    noteLabel: "ANCAMAN & UPAYA KONSERVASI",
-  },
-  {
-    id: "kriya",
-    number: "02",
-    label: "ART & CRAFT JOURNEY",
-    title: "Jejak Kriya",
-    subtitle: "Dari tangan para perajin, lahir karya yang mendunia.",
-    description:
-      "Jelajahi kreativitas masyarakat melalui ukiran kayu dan kain tenun. Setiap detail menyimpan keterampilan yang diwariskan lintas generasi. Karya-karya ini bukan hanya produk kerajinan, tetapi juga bagian dari identitas masyarakat Jepara.",
-    icon: Hammer,
-    color: "#E9B56F",
-    stops: [
-      {
-        name: "Sentra Ukir Mulyoharjo",
-        detail: "Seni pahat dan patung kayu",
-        icon: Hammer,
-      },
-      {
-        name: "Desa Tenun Troso",
-        detail: "Tradisi kain tenun",
-        icon: Palette,
-      },
-    ],
-    summary: "2 PUSAT KRIYA",
-    fact:
-      "Setiap karya menyimpan keterampilan, kreativitas, dan identitas masyarakat Jepara.",
-  },
-  {
-    id: "kuliner",
-    number: "03",
-    label: "LOCAL CULINARY JOURNEY",
-    title: "Jejak Kuliner",
-    subtitle: "Menyusuri rasa dan tradisi dari dapur khas Jepara.",
-    description:
-      "Dari hidangan ikan berkuah rempah hingga jajanan tradisional yang kenyal dan minuman penghangat tubuh. Kuliner Jepara menghadirkan perpaduan bahan lokal, kekayaan laut, dan resep yang terus dikenal lintas generasi.",
-    icon: CookingPot,
-    color: "#F0A77D",
-    stops: [
-      {
-        name: "Pindang Serani",
-        detail: "Olahan ikan dengan kuah rempah bercita rasa segar",
-        icon: Soup,
-      },
-      {
-        name: "Horok-Horok",
-        detail: "Olahan pati bertekstur kenyal berbentuk butiran",
-        icon: Wheat,
-      },
-      {
-        name: "Moto Belong",
-        detail: "Singkong parut dengan isian pisang",
-        icon: Cookie,
-      },
-      {
-        name: "Adon-Adon Coro",
-        detail: "Minuman jahe, gula merah, santan, dan rempah",
-        icon: Coffee,
-      },
-      {
-        name: "Cetot",
-        detail: "Kue basah khas Jepara bertekstur kenyal",
-        icon: CakeSlice,
-      },
-      {
-        name: "Lontong Krubyuk",
-        detail: "Lontong dengan kuah kaldu dan pelengkap",
-        icon: CookingPot,
-      },
-      {
-        name: "Bontosan",
-        detail: "Camilan olahan ikan tenggiri khas Jepara",
-        icon: Fish,
-      },
-    ],
-    summary: "7 RASA KHAS JEPARA",
-    fact:
-      "Setiap hidangan membawa cerita tentang bahan lokal, kehidupan pesisir, dan kebiasaan makan masyarakat Jepara.",
-  },
-];
+gsap.registerPlugin(ScrollTrigger);
+
+const THEME_CODES = {
+  hayati: "BIO",
+  kriya: "CRAFT",
+  tradisi: "CULTURE",
+};
+
+const TOTAL_RECORDS = JOURNEY_THEMES.reduce(
+  (total, theme) => total + theme.records.length,
+  0,
+);
+
+const getCompletedCount = (records, completedRecords) =>
+  records.filter((record) => completedRecords.includes(record.id)).length;
 
 export default function JourneySection() {
-  const [activeId, setActiveId] = useState("hayati");
+  const sectionRef = useRef(null);
+  const reducedMotion = Boolean(useReducedMotion());
 
-  const active = journeys.find((journey) => journey.id === activeId) ?? journeys[0];
-  const ActiveIcon = active.icon;
+  const [activeThemeId, setActiveThemeId] = useState("hayati");
+  const [activeRecordIndex, setActiveRecordIndex] = useState(0);
+  const [readRecords, setReadRecords] = useState([]);
+  const [pledges, setPledges] = useState({});
+  const [failedImages, setFailedImages] = useState({});
 
-  const scrollToExplore = () => {
-    document.getElementById("jelajah")?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
+  const activeTheme =
+    JOURNEY_THEMES.find((theme) => theme.id === activeThemeId) ??
+    JOURNEY_THEMES[0];
+
+  const activeRecord = activeTheme.records[activeRecordIndex];
+  const activePledges = pledges[activeRecord.id] ?? [];
+
+  const totalDiscovered = readRecords.length;
+  const globalProgress = TOTAL_RECORDS
+    ? (totalDiscovered / TOTAL_RECORDS) * 100
+    : 0;
+
+  const themeProgress = getCompletedCount(activeTheme.records, readRecords);
+  const actionCount = activeRecord.actions?.length ?? 0;
+  const pledgeProgress = actionCount
+    ? (activePledges.length / actionCount) * 100
+    : 0;
+
+  const isRead = readRecords.includes(activeRecord.id);
+  const recordCount = activeTheme.records.length;
+  const recordCountLabel = String(recordCount).padStart(2, "0");
+
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+
+    if (!section || reducedMotion) return undefined;
+
+    const context = gsap.context(() => {
+      const parallaxElements = section.querySelectorAll(
+        "[data-journey-parallax]",
+      );
+
+      parallaxElements.forEach((element) => {
+        const depth = Number(element.dataset.journeyParallax) || 1;
+
+        gsap.to(element, {
+          yPercent: depth * -16,
+          ease: "none",
+          scrollTrigger: {
+            trigger: section,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 1.2,
+          },
+        });
+      });
+
+      const book = section.querySelector(".jj-journey__book");
+
+      if (book) {
+        gsap.fromTo(
+          book,
+          {
+            y: 45,
+            rotateX: 2,
+            transformPerspective: 1500,
+          },
+          {
+            y: 0,
+            rotateX: 0,
+            ease: "none",
+            scrollTrigger: {
+              trigger: book,
+              start: "top 92%",
+              end: "top 35%",
+              scrub: 1,
+            },
+          },
+        );
+      }
+
+      const progressLine = section.querySelector(
+        ".jj-journey__intro-line",
+      );
+
+      if (progressLine) {
+        gsap.fromTo(
+          progressLine,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            transformOrigin: "left center",
+            ease: "none",
+            scrollTrigger: {
+              trigger: progressLine,
+              start: "top 90%",
+              end: "top 60%",
+              scrub: 0.8,
+            },
+          },
+        );
+      }
+    }, section);
+
+    const refreshTimer = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 400);
+
+    return () => {
+      window.clearTimeout(refreshTimer);
+      context.revert();
+    };
+  }, [reducedMotion]);
+
+  const selectTheme = (themeId) => {
+    setActiveThemeId(themeId);
+    setActiveRecordIndex(0);
+  };
+
+  const changeRecord = (index) => {
+    if (index < 0 || index >= recordCount) return;
+
+    setActiveRecordIndex(index);
+  };
+
+  const changePage = (direction) => {
+    changeRecord(activeRecordIndex + direction);
+  };
+
+  const markAsRead = () => {
+    setReadRecords((current) =>
+      current.includes(activeRecord.id)
+        ? current
+        : [...current, activeRecord.id],
+    );
+  };
+
+  const togglePledge = (action) => {
+    setPledges((current) => {
+      const currentActions = current[activeRecord.id] ?? [];
+      const selected = currentActions.includes(action);
+
+      return {
+        ...current,
+        [activeRecord.id]: selected
+          ? currentActions.filter((item) => item !== action)
+          : [...currentActions, action],
+      };
     });
+  };
+
+  const handleImageError = () => {
+    setFailedImages((current) => ({
+      ...current,
+      [activeRecord.id]: true,
+    }));
   };
 
   const scrollToTop = () => {
     document.getElementById("beranda")?.scrollIntoView({
-      behavior: "smooth",
+      behavior: reducedMotion ? "auto" : "smooth",
       block: "start",
     });
   };
 
   return (
     <section
+      ref={sectionRef}
       id="perjalanan"
-      className="jj-journey relative isolate overflow-hidden px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
+      className="jj-journey relative isolate overflow-hidden px-5 py-16 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
     >
-      <div className="jj-journey__background absolute inset-0 -z-20" />
-      <div className="jj-journey__texture pointer-events-none absolute inset-0 -z-10" />
+      <div className="jj-journey__background absolute inset-0 -z-30" />
 
-      <div className="jj-journey__orb jj-journey__orb--one" />
-      <div className="jj-journey__orb jj-journey__orb--two" />
-
-      <div
-        className="jj-journey__bubbles pointer-events-none absolute inset-0 -z-10"
-        aria-hidden="true"
-      >
-        {Array.from({ length: 14 }, (_, index) => (
-          <span
-            key={index}
-            className="jj-journey__bubble"
-            style={{
-              "--bubble-x": `${(index * 19 + 5) % 100}%`,
-              "--bubble-delay": `${(index % 6) * 0.9}s`,
-              "--bubble-duration": `${6 + (index % 4)}s`,
-              "--bubble-size": `${5 + (index % 4) * 3}px`,
-            }}
-          />
-        ))}
-      </div>
-
-      <div className="relative mx-auto max-w-[1480px]">
-        {/* INTRO */}
-        <header
-          data-scroll-reveal
-          className="mb-11 grid gap-7 lg:grid-cols-[1fr_.65fr] lg:items-end"
-        >
+      <div className="relative mx-auto max-w-[1380px]">
+        <header data-scroll-reveal className="jj-journey__intro">
           <div>
-            <div className="jj-journey__eyebrow">
-              <Compass size={15} />
-              <span>04 / YOUR JOURNEY CONTINUES</span>
-            </div>
+            <span className="jj-journey__section-number">
+              04 / PRESERVING OUR HERITAGE
+            </span>
 
-            <h2 className="mt-6 max-w-3xl font-heading text-4xl font-black leading-[0.98] tracking-[-0.065em] text-white sm:text-5xl lg:text-7xl">
-              Perjalananmu,
+            <h2 className="mt-5 max-w-4xl font-heading text-4xl font-black leading-[0.98] tracking-[-0.065em] text-white sm:text-5xl lg:text-7xl">
+              Kekayaan yang diwariskan,
               <span className="block text-[#F4CA7D]">
-                caramu bercerita.
+                tanggung jawab untuk dijaga.
               </span>
             </h2>
+
+            <div className="jj-journey__intro-line" />
           </div>
 
-          <div className="max-w-md lg:justify-self-end">
-            <p className="text-sm leading-7 text-white/75 sm:text-base">
-              Tidak ada satu cara untuk mengenal Jepara. Temukan kekayaan
-              alamnya, karya para perajin, hingga cita rasa kuliner khas
-              yang membentuk kehidupan masyarakatnya.
+          <div className="jj-journey__intro-aside">
+            <span>SEBUAH CATATAN TENTANG JEPARA</span>
+
+            <p>
+              Ada alam yang menghadapi tekanan, keterampilan yang kehilangan
+              penerus, dan tradisi yang semakin jarang dipentaskan. Kenali
+              cerita di balik kekayaan Jepara dan temukan cara sederhana
+              untuk ikut menjaganya.
             </p>
 
-            <div className="mt-5 flex items-center gap-3 text-[10px] font-extrabold text-[#F2D49C]">
-              <span className="grid h-9 w-9 place-items-center rounded-full border border-white/20 bg-white/10">
-                <MapPin size={15} />
-              </span>
-              <span>Temukan perjalanan yang paling menarik bagimu.</span>
+            <div>
+              <span>{TOTAL_RECORDS} BERKAS DOKUMENTASI</span>
+              <span>{JOURNEY_THEMES.length} TEMA PELESTARIAN</span>
             </div>
           </div>
         </header>
 
-        {/* JOURNEY SELECTOR */}
-        <div data-scroll-reveal className="grid gap-3 md:grid-cols-3">
-          {journeys.map((journey) => {
-            const Icon = journey.icon;
-            const isActive = journey.id === activeId;
+        <div data-scroll-reveal className="jj-journey__progress-panel">
+          <div className="jj-journey__progress-heading">
+            <div>
+              <span>BUKU CATATAN PENJELAJAHAN</span>
+              <strong>Progres dokumentasimu</strong>
+            </div>
+
+            <strong className="jj-journey__progress-value">
+              {Math.round(globalProgress)}%
+            </strong>
+          </div>
+
+          <div
+            className="jj-journey__progress-track"
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={TOTAL_RECORDS}
+            aria-valuenow={totalDiscovered}
+            aria-label="Progres berkas yang telah dipelajari"
+          >
+            <span style={{ width: `${globalProgress}%` }} />
+          </div>
+
+          <div className="jj-journey__progress-footer">
+            <span>{totalDiscovered} berkas telah dipelajari</span>
+            <span>{TOTAL_RECORDS} berkas tersedia</span>
+          </div>
+        </div>
+
+        <div data-scroll-reveal className="jj-journey__missions">
+          {JOURNEY_THEMES.map((theme) => {
+            const selected = activeThemeId === theme.id;
+            const completed = getCompletedCount(theme.records, readRecords);
+            const progress = theme.records.length
+              ? (completed / theme.records.length) * 100
+              : 0;
 
             return (
               <button
-                key={journey.id}
+                key={theme.id}
                 type="button"
-                onClick={() => setActiveId(journey.id)}
-                aria-pressed={isActive}
-                className={`jj-journey__choice group relative overflow-hidden rounded-[22px] border p-5 text-left transition-all duration-500 sm:p-6 ${
-                  isActive
-                    ? "is-active border-white/60 bg-white/15 shadow-[0_15px_35px_rgba(0,20,30,.2)]"
-                    : "border-white/15 bg-white/[0.06] hover:-translate-y-1 hover:border-white/40 hover:bg-white/10"
-                }`}
-                style={{ "--journey-accent": journey.color }}
+                onClick={() => selectTheme(theme.id)}
+                aria-pressed={selected}
+                className={`jj-journey__mission ${selected ? "is-active" : ""}`}
+                style={{ "--mission-accent": theme.accent }}
               >
-                <div className="jj-journey__choice-glow" />
-
-                <div className="relative z-10 flex items-start justify-between gap-3">
-                  <span className={`jj-journey__choice-icon ${isActive ? "is-active" : ""}`}>
-                    <Icon size={22} />
-                  </span>
-
-                  <span className="font-mono text-[10px] font-black tracking-widest text-white/40">
-                    {journey.number}
-                  </span>
+                <div className="jj-journey__mission-top">
+                  <span>{theme.number}</span>
+                  <small>{THEME_CODES[theme.id]} / {String(theme.records.length).padStart(2, "0")}</small>
                 </div>
 
-                <div className="relative z-10 mt-7">
-                  <span
-                    className="text-[8px] font-black tracking-[0.19em]"
-                    style={{ color: journey.color }}
-                  >
-                    {journey.label}
-                  </span>
-
-                  <h3 className="mt-2 font-heading text-2xl font-black tracking-tight text-white">
-                    {journey.title}
-                  </h3>
-
-                  <p className="mt-2 max-w-sm text-[11px] leading-6 text-white/60">
-                    {journey.subtitle}
-                  </p>
+                <div className="jj-journey__mission-content">
+                  <span>{theme.category}</span>
+                  <strong>{theme.title}</strong>
+                  <p>{theme.subtitle}</p>
                 </div>
 
-                <div className="relative z-10 mt-6 flex items-center justify-between">
-                  <span className="text-[8px] font-black tracking-widest text-white/55">
-                    {journey.summary}
-                  </span>
+                <div className="jj-journey__mission-bottom">
+                  <div className="jj-journey__mission-progress">
+                    <span>{completed} DARI {theme.records.length} BERKAS</span>
+                    <i>
+                      <b style={{ width: `${progress}%` }} />
+                    </i>
+                  </div>
 
-                  <span className={`jj-journey__choice-arrow ${isActive ? "is-active" : ""}`}>
-                    <ArrowUpRight size={16} />
+                  <span className="jj-journey__mission-arrow">
+                    {selected ? "DIBUKA" : "LIHAT CERITA"} ↗
                   </span>
                 </div>
-
-                <span
-                  className="absolute bottom-0 left-5 right-5 h-[3px] rounded-full transition-all duration-500"
-                  style={{
-                    backgroundColor: journey.color,
-                    opacity: isActive ? 1 : 0,
-                    transform: isActive ? "scaleX(1)" : "scaleX(.2)",
-                  }}
-                />
               </button>
             );
           })}
         </div>
 
-        {/* SELECTED JOURNEY */}
-        <div
-          data-scroll-reveal
-          className="jj-journey__feature relative mt-6 overflow-hidden rounded-[30px] border border-white/20 bg-white/[0.09] shadow-[0_25px_70px_rgba(0,20,30,.2)] backdrop-blur-2xl sm:rounded-[36px]"
-        >
-          <div className="jj-journey__feature-orb" />
+        <div data-scroll-reveal className="jj-journey__book-intro">
+          <div>
+            <span>ARSIP DOKUMENTASI / 2026</span>
+            <h3>Catatan Pelestarian Jepara.</h3>
+            <p>
+              Telusuri setiap halaman. Temukan cerita di balik warisan
+              yang perlu dijaga.
+            </p>
+          </div>
 
+          <div className="jj-journey__archive-code">
+            <span>KOLEKSI AKTIF</span>
+            <strong>{activeTheme.coverCode}</strong>
+          </div>
+        </div>
+
+        <div className="jj-journey__book-wrap" data-scroll-reveal>
           <div
-            key={active.id}
-            className="jj-journey__feature-content grid gap-8 p-6 sm:p-9 lg:grid-cols-[.9fr_1.1fr] lg:gap-14 lg:p-12 xl:p-14"
-          >
-            {/* LEFT: JOURNEY STORY */}
-            <div className="flex flex-col justify-between">
+            className="jj-journey__book-shadow"
+            data-journey-parallax="0.5"
+            aria-hidden="true"
+          />
+
+          <div className="jj-journey__book">
+            <div className="jj-journey__book-cover-line" />
+
+            <div className="jj-journey__book-toolbar">
               <div>
-                <div className="flex items-center gap-2">
-                  <span
-                    className="grid h-11 w-11 place-items-center rounded-[15px] border border-white/20"
-                    style={{
-                      color: active.color,
-                      backgroundColor: `${active.color}20`,
-                    }}
-                  >
-                    <ActiveIcon size={22} />
+                <span className="jj-journey__book-status-dot" />
+                JELAJAH JEPARA / DOCUMENTATION SERIES
+              </div>
+
+              <span>
+                {THEME_CODES[activeTheme.id]} / {activeTheme.number}
+              </span>
+            </div>
+
+            <div className="jj-journey__book-spread">
+              <div className="jj-journey__book-page jj-journey__evidence-page">
+                <div className="jj-journey__page-top">
+                  <span>CATATAN LAPANGAN</span>
+                  <span>{activeRecord.number} / {recordCountLabel}</span>
+                </div>
+
+                <div className="jj-journey__evidence-photo">
+                  <div className="jj-journey__evidence-placeholder">
+                    <span>JELAJAH JEPARA</span>
+                    <small>Dokumentasi belum tersedia</small>
+                  </div>
+
+                  <AnimatePresence mode="wait">
+                    {!failedImages[activeRecord.id] && (
+                      <motion.img
+                        key={activeRecord.id}
+                        src={activeRecord.image}
+                        alt={activeRecord.imageAlt || activeRecord.title}
+                        initial={reducedMotion ? false : { opacity: 0, scale: 1.035 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: reducedMotion ? 0.01 : 0.45 }}
+                        onError={handleImageError}
+                        onLoad={() => ScrollTrigger.refresh()}
+                        className="jj-journey__evidence-image"
+                      />
+                    )}
+                  </AnimatePresence>
+
+                  <span className="jj-journey__photo-label">
+                    BUKTI VISUAL / {activeRecord.number}
                   </span>
 
-                  <div>
-                    <span className="block text-[8px] font-black tracking-[0.17em] text-white/45">
-                      SELECTED JOURNEY
-                    </span>
-
-                    <span className="mt-1 block text-[10px] font-extrabold text-white/90">
-                      {active.label}
-                    </span>
+                  <div className="jj-journey__photo-caption">
+                    {activeRecord.caption}
                   </div>
                 </div>
 
-                <p
-                  className="mt-9 text-[10px] font-black tracking-[0.18em]"
-                  style={{ color: active.color }}
-                >
-                  {active.number} / YOUR NEXT ADVENTURE
-                </p>
+                <div className="jj-journey__photo-information">
+                  <div>
+                    <span>DOKUMENTASI</span>
+                    <strong>{activeRecord.credit}</strong>
+                  </div>
 
-                <h3 className="mt-3 font-heading text-4xl font-black leading-[.98] tracking-[-.06em] text-white sm:text-5xl lg:text-6xl">
-                  {active.title}
-                  <span className="jj-journey__title-dot">.</span>
-                </h3>
+                  <a
+                    href={activeRecord.photoSource}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Buka sumber foto"
+                  >
+                    SUMBER FOTO ↗
+                  </a>
+                </div>
 
-                <p className="mt-5 max-w-lg text-sm leading-7 text-white/75">
-                  {active.description}
-                </p>
-              </div>
+                <div className="jj-journey__evidence-description">
+                  <span>TENTANG DOKUMENTASI</span>
+                  <p>
+                    Visual ini merupakan dokumentasi dari sumber yang
+                    dicantumkan. Kondisi pada foto tidak selalu
+                    menggambarkan kondisi terkini seluruh kawasan atau
+                    kelompok budaya.
+                  </p>
+                </div>
 
-              <div className="mt-9 rounded-[20px] border border-white/15 bg-white/[0.06] p-4 sm:p-5">
-                <span className="flex items-center gap-2 text-[8px] font-black tracking-[0.18em] text-[#F2D49C]">
-                  <Sparkles size={13} />
-                  SEBUAH CERITA UNTUK DIBAWA PULANG
-                </span>
-
-                <p className="mt-3 font-heading text-lg font-bold leading-snug text-white/90">
-                  “{active.fact}”
-                </p>
-
-                <div className="mt-4 flex items-center gap-2 text-[9px] font-bold text-white/50">
-                  <span
-                    className="h-1.5 w-1.5 rounded-full"
-                    style={{ backgroundColor: active.color }}
-                  />
-                  JELAJAH JEPARA · TRAVEL COLLECTION
+                <div className="jj-journey__paper-stamp">
+                  <span>JELAJAH</span>
+                  <strong>JEPARA</strong>
+                  <small>FIELD RECORD</small>
                 </div>
               </div>
-            </div>
 
-            {/* RIGHT: JOURNEY TIMELINE */}
-            <div className="relative flex flex-col justify-center">
-              <div className="mb-6 flex items-center justify-between gap-3">
-                <div>
-                  <span className="text-[8px] font-black tracking-[0.19em] text-white/45">
-                    {active.id === "hayati"
-                      ? "FLORA, FAUNA & ENVIRONMENT"
-                      : active.id === "kuliner"
-                        ? "LOCAL FOOD COLLECTION"
-                        : "YOUR JOURNEY STOPS"}
+              <AnimatePresence mode="wait">
+                <motion.article
+                  key={activeRecord.id}
+                  initial={reducedMotion ? { opacity: 0 } : { opacity: 0, rotateY: -75, x: 12 }}
+                  animate={{ opacity: 1, rotateY: 0, x: 0 }}
+                  exit={reducedMotion ? { opacity: 0 } : { opacity: 0, rotateY: 65, x: 8 }}
+                  transition={{ duration: reducedMotion ? 0.01 : 0.6, ease: [0.22, 0.75, 0.25, 1] }}
+                  className="jj-journey__book-page jj-journey__record-page"
+                  style={{ transformOrigin: "left center" }}
+                >
+                  <div className="jj-journey__page-top">
+                    <span>BERKAS KAJIAN / {activeTheme.number}</span>
+                    <span>{activeRecord.number} / {recordCountLabel}</span>
+                  </div>
+
+                  <div className="jj-journey__record-status">
+                    <span />
+                    {activeRecord.status}
+                  </div>
+
+                  <span className="jj-journey__record-category">
+                    {activeTheme.category}
                   </span>
 
-                  <h4 className="mt-2 font-heading text-xl font-black text-white sm:text-2xl">
-                    {active.id === "hayati"
-                      ? "Kenali kekayaan alamnya."
-                      : active.id === "kuliner"
-                        ? "Kenali cita rasa lokalnya."
-                        : "Tempat yang akan kamu temukan."}
-                  </h4>
-                </div>
+                  <h3>{activeRecord.title}</h3>
+                  <p className="jj-journey__record-subtitle">
+                    {activeRecord.subtitle}
+                  </p>
 
-                <span className="shrink-0 rounded-full border border-white/15 bg-white/10 px-3 py-2 text-[8px] font-black text-white/75">
-                  {active.stops.length} CATATAN
-                </span>
+                  <div className="jj-journey__record-section">
+                    <span>01 / MENGENAL OBJEK</span>
+                    <p>{activeRecord.overview}</p>
+                  </div>
+
+                  <div className="jj-journey__record-section jj-journey__record-finding">
+                    <span>02 / TEMUAN DOKUMENTASI</span>
+                    <p>{activeRecord.finding}</p>
+                  </div>
+
+                  <div className="jj-journey__record-section jj-journey__record-threat">
+                    <span>03 / TEKANAN DAN TANTANGAN</span>
+                    <p>{activeRecord.pressure}</p>
+                  </div>
+
+                  <div className="jj-journey__record-action">
+                    <div>
+                      <span>04 / LANGKAH PELESTARIAN</span>
+                      <small>{activePledges.length} dari {actionCount} dipilih</small>
+                    </div>
+
+                    <div className="jj-journey__action-track">
+                      <i style={{ width: `${pledgeProgress}%` }} />
+                    </div>
+
+                    {activeRecord.actions.map((action, index) => {
+                      const selected = activePledges.includes(action);
+
+                      return (
+                        <button
+                          key={action}
+                          type="button"
+                          onClick={() => togglePledge(action)}
+                          aria-pressed={selected}
+                          className={selected ? "is-selected" : ""}
+                        >
+                          <span className="jj-journey__action-number">
+                            {selected ? "✓" : `0${index + 1}`}
+                          </span>
+                          <span>{action}</span>
+                        </button>
+                      );
+                    })}
+
+                    <p className="jj-journey__action-note">
+                      Pilihan ini merupakan komitmen pribadi selama
+                      eksplorasi, bukan bukti bahwa tindakan telah
+                      dilaksanakan.
+                    </p>
+                  </div>
+
+                  <div className="jj-journey__record-references">
+                    <span>SUMBER KAJIAN</span>
+
+                    {activeRecord.references.map((reference) => (
+                      <a
+                        key={reference.url}
+                        href={reference.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {reference.label}
+                        <span>↗</span>
+                      </a>
+                    ))}
+                  </div>
+                </motion.article>
+              </AnimatePresence>
+            </div>
+
+            <div className="jj-journey__book-index">
+              <div className="jj-journey__book-index-heading">
+                <span>DAFTAR BERKAS</span>
+                <span>{themeProgress} / {recordCount} TELAH DIPELAJARI</span>
               </div>
 
-              <div className="jj-journey__timeline">
-                {active.stops.map((stop, index) => {
-                  const Icon = stop.icon;
-                  const isLast = index === active.stops.length - 1;
+              <div className="jj-journey__book-index-list">
+                {activeTheme.records.map((record, index) => {
+                  const selected = index === activeRecordIndex;
+                  const completed = readRecords.includes(record.id);
 
                   return (
-                    <div
-                      key={`${active.id}-${stop.name}`}
-                      className="jj-journey__stop"
-                      style={{ "--stop-delay": `${index * 100}ms` }}
+                    <button
+                      key={record.id}
+                      type="button"
+                      onClick={() => changeRecord(index)}
+                      aria-pressed={selected}
+                      className={`${selected ? "is-active" : ""} ${completed ? "is-read" : ""}`}
                     >
-                      <div className="jj-journey__stop-marker">
-                        <span>{String(index + 1).padStart(2, "0")}</span>
-                        {!isLast && <i />}
-                      </div>
-
-                      <div className="jj-journey__stop-card group">
-                        <span
-                          className="jj-journey__stop-icon"
-                          style={{
-                            color: active.color,
-                            backgroundColor: `${active.color}19`,
-                          }}
-                        >
-                          <Icon size={18} />
-                        </span>
-
-                        <div className="min-w-0 flex-1">
-                          <h5 className="text-xs font-black text-white sm:text-sm">
-                            {stop.name}
-                          </h5>
-
-                          <p className="mt-1 text-[9px] leading-5 text-white/50">
-                            {stop.detail}
-                          </p>
-                        </div>
-
-                        <ArrowRight
-                          size={14}
-                          className="shrink-0 text-white/25 transition group-hover:translate-x-1 group-hover:text-white/75"
-                        />
-                      </div>
-                    </div>
+                      <span>{record.number}</span>
+                      <strong>{record.title}</strong>
+                      <small>{completed ? "DIBACA" : "BUKA"}</small>
+                    </button>
                   );
                 })}
               </div>
+            </div>
 
-              {/* CONSERVATION NOTE */}
-              {active.note && (
-                <div className="jj-journey__conservation-note mt-5 rounded-[18px] border border-[#E8B77B]/30 bg-[#F2C879]/[0.09] p-4 sm:p-5">
-                  <div className="flex items-center gap-2 text-[8px] font-black tracking-[0.16em] text-[#F2C879]">
-                    <ShieldAlert size={14} />
-                    {active.noteLabel}
-                  </div>
+            <div className="jj-journey__book-navigation">
+              <button
+                type="button"
+                onClick={() => changePage(-1)}
+                disabled={activeRecordIndex === 0}
+              >
+                <span>←</span>
+                BERKAS SEBELUMNYA
+              </button>
 
-                  <h5 className="mt-3 font-heading text-sm font-black text-white">
-                    {active.note.title}
-                  </h5>
+              <span>
+                HALAMAN{" "}
+                <strong>
+                  {String(activeRecordIndex + 1).padStart(2, "0")} / {recordCountLabel}
+                </strong>
+              </span>
 
-                  <p className="mt-2 text-[10px] leading-6 text-white/65">
-                    {active.note.description}
-                  </p>
-                </div>
-              )}
+              <button
+                type="button"
+                onClick={() => changePage(1)}
+                disabled={activeRecordIndex === recordCount - 1}
+              >
+                BERKAS BERIKUTNYA
+                <span>→</span>
+              </button>
+            </div>
 
-              <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6">
-                <div>
-                  <span className="text-[8px] font-black tracking-[0.16em] text-white/45">
-                    PILIHAN PERJALANAN
-                  </span>
+            <div className="jj-journey__book-bottom">
+              <div>
+                <span className={isRead ? "is-completed" : ""}>
+                  {isRead ? "BERKAS SELESAI DIPELAJARI" : "SELESAIKAN BERKAS"}
+                </span>
 
-                  <p className="mt-1 text-[10px] font-bold text-white/80">
-                    {active.title} · {active.stops.length} catatan perjalanan
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={scrollToExplore}
-                  className="group inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-[10px] font-black text-[#063A4A] shadow-lg transition hover:-translate-y-1 hover:shadow-xl"
-                  style={{ backgroundColor: active.color }}
-                >
-                  Lihat di peta
-                  <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
-                </button>
+                <p>
+                  {isRead
+                    ? "Berkas ini sudah tercatat dalam progres penjelajahanmu."
+                    : "Tandai setelah membaca dokumentasi dan memahami catatan pelestarian."}
+                </p>
               </div>
+
+              <button
+                type="button"
+                onClick={markAsRead}
+                disabled={isRead}
+                className={isRead ? "is-completed" : ""}
+              >
+                {isRead ? "✓ TELAH DIPELAJARI" : "TANDAI SELESAI"}
+              </button>
             </div>
           </div>
         </div>
 
-        {/* FINAL INVITATION */}
-        <div
+        <section
           data-scroll-reveal
-          className="jj-journey__closing relative mt-16 overflow-hidden rounded-[30px] border border-white/15 bg-[#063A4A]/65 px-6 py-12 text-center shadow-[0_20px_50px_rgba(0,20,30,.15)] backdrop-blur-xl sm:px-10 sm:py-16"
+          className="jj-journey__closing relative mt-16 overflow-hidden rounded-[28px] px-6 py-12 text-center sm:px-10 sm:py-16"
         >
-          <div className="jj-journey__closing-ornament jj-journey__closing-ornament--left" />
-          <div className="jj-journey__closing-ornament jj-journey__closing-ornament--right" />
+          <span className="jj-journey__closing-kicker">
+            CERITA JEPARA BERLANJUT BERSAMAMU
+          </span>
 
-          <h3 className="mx-auto mt-6 max-w-3xl font-heading text-3xl font-black leading-[1.05] tracking-[-0.06em] text-white sm:text-5xl lg:text-6xl">
+          <h3 className="relative z-10 mx-auto mt-6 max-w-3xl font-heading text-3xl font-black leading-[1.05] tracking-[-0.06em] text-white sm:text-5xl lg:text-6xl">
             Jepara bukan hanya untuk dikunjungi.
             <span className="block text-[#F4CA7D]">
               Jepara untuk dikenang.
             </span>
           </h3>
 
-          <p className="mx-auto mt-5 max-w-xl text-xs leading-7 text-white/65 sm:text-sm">
-            Ada banyak tempat untuk ditemukan, karya untuk dikagumi,
-            kekayaan alam untuk dijaga, dan cita rasa untuk dibawa pulang.
-            Perjalananmu bersama Jepara masih terus berlanjut.
+          <p className="relative z-10 mx-auto mt-5 max-w-xl text-xs leading-7 text-white/75 sm:text-sm">
+            Setiap orang memiliki cerita, pengalaman, dan pengetahuan
+            tentang Jepara. Bagikan dokumentasi atau kisah lokal yang perlu
+            dikenal lebih luas. Menjaga warisan juga dimulai dari berbagi cerita.
           </p>
 
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <button
-              type="button"
-              onClick={scrollToExplore}
-              className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-[#F2C879] px-6 text-xs font-black text-[#063A4A] shadow-lg transition hover:-translate-y-1 hover:bg-[#FFE0A3]"
-            >
-              Mulai menjelajah
-              <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </button>
+          <div className="relative z-10 mt-8 flex flex-wrap justify-center gap-3">
+            <Link to="/komunitas" className="jj-journey__community-button">
+              BERBAGI CERITA
+              <span>↗</span>
+            </Link>
 
             <button
               type="button"
               onClick={scrollToTop}
-              className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/25 bg-white/[0.07] px-6 text-xs font-bold text-white transition hover:-translate-y-1 hover:bg-white/15"
+              className="jj-journey__back-button"
             >
-              <ArrowUp size={15} />
-              Kembali ke awal
+              ↑ KEMBALI KE AWAL
             </button>
           </div>
-        </div>
+        </section>
 
-        {/* BRAND FOOTER */}
-        <footer className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6">
+        <footer className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/20 pt-6">
           <div>
             <p className="font-heading text-lg font-black tracking-tight text-white">
-              JELAJAH JEPARA<span className="text-[#F2C879]">.</span>
+              JELAJAH JEPARA<span className="text-[#F4CA7D]">.</span>
             </p>
-
-            <p className="mt-1 text-[9px] text-white/45">
+            <p className="mt-1 text-[9px] text-white/55">
               Jejak Terukir, Alam Bercerita.
             </p>
           </div>
 
-          <div className="flex items-center gap-2 text-[9px] font-bold text-white/50">
-            <Compass size={13} className="text-[#F2C879]" />
-            SEBUAH PERJALANAN MENGENAL JEPARA
-          </div>
+          <span className="text-[8px] font-black tracking-[0.13em] text-white/55">
+            DOCUMENT · UNDERSTAND · PRESERVE
+          </span>
         </footer>
       </div>
     </section>

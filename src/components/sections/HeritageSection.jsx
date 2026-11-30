@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowLeft,
-  ArrowRight,
   ArrowUpRight,
   BookOpen,
   CalendarDays,
@@ -19,186 +17,32 @@ import {
   Ship,
   Sparkles,
 } from "lucide-react";
+
+import {
+  HERITAGE_CATEGORIES,
+  HERITAGE_STORIES,
+} from "../../data/heritageData";
+
 import "./HeritageSection.css";
 
-const stories = [
-  {
-    id: "ukir",
-    number: "01",
-    category: "craft",
-    categoryLabel: "SENI & KRIYA",
-    title: "Ukiran Jepara",
-    subtitle: "Ketika kayu berubah menjadi karya seni.",
-    location: "Mulyoharjo, Jepara",
-    period: "Warisan seni lintas generasi",
-    description:
-      "Di tangan para perajin Jepara, kayu bukan sekadar bahan. Setiap pahatan menghadirkan detail, ketelitian, dan karakter visual yang menjadikan karya ukir Jepara dikenal hingga mancanegara.",
-    story:
-      "Relief ukir Mulyoharjo memiliki ragam visual seperti flora, fauna, dan makhluk mitologis. Kekayaan bentuk tersebut memperlihatkan kreativitas sekaligus keterampilan para perajin dalam mengolah material kayu.",
-    highlight: "Detail, ketelitian, dan kreativitas dalam setiap pahatan.",
-    image:
-      "https://assets-a1.kompasiana.com/items/album/2020/04/21/gedeleo-20200415-9-5e9e4c7b097f3658300d2a52.png",
-    imageAlt: "Karya seni ukir kayu Jepara",
-    imageCredit: "Kompasiana",
-    icon: Hammer,
-    color: "#A86C3B",
-    colorLight: "#F1E2CD",
-    sourceLabel: "Kajian estetis relief ukir Mulyoharjo",
-    sourceUrl: "https://journal.unnes.ac.id/sju/eduart/article/view/40500",
-    sourceDetail: "Penelitian seni ukir Jepara",
-  },
-  {
-    id: "troso",
-    number: "02",
-    category: "craft",
-    categoryLabel: "SENI & KRIYA",
-    title: "Tenun Troso",
-    subtitle: "Benang yang merangkai identitas.",
-    location: "Desa Troso, Pecangaan",
-    period: "Warisan budaya turun-temurun",
-    description:
-      "Warna, susunan benang, dan pola yang beragam menjadikan Tenun Troso sebagai bagian dari identitas kriya Jepara. Keterampilan menenun terus diwariskan dan dikembangkan oleh masyarakatnya.",
-    story:
-      "Tenun Troso merupakan tradisi budaya Jepara yang memiliki keunggulan dalam kualitas dan desain produk. Pemerintah Kabupaten Jepara juga menetapkan perlindungan indikasi geografis melalui keputusan bupati tahun 2024.",
-    highlight: "Tradisi menenun yang berkembang melalui kreativitas perajin.",
-    image:
-      "https://assets-a1.kompasiana.com/items/album/2020/11/19/kkkkl-5fb60bc9c6f0ba61f402b9f2.jpg?t=o&v=1200",
-    imageAlt: "Kain tenun tradisional Troso",
-    imageCredit: "Kompasiana",
-    icon: Shirt,
-    color: "#B87552",
-    colorLight: "#F4E5D7",
-    sourceLabel: "Keputusan Bupati tentang Tenun Troso",
-    sourceUrl: "https://jdih.jepara.go.id/produk_hukum/kepbup/SK%20BUPATI%20NO%20100%20TH%202024.pdf",
-  },
-  {
-    id: "perang-obor",
-    number: "03",
-    category: "tradition",
-    categoryLabel: "TRADISI & RITUAL",
-    title: "Perang Obor",
-    subtitle: "Nyala tradisi dari Tegalsambi.",
-    location: "Desa Tegalsambi, Tahunan",
-    period: "Tradisi tahunan",
-    description:
-      "Percikan api yang membelah malam menjadi bagian dari tradisi Perang Obor. Sebuah perayaan budaya yang diwariskan masyarakat Tegalsambi dan terus menarik perhatian pengunjung.",
-    story:
-      "Perang Obor merupakan tradisi sedekah bumi dan ritual tolak bala yang digelar masyarakat Tegalsambi. Tradisi ini berkaitan dengan cerita rakyat Ki Gemblong dan Kyai Babadan serta dilaksanakan setelah masa panen.",
-    highlight: "Tradisi sedekah bumi yang hidup dalam kebersamaan masyarakat.",
-    image:
-      "https://cdn-jpr.jawapos.com/images/4/2024/06/18/perang-obor-1741763245.jpg",
-    imageAlt: "Pertunjukan tradisi Perang Obor Tegalsambi",
-    imageCredit: "Jawa Pos Radar Kudus",
-    icon: Flame,
-    color: "#D46C39",
-    colorLight: "#F9E4D5",
-    sourceLabel: "Informasi tradisi Perang Obor",
-    sourceUrl: "https://jatengprov.go.id/publik/perang-obor-jepara-tradisi-yang-terus-menyala/",
-  },
-  {
-    id: "lomban",
-    number: "04",
-    category: "tradition",
-    categoryLabel: "TRADISI PESISIR",
-    title: "Pesta Lomban",
-    subtitle: "Syawalan dan kehidupan masyarakat laut.",
-    location: "Pelabuhan Kartini, Jepara",
-    period: "8 Syawal",
-    description:
-      "Pesisir Jepara memiliki tradisi perayaan yang melibatkan masyarakat nelayan. Deretan perahu, suasana pelabuhan, dan kebersamaan menjadi bagian dari kemeriahan Pesta Lomban.",
-    story:
-      "Lomban merupakan warisan budaya takbenda Kabupaten Jepara. Pesta Lomban menjadi puncak pekan Syawalan yang diselenggarakan pada 8 Syawal atau sekitar satu minggu setelah Idulfitri.",
-    highlight: "Rasa syukur dan kebersamaan dalam tradisi masyarakat pesisir.",
-    image:
-      "https://img.antarafoto.com/cache/1200x797/2025/04/07/tradisi-pesta-lomban-di-jepara-1hhfx-dom.jpg",
-    imageAlt: "Tradisi Pesta Lomban di kawasan pesisir Jepara",
-    imageCredit: "ANTARA Foto",
-    icon: Ship,
-    color: "#278DA5",
-    colorLight: "#DDF0F1",
-    sourceLabel: "Inventarisasi Warisan Budaya Lomban",
-    sourceUrl: "https://budaya.data.kemdikbud.go.id/wbtb/objek/AA001474",
-  },
-  {
-    id: "jembul",
-    number: "05",
-    category: "tradition",
-    categoryLabel: "TRADISI DESA",
-    title: "Jembul Tulakan",
-    subtitle: "Syukur yang dirayakan bersama.",
-    location: "Desa Tulakan, Donorojo",
-    period: "Senin Pahing, bulan Apit",
-    description:
-      "Arak-arakan Jembul menghadirkan hasil bumi yang disusun menjadi hiasan menjulang. Tradisi ini memperlihatkan bagaimana masyarakat menjaga hubungan dengan sejarah, lingkungan, dan kehidupan desa.",
-    story:
-      "Jembul Tulakan merupakan tradisi sedekah bumi yang digelar masyarakat Desa Tulakan. Prosesi ini berkaitan dengan rasa syukur atas hasil bumi serta kisah sejarah dan ketokohan Ratu Kalinyamat.",
-    highlight: "Sedekah bumi, hasil panen, dan ingatan sejarah lokal.",
-    image:
-      "https://cdn.beritajejakfakta.id/media/images/2026/04/9NQaqY5Vq2.jpeg?fit=1&height=&location=1&quality=90&width=",
-    imageAlt: "Prosesi tradisi Jembul Tulakan",
-    imageCredit: "Berita Jejak Fakta",
-    icon: Landmark,
-    color: "#A98248",
-    colorLight: "#F4EBD8",
-    sourceLabel: "Inventarisasi Warisan Budaya Jembul Tulakan",
-    sourceUrl: "https://budaya.data.kemdikbud.go.id/wbtb/objek/AA001473",
-  },
-  {
-    id: "kartini",
-    number: "06",
-    category: "history",
-    categoryLabel: "TOKOH & SEJARAH",
-    title: "R.A. Kartini",
-    subtitle: "Gagasan dari Bumi Kartini.",
-    location: "Jepara, Jawa Tengah",
-    period: "1879–1904",
-    description:
-      "Dari tanah kelahirannya di Jepara, R.A. Kartini meninggalkan pemikiran tentang pendidikan serta kesempatan bagi perempuan. Kisah dan gagasannya terus dipelajari lintas generasi.",
-    story:
-      "Museum R.A. Kartini menyimpan benda peninggalan Kartini, keluarganya, serta berbagai koleksi sejarah dan budaya yang ditemukan di Kabupaten Jepara. Museum ini didirikan pada 1975 dan diresmikan pada 21 April 1977.",
-    highlight: "Pendidikan, pemikiran, dan semangat membuka kesempatan.",
-    image:
-      "https://cdn.medcom.id/dynamic/content/2021/04/21/1268168/hv2H4Ic3NP.jpg?w=1024",
-    imageAlt: "Potret R.A. Kartini",
-    imageCredit: "Medcom.id",
-    icon: BookOpen,
-    color: "#B16C65",
-    colorLight: "#F3E3E1",
-    sourceLabel: "Profil Museum R.A. Kartini",
-    sourceUrl: "https://museum.kemenbud.go.id/museum/profile/museum%2Bra%2Bkartini%2Bjepara",
-  },
-  {
-    id: "kalinyamat",
-    number: "07",
-    category: "history",
-    categoryLabel: "TOKOH & SEJARAH",
-    title: "Ratu Kalinyamat",
-    subtitle: "Jepara dan jejak kekuatan maritim.",
-    location: "Jepara abad ke-16",
-    period: "Abad ke-16",
-    description:
-      "Sosok penguasa perempuan yang lekat dengan sejarah Jepara sebagai bandar niaga dan kekuatan maritim di pesisir utara Jawa.",
-    story:
-      "Pada masa pemerintahan Ratu Kalinyamat, Jepara berkembang sebagai bandar niaga utama dan pangkalan angkatan laut. Ia juga dikenal melalui ekspedisi militernya melawan Portugis di Malaka.",
-    highlight: "Kepemimpinan perempuan dan sejarah maritim Jepara.",
-    image:
-      "https://assets.promediateknologi.id/crop/0x0%3A0x0/1200x800/webp/photo/2023/02/02/2475993901.jpeg",
-    imageAlt: "Ilustrasi Ratu Kalinyamat",
-    imageCredit: "Suara Merdeka",
-    icon: Crown,
-    color: "#A77C42",
-    colorLight: "#F3E9D8",
-    sourceLabel: "Sejarah Jepara pada masa Kalinyamat",
-    sourceUrl: "https://ppid.bapenda.jatengprov.go.id/uppd-kab-jepara/page/sejarah",
-  },
-];
+const STORY_ICONS = {
+  Hammer,
+  Shirt,
+  Flame,
+  Ship,
+  Landmark,
+  BookOpen,
+  Crown,
+};
 
-const categories = [
-  { id: "all", label: "Semua Cerita", count: stories.length },
-  { id: "craft", label: "Seni & Kriya", count: 2 },
-  { id: "tradition", label: "Tradisi", count: 3 },
-  { id: "history", label: "Tokoh & Sejarah", count: 2 },
-];
+const categories = HERITAGE_CATEGORIES.map((category) => ({
+  ...category,
+  count:
+    category.id === "all"
+      ? HERITAGE_STORIES.length
+      : HERITAGE_STORIES.filter((story) => story.category === category.id)
+          .length,
+}));
 
 export default function HeritageSection() {
   const [activeCategory, setActiveCategory] = useState("all");
@@ -208,11 +52,15 @@ export default function HeritageSection() {
 
   const transitionTimer = useRef(null);
 
-  const activeStory = stories.find((story) => story.id === activeId) ?? stories[0];
-  const ActiveIcon = activeStory.icon;
+  const activeStory =
+    HERITAGE_STORIES.find((story) => story.id === activeId) ??
+    HERITAGE_STORIES[0];
 
-  const visibleStories = stories.filter(
-    (story) => activeCategory === "all" || story.category === activeCategory,
+  const ActiveIcon = STORY_ICONS[activeStory.icon] ?? Landmark;
+
+  const visibleStories = HERITAGE_STORIES.filter(
+    (story) =>
+      activeCategory === "all" || story.category === activeCategory,
   );
 
   useEffect(() => {
@@ -235,18 +83,26 @@ export default function HeritageSection() {
   const selectCategory = (categoryId) => {
     setActiveCategory(categoryId);
 
-    if (categoryId !== "all") {
-      const firstStory = stories.find((story) => story.category === categoryId);
-      if (firstStory) changeStory(firstStory);
-    }
+    if (categoryId === "all") return;
+
+    const firstStory = HERITAGE_STORIES.find(
+      (story) => story.category === categoryId,
+    );
+
+    if (firstStory) changeStory(firstStory);
   };
 
   const navigateStory = (direction) => {
-    const currentIndex = stories.findIndex((story) => story.id === activeId);
-    const nextIndex = (currentIndex + direction + stories.length) % stories.length;
+    const currentIndex = HERITAGE_STORIES.findIndex(
+      (story) => story.id === activeId,
+    );
+
+    const nextIndex =
+      (currentIndex + direction + HERITAGE_STORIES.length) %
+      HERITAGE_STORIES.length;
 
     setActiveCategory("all");
-    changeStory(stories[nextIndex]);
+    changeStory(HERITAGE_STORIES[nextIndex]);
   };
 
   const selectStory = (story) => {
@@ -257,7 +113,7 @@ export default function HeritageSection() {
   return (
     <section
       id="cerita"
-      className="jj-heritage relative isolate overflow-hidden scroll-mt-20 px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
+      className="jj-heritage relative isolate overflow-hidden scroll-mt-20 px-5 pt-20 pb-[190px] sm:px-8 sm:pt-24 md:pb-[280px] lg:px-12 lg:pt-28"
     >
       <div className="jj-heritage__background pointer-events-none absolute inset-0 -z-20" />
       <div className="jj-heritage__grain pointer-events-none absolute inset-0 -z-10" />
@@ -266,7 +122,10 @@ export default function HeritageSection() {
       <div className="jj-heritage__orb jj-heritage__orb--two" />
       <div className="jj-heritage__orb jj-heritage__orb--three" />
 
-      <div className="jj-heritage__bubbles pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+      <div
+        className="jj-heritage__bubbles pointer-events-none absolute inset-0 -z-10"
+        aria-hidden="true"
+      >
         {Array.from({ length: 14 }, (_, index) => (
           <span
             key={index}
@@ -281,8 +140,7 @@ export default function HeritageSection() {
         ))}
       </div>
 
-      <div className="relative mx-auto max-w-[1480px]">
-        {/* SECTION INTRO */}
+      <div className="relative z-10 mx-auto max-w-[1480px]">
         <header
           data-scroll-reveal
           className="mb-10 flex flex-col justify-between gap-7 lg:mb-14 lg:flex-row lg:items-end"
@@ -317,14 +175,13 @@ export default function HeritageSection() {
                   HERITAGE COLLECTION
                 </span>
                 <span className="text-[10px] font-bold text-[#6F8987]">
-                  {stories.length} cerita dari Bumi Kartini
+                  {HERITAGE_STORIES.length} cerita dari Bumi Kartini
                 </span>
               </div>
             </div>
           </div>
         </header>
 
-        {/* CATEGORY FILTER */}
         <div
           data-scroll-reveal
           className="jj-heritage__filters mb-7 flex flex-wrap items-center gap-2"
@@ -346,11 +203,13 @@ export default function HeritageSection() {
               >
                 {category.label}
 
-                <span className={`rounded-full px-1.5 py-0.5 text-[8px] ${
-                  isActive
-                    ? "bg-white/15 text-white"
-                    : "bg-[#DDECE7] text-[#63817C]"
-                }`}>
+                <span
+                  className={`rounded-full px-1.5 py-0.5 text-[8px] ${
+                    isActive
+                      ? "bg-white/15 text-white"
+                      : "bg-[#DDECE7] text-[#63817C]"
+                  }`}
+                >
                   {category.count}
                 </span>
               </button>
@@ -358,13 +217,13 @@ export default function HeritageSection() {
           })}
         </div>
 
-        {/* INTERACTIVE FLIP CARD */}
         <div
           data-scroll-reveal
           className={`jj-heritage__feature-shell relative ${isChanging ? "is-changing" : ""}`}
         >
-          <div className={`jj-heritage__flip-stage ${isFlipped ? "is-flipped" : ""}`}>
-            {/* FRONT */}
+          <div
+            className={`jj-heritage__flip-stage ${isFlipped ? "is-flipped" : ""}`}
+          >
             <article className="jj-heritage__face jj-heritage__face--front">
               <div className="jj-heritage__front-photo">
                 <img
@@ -372,12 +231,13 @@ export default function HeritageSection() {
                   alt={activeStory.imageAlt}
                   loading="lazy"
                   referrerPolicy="no-referrer"
-                  onError={(event) => event.currentTarget.classList.add("is-failed")}
+                  onError={(event) =>
+                    event.currentTarget.classList.add("is-failed")
+                  }
                   className="jj-heritage__main-image"
                 />
 
                 <div className="jj-heritage__photo-grade" />
-
                 <div className="jj-heritage__photo-frame" />
 
                 <div className="absolute left-6 top-6 z-20 flex items-center gap-2 rounded-full border border-white/35 bg-[#063A4A]/55 px-3.5 py-2 text-[8px] font-black tracking-[0.15em] text-white shadow-lg backdrop-blur-xl sm:left-9 sm:top-9">
@@ -386,7 +246,7 @@ export default function HeritageSection() {
                 </div>
 
                 <span className="absolute right-6 top-6 z-20 rounded-lg border border-white/40 bg-white/80 px-3 py-2 font-mono text-[9px] font-black text-[#075B75] shadow-lg backdrop-blur-xl sm:right-9 sm:top-9">
-                  {activeStory.number} / 07
+                  {activeStory.number} / {String(HERITAGE_STORIES.length).padStart(2, "0")}
                 </span>
 
                 <div className="absolute bottom-7 left-7 right-7 z-20 sm:bottom-10 sm:left-10">
@@ -430,7 +290,10 @@ export default function HeritageSection() {
                       A STORY FROM JEPARA
                     </span>
 
-                    <span className="jj-heritage__story-icon" style={{ color: activeStory.color }}>
+                    <span
+                      className="jj-heritage__story-icon"
+                      style={{ color: activeStory.color }}
+                    >
                       <ActiveIcon size={21} />
                     </span>
                   </div>
@@ -473,7 +336,6 @@ export default function HeritageSection() {
               </div>
             </article>
 
-            {/* BACK */}
             <article className="jj-heritage__face jj-heritage__face--back">
               <div className="jj-heritage__back-visual relative hidden overflow-hidden md:block">
                 <img
@@ -526,7 +388,9 @@ export default function HeritageSection() {
 
                   <h3 className="mt-7 font-heading text-3xl font-black leading-tight tracking-[-0.055em] text-[#063A4A] sm:text-4xl">
                     Cerita di balik
-                    <span className="block text-[#078FB5]">{activeStory.title}.</span>
+                    <span className="block text-[#078FB5]">
+                      {activeStory.title}.
+                    </span>
                   </h3>
 
                   <p className="mt-6 text-sm leading-7 text-[#587176]">
@@ -535,12 +399,16 @@ export default function HeritageSection() {
 
                   <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div className="jj-heritage__meta">
-                      <span><MapPin size={12} /> LOKASI</span>
+                      <span>
+                        <MapPin size={12} /> LOKASI
+                      </span>
                       <strong>{activeStory.location}</strong>
                     </div>
 
                     <div className="jj-heritage__meta">
-                      <span><CalendarDays size={12} /> PERIODE</span>
+                      <span>
+                        <CalendarDays size={12} /> PERIODE
+                      </span>
                       <strong>{activeStory.period}</strong>
                     </div>
                   </div>
@@ -559,7 +427,7 @@ export default function HeritageSection() {
                   <a
                     href={activeStory.sourceUrl}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="jj-heritage__source-link"
                   >
                     Baca referensi
@@ -578,7 +446,6 @@ export default function HeritageSection() {
               </div>
             </article>
 
-            {/* CURTAIN TRANSITION */}
             <div className="jj-heritage__curtain" aria-hidden="true">
               <span className="jj-heritage__curtain-panel jj-heritage__curtain-panel--left" />
               <span className="jj-heritage__curtain-panel jj-heritage__curtain-panel--right" />
@@ -588,16 +455,14 @@ export default function HeritageSection() {
             </div>
           </div>
 
-          {/* CARD CONTROLS */}
           <div className="jj-heritage__card-controls flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-[#69A88B]" />
               <span className="text-[9px] font-black tracking-[0.13em] text-[#547A79]">
                 {isFlipped ? "SISI CERITA" : "SISI VISUAL"}
               </span>
-
               <span className="text-[9px] text-[#8CA29A]">
-                · Kartu {activeStory.number} dari 07
+                · Kartu {activeStory.number} dari {String(HERITAGE_STORIES.length).padStart(2, "0")}
               </span>
             </div>
 
@@ -634,7 +499,6 @@ export default function HeritageSection() {
           </div>
         </div>
 
-        {/* STORY COLLECTION */}
         <div data-scroll-reveal className="mt-16 sm:mt-20">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -654,8 +518,8 @@ export default function HeritageSection() {
           </div>
 
           <div className="jj-heritage__story-rail flex gap-4 overflow-x-auto pb-5">
-            {visibleStories.map((story, index) => {
-              const Icon = story.icon;
+            {visibleStories.map((story) => {
+              const Icon = STORY_ICONS[story.icon] ?? Landmark;
               const isActive = activeId === story.id;
 
               return (
@@ -671,13 +535,18 @@ export default function HeritageSection() {
                       : "border-white/70 bg-white/40 backdrop-blur-xl hover:-translate-y-2 hover:border-white hover:bg-white/80 hover:shadow-xl"
                   }`}
                 >
-                  <div className="jj-heritage__deck-image relative h-[155px] overflow-hidden" style={{ backgroundColor: story.colorLight }}>
+                  <div
+                    className="jj-heritage__deck-image relative h-[155px] overflow-hidden"
+                    style={{ backgroundColor: story.colorLight }}
+                  >
                     <img
                       src={story.image}
                       alt={story.imageAlt}
                       loading="lazy"
                       referrerPolicy="no-referrer"
-                      onError={(event) => event.currentTarget.classList.add("is-failed")}
+                      onError={(event) =>
+                        event.currentTarget.classList.add("is-failed")
+                      }
                       className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
                     />
 
@@ -715,7 +584,9 @@ export default function HeritageSection() {
                       </span>
                     </div>
 
-                    <span className={`jj-heritage__deck-arrow ${isActive ? "is-active" : ""}`}>
+                    <span
+                      className={`jj-heritage__deck-arrow ${isActive ? "is-active" : ""}`}
+                    >
                       <ArrowUpRight size={16} />
                     </span>
                   </div>
@@ -725,7 +596,6 @@ export default function HeritageSection() {
           </div>
         </div>
 
-        {/* CLOSING ORNAMENT */}
         <div className="jj-heritage__closing mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#A7C9BF]/55 pt-6">
           <div className="flex items-center gap-3">
             <div className="jj-heritage__closing-mark">
@@ -742,10 +612,41 @@ export default function HeritageSection() {
             </div>
           </div>
 
-          <span className="text-[12px] font-bold tracking-wide text-[#8B9D93]">
+          <span className="text-[10px] font-bold tracking-wide text-[#8B9D93]">
             SETIAP WARISAN MEMILIKI CERITA.
           </span>
         </div>
+      </div>
+
+      <div className="jj-heritage__wave-transition" aria-hidden="true">
+        <svg
+          viewBox="0 0 1440 320"
+          preserveAspectRatio="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            fill="#C5F0F5"
+            fillOpacity=".65"
+            d="M0 190 C150 135 250 146 365 177 C490 214 610 218 730 178 C850 138 900 75 1015 98 C1130 120 1190 205 1300 213 C1360 217 1410 187 1440 170 L1440 320 L0 320 Z"
+          />
+          <path
+            fill="#20B8D5"
+            fillOpacity=".42"
+            d="M0 211 C140 169 250 169 365 192 C490 220 620 230 742 187 C855 147 920 100 1020 121 C1130 145 1210 224 1310 229 C1370 231 1417 204 1440 191 L1440 320 L0 320 Z"
+          />
+          <path
+            fill="#075B75"
+            d="M0 224 L40 213.3 C80 203 160 181 240 181.3 C320 181 400 203 480 213.3 C560 224 640 224 720 192 C800 160 880 96 960 106.7 C1040 117 1120 203 1200 224 C1280 245 1360 203 1400 181.3 L1440 160 L1440 320 L0 320 Z"
+          />
+          <path
+            d="M0 223 C150 181 205 173 280 181 C380 193 450 223 560 220 C675 216 720 178 820 132 C930 81 1000 108 1100 181 C1190 245 1270 232 1350 196 C1390 179 1416 165 1440 160"
+            fill="none"
+            stroke="#D8F6F0"
+            strokeOpacity=".42"
+            strokeWidth="2"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
       </div>
     </section>
   );

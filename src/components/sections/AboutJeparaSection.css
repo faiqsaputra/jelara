@@ -1,0 +1,1157 @@
+.jj-about {
+  --about-ink: #183b45;
+  --about-ocean: #075b75;
+  --about-aqua: #20b8d5;
+  --about-gold: #c18a3f;
+  --about-coral: #f17a50;
+  --about-paper: #fffdf7;
+  --about-muted: #71858a;
+  position: relative;
+  isolation: isolate;
+  background: #f7f9f2;
+  color: var(--about-ink);
+}
+
+.jj-about__background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #f7f9f2;
+  pointer-events: none;
+}
+
+.jj-about__wave-transition {
+  position: absolute;
+  right: 0;
+  left: 0;
+  z-index: 0;
+  height: 170px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.jj-about__wave-transition--top {
+  top: 0;
+  transform: rotate(180deg);
+}
+
+.jj-about__wave-transition--bottom {
+  bottom: 0;
+}
+
+.jj-about__wave-transition svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.jj-about__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.65fr);
+  align-items: end;
+  gap: 40px;
+  margin-bottom: 48px;
+}
+
+.jj-about__eyebrow {
+  display: inline-flex;
+  border-bottom: 2px solid var(--about-gold);
+  padding-bottom: 8px;
+  color: var(--about-ocean);
+  font-family: monospace;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+}
+
+.jj-about__header h2 {
+  max-width: 760px;
+  margin-top: 18px;
+  color: var(--about-ink);
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: clamp(39px, 5.5vw, 72px);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.065em;
+}
+
+.jj-about__header h2 span {
+  display: block;
+  margin-top: 7px;
+  color: var(--about-gold);
+}
+
+.jj-about__header > p {
+  max-width: 390px;
+  justify-self: end;
+  margin-bottom: 5px;
+  border-left: 2px solid var(--about-gold);
+  padding-left: 18px;
+  color: var(--about-muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.jj-about__heading-line {
+  width: 90px;
+  height: 3px;
+  margin-top: 22px;
+  border-radius: 99px;
+  background: var(--about-gold);
+}
+
+.jj-about__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(380px, 1.16fr) minmax(0, 0.96fr);
+  grid-template-rows: minmax(350px, auto) minmax(275px, auto);
+  grid-template-areas:
+    "achievements monument history"
+    "motto monument identity";
+  align-items: stretch;
+  gap: 24px;
+}
+
+.jj-about__section-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #8a9891;
+  font-family: monospace;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+
+.jj-about__section-label > span:first-child {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid #dfc99e;
+  color: #a47a3c;
+  font-size: 9px;
+}
+
+.jj-about__achievements,
+.jj-about__history,
+.jj-about__motto,
+.jj-about__identity {
+  position: relative;
+  min-width: 0;
+}
+
+.jj-about__achievements {
+  grid-area: achievements;
+  border-top: 3px solid var(--about-gold);
+  border-bottom: 1px solid #dce5dc;
+  padding: 19px 17px 15px 0;
+}
+
+.jj-about__achievements h3 {
+  max-width: 300px;
+  margin-top: 20px;
+  color: var(--about-ink);
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+
+.jj-about__achievements h3 span {
+  color: var(--about-gold);
+}
+
+.jj-about__card-intro {
+  max-width: 320px;
+  margin-top: 9px;
+  color: var(--about-muted);
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.jj-about__achievement-list {
+  display: grid;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.jj-about__achievement {
+  display: grid;
+  grid-template-columns: 25px minmax(0, 1fr);
+  gap: 11px;
+  border-top: 1px solid #e4e9df;
+  padding-top: 12px;
+}
+
+.jj-about__achievement-number {
+  color: #c08c41;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.jj-about__achievement-content > span {
+  color: #a47b45;
+  font-family: monospace;
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+
+.jj-about__achievement-content h4 {
+  margin-top: 3px;
+  color: var(--about-ink);
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.jj-about__achievement-content p {
+  margin-top: 5px;
+  color: var(--about-muted);
+  font-size: 9px;
+  line-height: 1.75;
+}
+
+.jj-about__achievement-content a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 7px;
+  color: var(--about-ocean);
+  font-size: 7px;
+  font-weight: 900;
+}
+
+.jj-about__achievement-content a:hover {
+  color: var(--about-coral);
+}
+
+.jj-about__archive-footer {
+  margin-top: 19px;
+  color: #a1aaa0;
+  font-family: monospace;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.jj-about__monument {
+  grid-area: monument;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 4px;
+}
+
+.jj-about__monument-heading {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid #dfe8dd;
+  padding: 4px 2px 11px;
+  color: #82938a;
+  font-family: monospace;
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: 0.11em;
+}
+
+.jj-about__monument-heading > span:last-child {
+  color: #b28b52;
+}
+
+.jj-about__monument-art {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: 440px;
+  flex: 1;
+  place-items: center;
+  isolation: isolate;
+}
+
+.jj-about__monument-halo {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  z-index: -1;
+  width: 78%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(193, 138, 63, 0.2);
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.jj-about__monument-halo::before {
+  position: absolute;
+  inset: 18px;
+  border: 1px solid rgba(7, 91, 117, 0.11);
+  border-radius: 50%;
+  content: "";
+}
+
+.jj-about__monument-placeholder {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #b58a4c;
+  font-family: monospace;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+
+.jj-about__monument-placeholder small {
+  color: var(--about-ocean);
+  font-size: 18px;
+  letter-spacing: 0.2em;
+}
+
+.jj-about__monument-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 510px;
+  height: 100%;
+  max-height: 550px;
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 18px 15px rgba(36, 48, 38, 0.14));
+  will-change: transform;
+}
+
+.jj-about__monument-caption {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid #dfe8dd;
+  padding-top: 10px;
+  color: #748b82;
+  font-family: monospace;
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+}
+
+.jj-about__monument-caption > span:last-child {
+  color: #b28b52;
+}
+
+.jj-about__hero-selector {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 15px;
+}
+
+.jj-about__hero-selector button {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #dce5dc;
+  border-radius: 3px;
+  padding: 6px 9px;
+  background: rgba(255, 255, 255, 0.65);
+  color: #75877e;
+  font-size: 8px;
+  font-weight: 800;
+  transition:
+    color 200ms ease,
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+
+.jj-about__hero-selector button:hover,
+.jj-about__hero-selector button.is-active {
+  border-color: var(--about-ocean);
+  background: var(--about-ocean);
+  color: white;
+}
+
+.jj-about__hero-selector button > span {
+  color: #c89f5d;
+  font-family: monospace;
+  font-size: 7px;
+}
+
+.jj-about__hero-story {
+  width: 100%;
+  margin-top: 15px;
+  text-align: center;
+}
+
+.jj-about__hero-story > span {
+  color: #b48a4f;
+  font-family: monospace;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+
+.jj-about__hero-story h3 {
+  margin-top: 5px;
+  color: var(--about-ink);
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+
+.jj-about__hero-story strong {
+  display: block;
+  margin-top: 3px;
+  color: var(--about-ocean);
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.jj-about__hero-story p {
+  max-width: 440px;
+  margin: 8px auto 0;
+  color: var(--about-muted);
+  font-size: 9px;
+  line-height: 1.8;
+}
+
+.jj-about__monument-credit {
+  margin-top: 9px;
+  color: #a2aaa0;
+  font-family: monospace;
+  font-size: 7px;
+  letter-spacing: 0.08em;
+}
+
+.jj-about__history {
+  grid-area: history;
+  min-width: 0;
+  border-top: 3px solid var(--about-ocean);
+  padding: 19px 0 15px 4px;
+}
+
+.jj-about__history-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 19px;
+  margin-bottom: 13px;
+}
+
+.jj-about__history-heading > div > span {
+  color: #b38a4d;
+  font-family: monospace;
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+
+.jj-about__history-heading h3 {
+  max-width: 250px;
+  margin-top: 5px;
+  color: var(--about-ink);
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: clamp(21px, 2vw, 26px);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.05em;
+}
+
+.jj-about__book-volume {
+  flex-shrink: 0;
+  border-bottom: 2px solid #d5b37c;
+  padding-bottom: 5px;
+  color: #a77f47;
+  font-family: monospace;
+  font-size: 8px;
+  font-weight: 900;
+}
+
+.jj-about__book {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #d9ccb2;
+  border-radius: 3px 8px 8px 3px;
+  background: #efe5d1;
+  box-shadow:
+    0 10px 22px rgba(64, 57, 39, 0.1),
+    0 3px 5px rgba(64, 57, 39, 0.05);
+}
+
+.jj-about__book-topline {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid #ded2bc;
+  padding: 8px 13px 8px 18px;
+  background: #e8dec9;
+  color: #8a795e;
+  font-family: monospace;
+  font-size: 6px;
+  font-weight: 900;
+  letter-spacing: 0.07em;
+}
+
+.jj-about__book-spread {
+  position: relative;
+  display: grid;
+  min-height: 265px;
+  grid-template-columns: minmax(0, 0.3fr) minmax(0, 0.7fr);
+  padding: 14px 13px 14px 18px;
+  background: #f5eddd;
+}
+
+.jj-about__book-index {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid #dfd2bb;
+  padding: 13px 13px 11px 0;
+  color: #8b795d;
+}
+
+.jj-about__book-index > span:first-child {
+  font-family: monospace;
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+
+.jj-about__book-index > strong {
+  margin-top: 13px;
+  color: #b38a4d;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: clamp(43px, 5vw, 61px);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.08em;
+}
+
+.jj-about__book-index-line {
+  width: 32px;
+  height: 2px;
+  margin-top: 13px;
+  background: #c4934c;
+}
+
+.jj-about__book-index > span:nth-of-type(2) {
+  margin-top: 14px;
+  color: #9b835f;
+  font-family: monospace;
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.jj-about__book-index > p {
+  margin-top: 7px;
+  color: #877d6a;
+  font-size: 8px;
+  line-height: 1.7;
+}
+
+.jj-about__book-index > small {
+  margin-top: 15px;
+  color: #b08a56;
+  font-family: monospace;
+  font-size: 6px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.jj-about__book-story {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 12px 8px 12px 18px;
+  color: #514c40;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.jj-about__book-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #a58450;
+  font-family: monospace;
+  font-size: 6px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.jj-about__book-year {
+  display: block;
+  margin-top: 20px;
+  color: #a77f47;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: clamp(22px, 2.5vw, 29px);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+
+.jj-about__book-story h4 {
+  margin-top: 5px;
+  color: #244d56;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: clamp(14px, 1.5vw, 17px);
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+
+.jj-about__book-story p {
+  margin-top: 11px;
+  color: #756f61;
+  font-size: 9px;
+  line-height: 1.8;
+}
+
+.jj-about__book-story > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 13px;
+  color: #08728a;
+  font-size: 7px;
+  font-weight: 900;
+}
+
+.jj-about__book-story > a:hover {
+  color: var(--about-coral);
+}
+
+.jj-about__book-pagination {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  border-top: 1px solid #ddd0b8;
+  padding: 7px 13px 7px 18px;
+  background: #e8dec9;
+}
+
+.jj-about__book-pagination > button {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid #d4c3a5;
+  border-radius: 2px;
+  background: #f8f0df;
+  color: #806d50;
+  font-size: 12px;
+  transition:
+    color 200ms ease,
+    background-color 200ms ease;
+}
+
+.jj-about__book-pagination > button:hover {
+  background: var(--about-ocean);
+  color: white;
+}
+
+.jj-about__book-pagination > span {
+  color: #8c7858;
+  font-family: monospace;
+  font-size: 7px;
+  font-weight: 900;
+}
+
+.jj-about__book-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.jj-about__book-dots > button {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #c6b99f;
+  transition:
+    width 200ms ease,
+    border-radius 200ms ease,
+    background-color 200ms ease;
+}
+
+.jj-about__book-dots > button.is-active {
+  width: 17px;
+  border-radius: 99px;
+  background: var(--about-ocean);
+}
+
+.jj-about__book-timer {
+  margin-top: 11px;
+}
+
+.jj-about__timer-track {
+  height: 3px;
+  overflow: hidden;
+  background: #e3e9de;
+}
+
+.jj-about__timer-track > span {
+  display: block;
+  height: 100%;
+  background: var(--about-gold);
+  transition: width 950ms linear;
+}
+
+.jj-about__timer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 7px;
+  color: #929c91;
+  font-family: monospace;
+  font-size: 6px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+}
+
+.jj-about__timer-footer > div {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.jj-about__timer-footer > div > span {
+  color: #b18a4e;
+}
+
+.jj-about__timer-footer button {
+  color: var(--about-ocean);
+  font-size: 7px;
+  font-weight: 900;
+}
+
+.jj-about__timer-footer button:hover {
+  color: var(--about-coral);
+}
+
+.jj-about__motto {
+  grid-area: motto;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  border-left: 3px solid var(--about-gold);
+  padding: 19px 16px 18px 18px;
+  background: #fff8e9;
+}
+
+.jj-about__motto-overline {
+  display: block;
+  margin-top: 22px;
+  color: #a47a3c;
+  font-family: monospace;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+
+.jj-about__motto h3 {
+  margin-top: 8px;
+  color: var(--about-ocean);
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: clamp(25px, 2.5vw, 35px);
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+}
+
+.jj-about__motto > p {
+  margin-top: 12px;
+  color: #77847a;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.jj-about__motto-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 17px;
+  border-top: 1px solid #e8ddc8;
+  padding-top: 12px;
+  color: #9f8151;
+  font-family: monospace;
+  font-size: 8px;
+  font-weight: 900;
+}
+
+.jj-about__motto-date > span:nth-child(2) {
+  color: var(--about-ocean);
+}
+
+.jj-about__motto-date > span:last-child {
+  margin-left: auto;
+  color: #9a9e91;
+  font-size: 6px;
+}
+
+.jj-about__motto > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  align-self: flex-start;
+  margin-top: 14px;
+  color: var(--about-ocean);
+  font-size: 8px;
+  font-weight: 900;
+}
+
+.jj-about__identity {
+  grid-area: identity;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  border-top: 3px solid #4f9d9b;
+  border-bottom: 1px solid #dce5dc;
+  padding: 19px 0 17px 4px;
+}
+
+.jj-about__identity-kicker {
+  display: block;
+  margin-top: 24px;
+  color: #79938a;
+  font-family: monospace;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+
+.jj-about__identity > h3 {
+  margin-top: 5px;
+  color: var(--about-ocean);
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: clamp(27px, 2.7vw, 38px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.jj-about__identity > p {
+  margin-top: 11px;
+  color: var(--about-muted);
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.jj-about__identity-list {
+  display: grid;
+  gap: 0;
+  margin-top: 15px;
+}
+
+.jj-about__identity-list > div {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border-top: 1px solid #dfe8dd;
+  padding: 9px 0;
+}
+
+.jj-about__identity-list > div > span {
+  color: #bd9458;
+  font-family: monospace;
+  font-size: 8px;
+  font-weight: 900;
+}
+
+.jj-about__identity-list > div > strong {
+  color: #52736e;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.jj-about__identity > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  align-self: flex-start;
+  margin-top: 12px;
+  color: var(--about-ocean);
+  font-size: 8px;
+  font-weight: 900;
+}
+
+.jj-about__identity > a:hover,
+.jj-about__motto > a:hover {
+  color: var(--about-coral);
+}
+
+.jj-about__closing {
+  max-width: 670px;
+  margin: 48px auto 0;
+  border-top: 1px solid #dce5dc;
+  padding-top: 22px;
+  text-align: center;
+}
+
+.jj-about__closing > span {
+  color: #b18a4e;
+  font-family: monospace;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.13em;
+}
+
+.jj-about__closing > p {
+  margin-top: 9px;
+  color: #71858a;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: clamp(15px, 1.7vw, 19px);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+@media (max-width: 1150px) {
+  .jj-about__layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "monument monument"
+      "achievements history"
+      "motto identity";
+    gap: 22px;
+  }
+
+  .jj-about__monument {
+    width: 100%;
+    max-width: 610px;
+    justify-self: center;
+  }
+
+  .jj-about__monument-art {
+    min-height: 530px;
+  }
+
+  .jj-about__monument-image {
+    max-height: 540px;
+  }
+
+  .jj-about__achievements,
+  .jj-about__history {
+    min-height: 355px;
+  }
+
+  .jj-about__motto,
+  .jj-about__identity {
+    min-height: 260px;
+  }
+
+  .jj-about__book-spread {
+    grid-template-columns: minmax(0, 0.28fr) minmax(0, 0.72fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .jj-about__wave-transition {
+    height: 155px;
+  }
+
+  .jj-about__header {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-bottom: 34px;
+  }
+
+  .jj-about__header > p {
+    max-width: 550px;
+    justify-self: start;
+    font-size: 11px;
+  }
+
+  .jj-about__layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "monument"
+      "achievements"
+      "history"
+      "motto"
+      "identity";
+    gap: 25px;
+  }
+
+  .jj-about__monument {
+    max-width: 500px;
+  }
+
+  .jj-about__monument-art {
+    min-height: 470px;
+  }
+
+  .jj-about__monument-image {
+    max-height: 490px;
+  }
+
+  .jj-about__achievements,
+  .jj-about__history {
+    min-height: 0;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .jj-about__achievement-list {
+    gap: 13px;
+  }
+
+  .jj-about__history-heading h3 {
+    max-width: 310px;
+  }
+
+  .jj-about__book-spread {
+    min-height: 270px;
+    grid-template-columns: minmax(0, 0.29fr) minmax(0, 0.71fr);
+  }
+
+  .jj-about__book-index > strong {
+    font-size: 54px;
+  }
+
+  .jj-about__book-story {
+    padding-left: 17px;
+  }
+
+  .jj-about__book-story h4 {
+    font-size: 18px;
+  }
+
+  .jj-about__book-story p {
+    font-size: 10px;
+  }
+
+  .jj-about__motto,
+  .jj-about__identity {
+    min-height: 0;
+    padding: 20px;
+  }
+
+  .jj-about__motto-date > span:last-child {
+    font-size: 7px;
+  }
+
+  .jj-about__closing {
+    margin-top: 35px;
+  }
+}
+
+@media (max-width: 420px) {
+  .jj-about__monument-art {
+    min-height: 380px;
+  }
+
+  .jj-about__monument-image {
+    max-height: 410px;
+  }
+
+  .jj-about__monument-heading {
+    font-size: 6px;
+  }
+
+  .jj-about__hero-selector {
+    gap: 4px;
+  }
+
+  .jj-about__hero-selector button {
+    padding-inline: 7px;
+    font-size: 7px;
+  }
+
+  .jj-about__hero-story h3 {
+    font-size: 19px;
+  }
+
+  .jj-about__hero-story p {
+    font-size: 8px;
+  }
+
+  .jj-about__book-spread {
+    min-height: 280px;
+    grid-template-columns: minmax(0, 0.27fr) minmax(0, 0.73fr);
+    padding-right: 8px;
+    padding-left: 13px;
+  }
+
+  .jj-about__book-index {
+    padding-right: 9px;
+  }
+
+  .jj-about__book-index > strong {
+    font-size: 41px;
+  }
+
+  .jj-about__book-index > p {
+    font-size: 7px;
+  }
+
+  .jj-about__book-story {
+    padding-left: 13px;
+  }
+
+  .jj-about__book-story h4 {
+    font-size: 15px;
+  }
+
+  .jj-about__book-story p {
+    font-size: 8px;
+    line-height: 1.7;
+  }
+
+  .jj-about__book-topline {
+    font-size: 5px;
+  }
+
+  .jj-about__timer-footer {
+    font-size: 5px;
+  }
+
+  .jj-about__motto h3 {
+    font-size: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jj-about *,
+  .jj-about *::before,
+  .jj-about *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .jj-about__monument-image {
+    transform: none;
+  }
+}

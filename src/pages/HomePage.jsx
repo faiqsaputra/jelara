@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import HeroSection from "../components/sections/HeroSection";
+import AboutJeparaSection from "../components/sections/AboutJeparaSection";
 import ExploreSection from "../components/sections/ExploreSection";
 import HeritageSection from "../components/sections/HeritageSection";
 import JourneySection from "../components/sections/JourneySection";
@@ -18,10 +19,10 @@ export default function HomePage() {
     const page = pageRef.current;
 
     if (!page || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
+      return undefined;
     }
 
-    const ctx = gsap.context(() => {
+    const context = gsap.context(() => {
       const progressBar = page.querySelector("[data-scroll-progress]");
       const heroBackground = page.querySelector(".jj-hero__background");
 
@@ -75,12 +76,12 @@ export default function HomePage() {
 
     return () => {
       window.clearTimeout(timer);
-      ctx.revert();
+      context.revert();
     };
   }, []);
 
   useEffect(() => {
-    if (!hash || pathname !== "/") return;
+    if (!hash || pathname !== "/") return undefined;
 
     const targetId = decodeURIComponent(hash.slice(1));
 
@@ -117,13 +118,21 @@ export default function HomePage() {
 
   return (
     <div ref={pageRef} className="relative min-h-svh w-full overflow-x-clip">
-      <div className="pointer-events-none fixed inset-x-0 top-0 z-[200] h-[3px] bg-ocean-950/10" aria-hidden="true">
-        <span data-scroll-progress className="block h-full w-full origin-left scale-x-0 bg-gradient-to-r from-teak-700 via-coral-500 to-ocean-500" />
+      <div
+        className="pointer-events-none fixed inset-x-0 top-0 z-[200] h-[3px] bg-ocean-950/10"
+        aria-hidden="true"
+      >
+        <span
+          data-scroll-progress
+          className="block h-full w-full origin-left scale-x-0 bg-gradient-to-r from-teak-700 via-coral-500 to-ocean-500"
+        />
       </div>
 
       <div id="beranda" className="scroll-mt-24">
         <HeroSection />
       </div>
+
+      <AboutJeparaSection />
 
       <div id="jelajah" className="scroll-mt-24">
         <ExploreSection />
