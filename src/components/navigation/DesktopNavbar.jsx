@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
@@ -6,19 +6,17 @@ import { isNavActive } from "./navigation-data";
 
 const DESKTOP_LINKS = [
   { id: "beranda", label: "Beranda", path: "/#beranda" },
+  { id: "tentang-jepara", label: "Tentang Jepara", path: "/#tentang-jepara" },
   { id: "jelajah", label: "Jelajah", path: "/#jelajah" },
   { id: "warisan", label: "Warisan Jepara", path: "/#warisan" },
   { id: "jejak", label: "Jejak Jepara", path: "/#jejak" },
 ];
 
+const SECTION_IDS = DESKTOP_LINKS.map((item) => item.id);
+
 function CarvedOrnament() {
   return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 300 76"
-      fill="none"
-      className="jj-nav-ornament"
-    >
+    <svg aria-hidden="true" viewBox="0 0 300 76" fill="none" className="jj-nav-ornament">
       <g stroke="#D9B47C" strokeWidth="1.2" strokeLinecap="round">
         <path d="M2 70C34 68 34 32 63 30C83 28 90 49 76 58C67 64 54 58 58 48C62 40 72 44 70 51" />
         <path d="M12 70C38 63 38 42 62 40C76 39 80 52 72 58" />
@@ -53,11 +51,7 @@ function NavItem({ item, active, highlighted, onHover, onFocus }) {
       onFocusCapture={() => onFocus(item.id)}
       whileHover={{ y: -1 }}
       whileTap={{ scale: 0.96 }}
-      transition={{
-        type: "spring",
-        stiffness: 400,
-        damping: 22,
-      }}
+      transition={{ type: "spring", stiffness: 400, damping: 22 }}
     >
       {selected && (
         <motion.span
@@ -74,10 +68,8 @@ function NavItem({ item, active, highlighted, onHover, onFocus }) {
 
       <Link
         to={item.path}
-        aria-current={active ? "page" : undefined}
-        className={`jj-nav-link ${
-          selected || active ? "jj-nav-link-active" : ""
-        }`}
+        aria-current={active ? "location" : undefined}
+        className={`jj-nav-link ${selected || active ? "jj-nav-link-active" : ""}`}
       >
         <span>{item.label}</span>
 
@@ -85,11 +77,7 @@ function NavItem({ item, active, highlighted, onHover, onFocus }) {
           <motion.span
             layoutId="jj-nav-active-dot"
             className="jj-nav-active-dot"
-            transition={{
-              type: "spring",
-              stiffness: 420,
-              damping: 26,
-            }}
+            transition={{ type: "spring", stiffness: 420, damping: 26 }}
           />
         )}
       </Link>
@@ -109,36 +97,110 @@ function NavItem({ item, active, highlighted, onHover, onFocus }) {
 export default function DesktopNavbar() {
   const location = useLocation();
   const reducedMotion = useReducedMotion();
-  const [hovered, setHovered] = useState(null);
 
-  const activeItem =
-    DESKTOP_LINKS.find((item) =>
-      isNavActive(location.pathname, item.path)
-    )?.id ?? "beranda";
+  const [hovered, setHovered] = useState(null);
+  const [activeSection, setActiveSection] = useState("beranda");
+
+  const isHomePage = location.pathname === "/";
+
+  useEffect(() => {
+    if (!isHomePage) return undefined;
+
+    let animationFrame = null;
+
+    const updateActiveSection = () => {
+      if (animationFrame) return;
+
+      animationFrame = window.requestAnimationFrame(() => {
+        animationFrame = null;
+
+        const activationLine = window.innerHeight * 0.4;
+
+        const sections = SECTION_IDS.map((id) => {
+          const element = document.getElementById(id);
+
+          return element
+            ? { id, rect: element.getBoundingClientRect() }
+            : null;
+        }).filter(Boolean);
+
+        const currentSection = sections.find(
+          ({ rect }) =>
+            rect.top <= activationLine && rect.bottom > activationLine,
+        );
+
+        if (currentSection) {
+          setActiveSection(currentSection.id);
+          return;
+        }
+
+        const nextSection = sections
+          .filter(({ rect }) => rect.top > activationLine)
+          .sort((a, b) => a.rect.top - b.rect.top)[0];
+
+        if (nextSection) {
+          setActiveSection(nextSection.id);
+          return;
+        }
+
+        if (sections.length > 0) {
+          setActiveSection(sections[sections.length - 1].id);
+        }
+      });
+    };
+
+    const syncHash = () => {
+      const targetId = decodeURIComponent(location.hash.slice(1));
+
+      if (SECTION_IDS.includes(targetId)) {
+        setActiveSection(targetId);
+      }
+
+      updateActiveSection();
+    };
+
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection);
+
+    syncHash();
+
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+
+      if (animationFrame) {
+        window.cancelAnimationFrame(animationFrame);
+      }
+    };
+  }, [isHomePage, location.hash]);
+
+  useEffect(() => {
+    setHovered(null);
+
+    if (!isHomePage) return;
+
+    const targetId = decodeURIComponent(location.hash.slice(1));
+
+    if (SECTION_IDS.includes(targetId)) {
+      setActiveSection(targetId);
+    }
+  }, [location.pathname, location.hash, isHomePage]);
+
+  const routeActiveItem = DESKTOP_LINKS.find((item) =>
+    isNavActive(location.pathname, item.path),
+  )?.id;
+
+  const activeItem = isHomePage
+    ? activeSection
+    : routeActiveItem;
 
   const highlighted = hovered ?? activeItem;
 
   return (
     <motion.header
-      initial={
-        reducedMotion
-          ? false
-          : {
-              opacity: 0,
-              y: -28,
-              scale: 0.96,
-            }
-      }
-      animate={{
-        opacity: 1,
-        y: 0,
-        scale: 1,
-      }}
-      transition={{
-        duration: 0.8,
-        delay: 0.12,
-        ease: [0.22, 1, 0.36, 1],
-      }}
+      initial={reducedMotion ? false : { opacity: 0, y: -28, scale: 0.96 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.8, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
       className="jj-desktop-header"
     >
       <nav
@@ -159,19 +221,8 @@ export default function DesktopNavbar() {
             src="/images/logo.png"
             alt="Jelajah Jepara"
             draggable="false"
-            whileHover={
-              reducedMotion
-                ? {}
-                : {
-                    scale: 1.035,
-                    rotate: -0.5,
-                  }
-            }
-            transition={{
-              type: "spring",
-              stiffness: 300,
-              damping: 18,
-            }}
+            whileHover={reducedMotion ? {} : { scale: 1.035, rotate: -0.5 }}
+            transition={{ type: "spring", stiffness: 300, damping: 18 }}
             className="h-auto w-[154px] object-contain xl:w-[174px]"
           />
         </Link>
@@ -189,8 +240,8 @@ export default function DesktopNavbar() {
           ))}
         </div>
 
-        <Link to="/jelajah" className="jj-nav-cta group">
-          <span>Mulai Jelajah</span>
+        <Link to="/komunitas" className="jj-nav-cta group">
+          <span>Join Komunitas</span>
 
           <ArrowUpRight
             size={15}

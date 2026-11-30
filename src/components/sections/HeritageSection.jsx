@@ -146,10 +146,7 @@ export default function HeritageSection() {
           className="mb-10 flex flex-col justify-between gap-7 lg:mb-14 lg:flex-row lg:items-end"
         >
           <div className="max-w-3xl">
-            <div className="jj-heritage__eyebrow">
-              <Landmark size={15} />
-              <span>03 / ART, CULTURE & HERITAGE</span>
-            </div>
+            
 
             <h2 className="mt-6 font-heading text-4xl font-black leading-[0.98] tracking-[-0.065em] text-[#063A4A] sm:text-5xl lg:text-7xl">
               Warisan yang
@@ -502,11 +499,6 @@ export default function HeritageSection() {
         <div data-scroll-reveal className="mt-16 sm:mt-20">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <div className="flex items-center gap-2 text-[9px] font-black tracking-[0.2em] text-[#A66A36]">
-                <Sparkles size={13} />
-                COLLECT THE STORIES
-              </div>
-
               <h3 className="mt-3 font-heading text-2xl font-black tracking-[-0.045em] text-[#063A4A] sm:text-4xl">
                 Buka cerita lainnya.
               </h3>

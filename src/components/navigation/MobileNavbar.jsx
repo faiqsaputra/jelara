@@ -24,6 +24,12 @@ const MOBILE_TABS = [
     icon: House,
   },
   {
+    id: "tentang-jepara",
+    label: "Tentang",
+    path: "/#tentang-jepara",
+    icon: Landmark,
+  },
+  {
     id: "jelajah",
     label: "Jelajah",
     path: "/#jelajah",
@@ -33,22 +39,25 @@ const MOBILE_TABS = [
     id: "warisan",
     label: "Warisan",
     path: "/#warisan",
-    icon: Landmark,
-  },
-  {
-    id: "jejak",
-    label: "Jejak",
-    path: "/#jejak",
-    icon: Footprints,
+    icon: Hammer,
   },
 ];
 
 const MORE_LINKS = [
   {
+    id: "jejak",
+    label: "Jejak Jepara",
+    description: "Mengenal alam dan kehidupan Jepara",
+    path: "/#jejak",
+    sectionId: "jejak",
+    icon: Footprints,
+  },
+  {
     id: "hayati",
     label: "Flora & Fauna",
     description: "Keanekaragaman hayati Jepara",
     path: "/#jejak",
+    sectionId: "jejak",
     icon: Leaf,
   },
   {
@@ -56,6 +65,7 @@ const MORE_LINKS = [
     label: "Seni & Kerajinan",
     description: "Ukiran dan karya lokal Jepara",
     path: "/#warisan",
+    sectionId: "warisan",
     icon: Hammer,
   },
   {
@@ -63,6 +73,7 @@ const MORE_LINKS = [
     label: "Kuliner Khas",
     description: "Menjelajahi cita rasa Jepara",
     path: "/#jejak",
+    sectionId: "jejak",
     icon: Utensils,
   },
   {
@@ -70,8 +81,17 @@ const MORE_LINKS = [
     label: "Tradisi & Sejarah",
     description: "Mengenal warisan budaya Jepara",
     path: "/#warisan",
+    sectionId: "warisan",
     icon: BookOpen,
   },
+];
+
+const SECTION_IDS = [
+  "beranda",
+  "tentang-jepara",
+  "jelajah",
+  "warisan",
+  "jejak",
 ];
 
 const BUBBLE_TRANSITION = {
@@ -81,19 +101,19 @@ const BUBBLE_TRANSITION = {
   mass: 0.75,
 };
 
-function isPathActive(pathname, path) {
-  if (path === "/") return pathname === "/";
-  return pathname === path || pathname.startsWith(`${path}/`);
+function getHashSection(hash) {
+  const sectionId = hash.replace("#", "");
+  return SECTION_IDS.includes(sectionId) ? sectionId : null;
 }
 
-function MobileHeader({ reducedMotion }) {
+function MobileHeader({ reducedMotion, communityActive }) {
   return (
     <motion.header
       initial={reducedMotion ? false : { opacity: 0, y: -18 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{
-        duration: 0.65,
-        delay: 0.1,
+        duration: reducedMotion ? 0.01 : 0.65,
+        delay: reducedMotion ? 0 : 0.1,
         ease: [0.22, 1, 0.36, 1],
       }}
       className="jj-mobile-topbar"
@@ -103,15 +123,15 @@ function MobileHeader({ reducedMotion }) {
         aria-label="Jelajah Jepara, kembali ke beranda"
         className="jj-mobile-top-logo"
       >
-        <img
-          src="/images/logo.svg"
-          alt="Jelajah Jepara"
-          draggable="false"
-        />
+        <img src="/images/logo.svg" alt="Jelajah Jepara" draggable="false" />
       </Link>
 
-      <Link to="/jelajah" className="jj-mobile-start-button">
-        <span>Mulai Jelajah</span>
+      <Link
+        to="/komunitas"
+        aria-current={communityActive ? "page" : undefined}
+        className={`jj-mobile-start-button ${communityActive ? "is-active" : ""}`}
+      >
+        <span>Join Komunitas</span>
         <ArrowUpRight size={15} />
       </Link>
     </motion.header>
@@ -123,11 +143,7 @@ function ActiveBubble({ children, reducedMotion }) {
     <motion.span
       layoutId="jj-mobile-active-bubble"
       className="jj-mobile-active-bubble"
-      transition={
-        reducedMotion
-          ? { duration: 0.01 }
-          : BUBBLE_TRANSITION
-      }
+      transition={reducedMotion ? { duration: 0.01 } : BUBBLE_TRANSITION}
     >
       {children}
       <span className="jj-mobile-bubble-shine" />
@@ -146,7 +162,7 @@ function MobileTab({ item, active, reducedMotion }) {
       <Link
         to={item.path}
         aria-label={item.label}
-        aria-current={active ? "page" : undefined}
+        aria-current={active ? "location" : undefined}
         className={`jj-mobile-tab ${active ? "is-active" : ""}`}
       >
         <span className="jj-mobile-tab-icon">
@@ -198,7 +214,7 @@ function MoreTab({ open, activeRoute, onClick, reducedMotion }) {
   );
 }
 
-function MoreMenuPanel({ pathname, onClose, reducedMotion }) {
+function MoreMenuPanel({ activeSection, onClose, reducedMotion }) {
   return (
     <>
       <motion.button
@@ -260,16 +276,12 @@ function MoreMenuPanel({ pathname, onClose, reducedMotion }) {
         <div className="jj-mobile-more-grid">
           {MORE_LINKS.map((item, index) => {
             const Icon = item.icon;
-            const active = isPathActive(pathname, item.path);
+            const active = activeSection === item.sectionId;
 
             return (
               <motion.div
                 key={item.id}
-                initial={
-                  reducedMotion
-                    ? false
-                    : { opacity: 0, y: 10 }
-                }
+                initial={reducedMotion ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
                   delay: reducedMotion ? 0 : index * 0.055,
@@ -279,10 +291,8 @@ function MoreMenuPanel({ pathname, onClose, reducedMotion }) {
                 <Link
                   to={item.path}
                   onClick={onClose}
-                  aria-current={active ? "page" : undefined}
-                  className={`jj-mobile-more-card ${
-                    active ? "is-active" : ""
-                  }`}
+                  aria-current={active ? "location" : undefined}
+                  className={`jj-mobile-more-card ${active ? "is-active" : ""}`}
                 >
                   <span className="jj-mobile-more-icon">
                     <Icon size={19} />
@@ -320,24 +330,88 @@ function MoreMenuPanel({ pathname, onClose, reducedMotion }) {
 export default function MobileNavbar() {
   const location = useLocation();
   const reducedMotion = useReducedMotion();
-  const [moreOpen, setMoreOpen] = useState(false);
 
-  const activeMore = MORE_LINKS.some((item) =>
-    isPathActive(location.pathname, item.path)
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState(
+    () => getHashSection(location.hash) || "beranda"
   );
+
+  const isHomePage = location.pathname === "/";
+  const communityActive = location.pathname.startsWith("/komunitas");
+  const activeMore = isHomePage && activeSection === "jejak";
 
   const closeMore = () => setMoreOpen(false);
 
   useEffect(() => {
-    closeMore();
-  }, [location.pathname]);
+    if (!isHomePage) {
+      setActiveSection("");
+      return undefined;
+    }
+
+    let animationFrame = null;
+
+    const updateActiveSection = () => {
+      const activationLine = window.innerHeight * 0.4;
+      let currentSection = "beranda";
+
+      SECTION_IDS.forEach((id) => {
+        const element = document.getElementById(id);
+
+        if (!element) return;
+
+        const rect = element.getBoundingClientRect();
+
+        if (rect.top <= activationLine) {
+          currentSection = id;
+        }
+      });
+
+      const isAtPageBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 4;
+
+      if (isAtPageBottom) {
+        currentSection = SECTION_IDS[SECTION_IDS.length - 1];
+      }
+
+      setActiveSection(currentSection);
+    };
+
+    const scheduleUpdate = () => {
+      if (animationFrame !== null) {
+        cancelAnimationFrame(animationFrame);
+      }
+
+      animationFrame = requestAnimationFrame(updateActiveSection);
+    };
+
+    scheduleUpdate();
+
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    window.addEventListener("hashchange", scheduleUpdate);
+
+    return () => {
+      if (animationFrame !== null) {
+        cancelAnimationFrame(animationFrame);
+      }
+
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener("hashchange", scheduleUpdate);
+    };
+  }, [isHomePage, location.hash, location.pathname]);
+
+  useEffect(() => {
+    setMoreOpen(false);
+  }, [location.pathname, location.hash]);
 
   useEffect(() => {
     if (!moreOpen) return undefined;
 
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
-        closeMore();
+        setMoreOpen(false);
       }
     };
 
@@ -361,13 +435,16 @@ export default function MobileNavbar() {
 
   return (
     <>
-      <MobileHeader reducedMotion={reducedMotion} />
+      <MobileHeader
+        reducedMotion={reducedMotion}
+        communityActive={communityActive}
+      />
 
       <AnimatePresence>
         {moreOpen && (
           <MoreMenuPanel
             key="more-menu-panel"
-            pathname={location.pathname}
+            activeSection={activeSection}
             onClose={closeMore}
             reducedMotion={reducedMotion}
           />
@@ -375,11 +452,7 @@ export default function MobileNavbar() {
       </AnimatePresence>
 
       <motion.nav
-        initial={
-          reducedMotion
-            ? false
-            : { opacity: 0, y: 35 }
-        }
+        initial={reducedMotion ? false : { opacity: 0, y: 35 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{
           duration: reducedMotion ? 0.01 : 0.7,
@@ -389,16 +462,13 @@ export default function MobileNavbar() {
         aria-label="Navigasi utama mobile"
         className="jj-mobile-bottom-nav"
       >
-        <div
-          className="jj-mobile-bottom-decoration"
-          aria-hidden="true"
-        />
+        <div className="jj-mobile-bottom-decoration" aria-hidden="true" />
 
         {MOBILE_TABS.map((item) => (
           <MobileTab
             key={item.id}
             item={item}
-            active={isPathActive(location.pathname, item.path)}
+            active={isHomePage && activeSection === item.id}
             reducedMotion={reducedMotion}
           />
         ))}

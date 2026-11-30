@@ -199,9 +199,6 @@ export default function JourneySection() {
       <div className="relative mx-auto max-w-[1380px]">
         <header data-scroll-reveal className="jj-journey__intro">
           <div>
-            <span className="jj-journey__section-number">
-              04 / PRESERVING OUR HERITAGE
-            </span>
 
             <h2 className="mt-5 max-w-4xl font-heading text-4xl font-black leading-[0.98] tracking-[-0.065em] text-white sm:text-5xl lg:text-7xl">
               Kekayaan yang diwariskan,

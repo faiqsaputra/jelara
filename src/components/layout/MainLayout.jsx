@@ -1,6 +1,7 @@
 import { Outlet } from "react-router";
 import Navbar from "../navigation/Navbar";
 import LaraGuide from "../guide/LaraGuide";
+import Footer from "./Footer";
 
 export default function MainLayout() {
   return (
@@ -12,6 +13,7 @@ export default function MainLayout() {
       </main>
 
       <LaraGuide />
+      <Footer />
     </div>
   );
 }

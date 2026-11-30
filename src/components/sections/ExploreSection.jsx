@@ -1,27 +1,21 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import L from "leaflet";
+
 import {
   ArrowRight,
   ArrowUpRight,
   Bookmark,
+  BookmarkCheck,
   Check,
   ChevronLeft,
   ChevronRight,
   Compass,
   Dices,
-  Droplets,
-  Fish,
-  Landmark,
-  LocateFixed,
   Map,
   MapPin,
   Minus,
-  Mountain,
   Plus,
-  Ship,
-  TreePine,
-  Trees,
-  Waves,
+  Blocks,
 } from "lucide-react";
 
 import {
@@ -36,540 +30,65 @@ import {
 import "leaflet/dist/leaflet.css";
 import "./ExploreSection.css";
 
-const destinations = [
-  {
-    id: "bandengan",
-    number: "01",
-    name: "Pantai Bandengan",
-    category: "coast",
-    categoryLabel: "PESONA BAHARI",
-    district: "Jepara",
-    type: "Pantai",
-    description: "Hamparan pasir putih dan perairan pesisir untuk menikmati pengalaman wisata bahari.",
-    highlight: "Pasir putih, aktivitas bahari, dan panorama pesisir.",
-    story: "Pantai Bandengan atau Tirta Samudra dikenal sebagai salah satu destinasi pesisir Jepara. Pengunjung dapat menikmati pantai, aktivitas air, serta kuliner hasil laut.",
-    image: "https://bacotsekali.sgp1.digitaloceanspaces.com/cityawesome/uploads/2022/11/Pantai-Bandengan-Jepara.webp",
-    credit: "CityAwesome",
-    position: [-6.5520, 110.6516],
-    color: "#31BBD0",
-    tags: ["Pasir putih", "Wisata bahari"],
-    zoom: 13,
-  },
-  {
-    id: "kartini",
-    number: "02",
-    name: "Pantai Kartini",
-    category: "coast",
-    categoryLabel: "WISATA PESISIR",
-    district: "Jepara",
-    type: "Pantai",
-    description: "Kawasan wisata pantai yang menjadi salah satu pintu perjalanan menuju pulau-pulau Jepara.",
-    highlight: "Dermaga, Kura-Kura Ocean Park, dan wisata keluarga.",
-    story: "Pantai Kartini merupakan kawasan wisata pesisir yang dikenal dengan Kura-Kura Ocean Park dan dermaga penyeberangan menuju Pulau Panjang serta Karimunjawa.",
-    image: "https://indonesiaexpat.id/wp-content/uploads/2019/09/kura-kura-ocean-park-e1567935362288.jpg",
-    credit: "Indonesia Expat",
-    position: [-6.5890, 110.6461],
-    color: "#31BBD0",
-    tags: ["Wisata keluarga", "Dermaga"],
-    zoom: 13,
-  },
-  {
-    id: "panjang",
-    number: "03",
-    name: "Pulau Panjang",
-    category: "island",
-    categoryLabel: "EKSPLORASI PULAU",
-    district: "Perairan Jepara",
-    type: "Pulau",
-    description: "Pulau kecil dengan pasir putih, vegetasi pantai, dan suasana alam yang lebih tenang.",
-    highlight: "Jelajah pulau, hutan kecil, dan pantai.",
-    story: "Pulau Panjang berada di perairan sekitar Jepara dan dapat dijangkau menggunakan perahu dari kawasan Pantai Kartini.",
-    image: "https://nativeindonesia.com/foto/2023/07/healing-di-pulau-panjang.jpg",
-    credit: "Native Indonesia",
-    position: [-6.57665, 110.63173],
-    color: "#48A982",
-    tags: ["Pulau kecil", "Wisata alam"],
-    zoom: 13,
-  },
-  {
-    id: "karimunjawa",
-    number: "04",
-    name: "Taman Nasional Karimunjawa",
-    category: "island",
-    categoryLabel: "KEPULAUAN",
-    district: "Karimunjawa",
-    type: "Pulau & Taman Laut",
-    description: "Gugusan pulau tropis dengan pantai pasir putih dan kekayaan ekosistem laut.",
-    highlight: "Island hopping, snorkeling, diving, dan konservasi.",
-    story: "Karimunjawa merupakan kawasan taman nasional dengan ekosistem terumbu karang, lamun, rumput laut, mangrove, serta keanekaragaman biota laut.",
-    image: "https://cf.bstatic.com/xdata/images/hotel/max1024x768/672410882.jpg?hp=1&k=028340d7d084d6c67cb07b39a7c4dd1c0ce936a1b7194f0f9ca9a4110e0d8f50b&o=",
-    credit: "Booking.com",
-    position: [-5.8796, 110.4329],
-    color: "#48A982",
-    tags: ["Taman nasional", "Bahari"],
-    zoom: 12,
-  },
-  {
-    id: "menjangan-kecil",
-    number: "05",
-    name: "Menjangan Kecil",
-    category: "reef",
-    categoryLabel: "TERUMBU KARANG",
-    district: "Karimunjawa",
-    type: "Pulau & Snorkeling",
-    description: "Pulau kecil yang dikenal sebagai salah satu lokasi snorkeling dengan terumbu karang dan ikan hias.",
-    highlight: "Snorkeling dan pengamatan ekosistem bawah laut.",
-    story: "Menjangan Kecil menjadi salah satu titik snorkeling populer di kawasan Taman Nasional Karimunjawa. Terumbu karang dan ikan hias menjadi daya tarik bawah lautnya.",
-    image: "https://karimunjawa.co.id/wp-content/uploads/2020/03/Ayunan-destinasi-wisata-karimunjawa-Pulau-menjangan-kecil.jpg",
-    credit: "Karimunjawa.co.id",
-    position: [-5.8950, 110.4310],
-    color: "#28A9B9",
-    tags: ["Snorkeling", "Pulau"],
-    zoom: 14,
-  },
-  {
-    id: "puspa-reef",
-    number: "06",
-    name: "Puspa Reef",
-    category: "reef",
-    categoryLabel: "UNDERWATER EXPLORATION",
-    district: "Karimunjawa",
-    type: "Terumbu Karang",
-    description: "Spot bawah laut di sekitar kawasan Menjangan Kecil dengan hamparan karang yang dapat diamati dari perairan.",
-    highlight: "Pengamatan terumbu karang dan kehidupan laut.",
-    story: "Puspa Reef merupakan kawasan taka kecil di antara Menjangan Kecil dan Menjangan Besar. Hamparan karangnya dapat terlihat dari permukaan perairan.",
-    image: "https://cruiseweb.com/api/media/file/ports-of-call-karimun-jawa.jpg",
-    credit: "Cruise Web",
-    position: [-5.9005, 110.4370],
-    color: "#28A9B9",
-    tags: ["Terumbu karang", "Diving"],
-    approximate: true,
-    zoom: 14,
-  },
-  {
-    id: "blebak",
-    number: "07",
-    name: "Pantai Blebak",
-    category: "coast",
-    categoryLabel: "PANTAI ALAMI",
-    district: "Mlonggo",
-    type: "Pantai",
-    description: "Pantai berpasir putih dengan suasana santai dan perairan relatif tenang.",
-    highlight: "Pasir putih dan pantai untuk rekreasi santai.",
-    story: "Pantai Blebak berada di Desa Sekuro, Kecamatan Mlonggo. Pantai ini dikenal dengan hamparan pasir putih dan suasana pesisir yang nyaman.",
-    image: "https://magelangekspres.disway.id/upload/27c4904e63b39cf585f47ebbd2e8f081.jpeg",
-    credit: "Magelang Ekspres",
-    position: [-6.50057, 110.66954],
-    color: "#31BBD0",
-    tags: ["Pasir putih", "Keluarga"],
-    crowdNote: "Alternatif untuk suasana pantai yang lebih santai.",
-    zoom: 13,
-  },
-  {
-    id: "empu-rancak",
-    number: "08",
-    name: "Pantai Empu Rancak",
-    category: "coast",
-    categoryLabel: "WISATA PESISIR",
-    district: "Mlonggo",
-    type: "Pantai",
-    description: "Pantai landai dengan pasir putih dan fasilitas gazebo di tepian pantai.",
-    highlight: "Pantai landai, kuliner seafood, dan sunset.",
-    story: "Pantai Empu Rancak berada di Karanggondang, Kecamatan Mlonggo. Pantainya landai dengan ombak relatif tenang dan tersedia gazebo untuk beristirahat.",
-    image: "https://www.nativeindonesia.com/foto/2023/08/Pantai-Empu-Rancak-1.jpg",
-    credit: "Native Indonesia",
-    position: [-6.5020, 110.6960],
-    color: "#31BBD0",
-    tags: ["Seafood", "Sunset"],
-    zoom: 13,
-  },
-  {
-    id: "pailus",
-    number: "09",
-    name: "Pantai Pailus",
-    category: "coast",
-    categoryLabel: "HIDDEN COAST",
-    district: "Mlonggo",
-    type: "Pantai",
-    description: "Pantai alami dengan pasir putih, pepohonan rindang, dan suasana yang relatif tenang.",
-    highlight: "Pasir putih, memancing, berkemah, dan sunset.",
-    story: "Pantai Pailus berada di Desa Karanggondang, Kecamatan Mlonggo. Sejumlah sumber wisata menggambarkan pantai ini relatif sepi dibandingkan pantai populer di Jepara.",
-    image: "https://1.bp.blogspot.com/-5elKV62-EMQ/XCmcLQL9V_I/AAAAAAAAABM/4HN_YKlW8F0CLlb0L1_npSKMIecncCo7gCLcBGAs/s1600/pantai.jpg",
-    credit: "Dokumentasi wisata Pantai Pailus",
-    position: [-6.49587, 110.68760],
-    color: "#31BBD0",
-    tags: ["Lebih tenang", "Alami"],
-    crowdNote: "Alternatif pantai untuk pengunjung yang mencari suasana lebih tenang.",
-    zoom: 13,
-  },
-  {
-    id: "pungkruk",
-    number: "10",
-    name: "Pantai Pungkruk",
-    category: "coast",
-    categoryLabel: "PESISIR & KULINER",
-    district: "Mlonggo",
-    type: "Pantai",
-    description: "Kawasan pesisir yang dikenal dengan suasana dermaga dan wisata kuliner laut.",
-    highlight: "Kuliner laut, pemandangan dermaga, dan sunset.",
-    story: "Pantai Pungkruk berada di Mororejo, Kecamatan Mlonggo. Kawasan ini dikenal sebagai tempat menikmati sajian laut dan suasana pesisir.",
-    image: "https://jogja.disway.id/upload/51e505162359c8c06fb994fdab3f890b.jpg",
-    credit: "Disway",
-    position: [-6.54338, 110.65959],
-    color: "#31BBD0",
-    tags: ["Kuliner", "Sunset"],
-    zoom: 13,
-  },
-  {
-    id: "teluk-awur",
-    number: "11",
-    name: "Pantai Teluk Awur",
-    category: "coast",
-    categoryLabel: "WISATA BAHARI",
-    district: "Tahunan",
-    type: "Pantai",
-    description: "Pantai dengan area pesisir yang teduh dan suasana desa wisata bahari.",
-    highlight: "Pesisir, edukasi bahari, dan rekreasi.",
-    story: "Teluk Awur menjadi kawasan wisata bahari di Kecamatan Tahunan. Kawasan ini juga dikembangkan dengan pendekatan edukasi pesisir.",
-    image: "https://assets.zyrosite.com/cdn-cgi/image/format%3Dauto%2Cw%3D1920%2Cfit%3Dcrop/lPsusn55AyWQTQmG/pantai-0Ua1FHGg26Or9tcv.jpeg",
-    credit: "Desa Wisata Bahari Teluk Awur",
-    position: [-6.61637, 110.64655],
-    color: "#31BBD0",
-    tags: ["Pesisir", "Edukasi"],
-    zoom: 13,
-  },
-  {
-    id: "bondo",
-    number: "12",
-    name: "Pantai Bondo / Ombak Mati",
-    category: "coast",
-    categoryLabel: "PESISIR UTARA",
-    district: "Bangsri",
-    type: "Pantai",
-    description: "Pantai dengan hamparan pasir, garis pesisir, dan suasana laut yang khas.",
-    highlight: "Panorama pesisir dan suasana santai.",
-    story: "Pantai Ombak Mati atau Pantai Bondo berada di Desa Bondo, Kecamatan Bangsri. Kawasan ini menjadi salah satu alternatif wisata pantai di Jepara.",
-    image: "https://static.promediateknologi.id/crop/0x0%3A0x0/750x500/webp/photo/p1/04/2024/07/15/Screenshot_20240627_162114_YouTube-4015463441.jpg",
-    credit: "Media wisata Pantai Bondo",
-    position: [-6.4750, 110.7040],
-    color: "#31BBD0",
-    tags: ["Pesisir", "Bangsri"],
-    zoom: 13,
-  },
-  {
-    id: "ujung-piring",
-    number: "13",
-    name: "Pantai Ujung Piring",
-    category: "coast",
-    categoryLabel: "SUNSET COAST",
-    district: "Mlonggo",
-    type: "Pantai",
-    description: "Pantai dengan pemandangan senja dan kawasan pesisir yang menarik untuk fotografi.",
-    highlight: "Sunset, dermaga sederhana, dan suasana pesisir.",
-    story: "Pantai Ujung Piring dikenal sebagai salah satu lokasi menikmati matahari terbenam di Jepara dengan suasana pesisir yang relatif sederhana.",
-    image: "https://image.idn.media/post/20230912/ujung-piring-1-93233619021a832261e49b2d0ca16995-5fbee92f62060bc3ecfaf155a9f7bc61.jpg",
-    credit: "IDN Times",
-    position: [-6.5480, 110.6820],
-    color: "#31BBD0",
-    tags: ["Sunset", "Fotografi"],
-    crowdNote: "Alternatif untuk menikmati suasana senja di pesisir.",
-    zoom: 13,
-  },
-  {
-    id: "mandalika",
-    number: "14",
-    name: "Pulau Mandalika",
-    category: "island",
-    categoryLabel: "ISLAND ESCAPE",
-    district: "Donorojo",
-    type: "Pulau",
-    description: "Pulau kecil di depan kawasan Benteng Portugis dengan panorama laut utara Jepara.",
-    highlight: "Mercusuar, panorama laut, dan suasana pulau alami.",
-    story: "Pulau Mandalika terletak di lepas pantai Donorojo dan berhadapan dengan kawasan Benteng Portugis. Data BPS mencatat 372 pengunjung pada 2024.",
-    image: "https://cdn.suaranetwork.com/images/2024/11/20/83c1484f68ef.jpg",
-    credit: "Suara Indonesia",
-    position: [-6.3600, 110.9300],
-    color: "#48A982",
-    tags: ["Pulau kecil", "Laut"],
-    crowdNote: "372 pengunjung tercatat pada data 2024 BPS Jepara.",
-    approximate: true,
-    zoom: 13,
-  },
-  {
-    id: "benteng",
-    number: "15",
-    name: "Benteng Portugis",
-    category: "heritage",
-    categoryLabel: "JEJAK SEJARAH",
-    district: "Donorojo",
-    type: "Sejarah & Alam",
-    description: "Peninggalan sejarah di atas bukit batu dengan panorama laut dan Pulau Mandalika.",
-    highlight: "Reruntuhan benteng, bukit tepi laut, dan panorama.",
-    story: "Benteng Portugis berada di Desa Banyumanis, Kecamatan Donorojo. Selain nilai sejarah, letaknya di atas tanjung berbatu menawarkan panorama Laut Jawa.",
-    image: "https://ik.imagekit.io/tvlk/blog/2025/01/shutterstock_2538260773.jpg",
-    credit: "Traveloka",
-    position: [-6.3880, 110.9300],
-    color: "#B9854C",
-    tags: ["Sejarah", "Pemandangan laut"],
-    zoom: 13,
-  },
-  {
-    id: "tritip",
-    number: "16",
-    name: "Gua Tritip",
-    category: "heritage",
-    categoryLabel: "ALAM & SEJARAH",
-    district: "Donorojo",
-    type: "Goa & Sejarah",
-    description: "Kawasan gua dan formasi batuan alami di pesisir utara Jepara.",
-    highlight: "Batuan alami, gua, dan cerita lokal.",
-    story: "Gua Tritip berada di kawasan Ujungwatu, Kecamatan Donorojo. Data BPS mencatat 518 pengunjung pada 2024.",
-    image: "https://www.mondes.co.id/wp-content/uploads/2024/10/IMG_20241027_160044_898.jpg",
-    credit: "Mondes",
-    position: [-6.4070, 110.9220],
-    color: "#B9854C",
-    tags: ["Goa", "Alam"],
-    crowdNote: "518 pengunjung tercatat pada data 2024 BPS Jepara.",
-    approximate: true,
-    zoom: 13,
-  },
-  {
-    id: "songgolangit",
-    number: "17",
-    name: "Air Terjun Songgolangit",
-    category: "waterfall",
-    categoryLabel: "AIR TERJUN",
-    district: "Kembang",
-    type: "Air Terjun",
-    description: "Air terjun tinggi di tengah lingkungan hutan dan perbukitan.",
-    highlight: "Air terjun setinggi sekitar 80 meter dan panorama alam.",
-    story: "Air Terjun Songgolangit berada di Desa Bucu, Kecamatan Kembang. Pariwisata Jawa Tengah mencatat ketinggiannya sekitar 80 meter.",
-    image: "https://www.wisatakita.com/pariwisata/455/800-Air-Terjun-Songgo-Langit.jpeg",
-    credit: "WisataKita",
-    position: [-6.5360, 110.8600],
-    color: "#5AAB88",
-    tags: ["Air terjun", "Hutan"],
-    zoom: 14,
-  },
-  {
-    id: "banyu-anjlok",
-    number: "18",
-    name: "Wadung Kecemplung / Banyu Anjlok",
-    category: "waterfall",
-    categoryLabel: "HIDDEN WATERFALL",
-    district: "Batealit",
-    type: "Air Terjun",
-    description: "Air terjun di kawasan Somosari dengan jalur trekking dan lingkungan perbukitan yang asri.",
-    highlight: "Air jernih, trekking, dan suasana lereng Muria.",
-    story: "Wadung Kecemplung atau Banyu Anjlok berada di Desa Somosari, Kecamatan Batealit. Pengunjung melewati jalur alami untuk mencapai air terjun.",
-    image: "https://assets.pikiran-rakyat.com/crop/0x0%3A0x0/720x0/webp/photo/2025/06/04/3489319356.jpg",
-    credit: "Pikiran Rakyat",
-    position: [-6.63903, 110.84079],
-    color: "#5AAB88",
-    tags: ["Trekking", "Air jernih"],
-    crowdNote: "Pilihan wisata alam yang suasananya relatif alami.",
-    zoom: 14,
-  },
-  {
-    id: "jurang-nganten",
-    number: "19",
-    name: "Air Terjun Jurang Nganten",
-    category: "waterfall",
-    categoryLabel: "HIDDEN WATERFALL",
-    district: "Pakis Aji",
-    type: "Air Terjun",
-    description: "Air terjun di kawasan lereng Muria dengan tebing dan vegetasi hijau.",
-    highlight: "Air terjun, trekking, dan suasana hutan.",
-    story: "Air Terjun Jurang Nganten berada di Desa Tanjung, Kecamatan Pakis Aji. Kawasannya dikenal dengan suasana alam yang asri dan jalur perjalanan menuju air terjun.",
-    image: "https://imgcdn.espos.id/%40espos/images/2021/07/Air-Terjun-Jurang-Nganten.jpg",
-    credit: "Espos",
-    position: [-6.5920, 110.8050],
-    color: "#5AAB88",
-    tags: ["Trekking", "Lereng Muria"],
-    approximate: true,
-    zoom: 14,
-  },
-  {
-    id: "kedung-ombo",
-    number: "20",
-    name: "Air Terjun Kedung Ombo",
-    category: "waterfall",
-    categoryLabel: "WISATA ALAM",
-    district: "Bangsri",
-    type: "Air Terjun",
-    description: "Aliran air di tengah pepohonan dan bebatuan alami yang membentuk kolam.",
-    highlight: "Kolam alami, aliran sungai, dan hutan.",
-    story: "Kedung Ombo merupakan salah satu lokasi wisata air terjun di kawasan Jepara dengan suasana vegetasi yang rimbun dan bebatuan alami.",
-    image: "https://www.nativeindonesia.com/foto/2023/08/air-terjun-kedung-ombo.jpg",
-    credit: "Native Indonesia",
-    position: [-6.4940, 110.8870],
-    color: "#5AAB88",
-    tags: ["Air terjun", "Kolam alami"],
-    approximate: true,
-    zoom: 14,
-  },
-  {
-    id: "tempur",
-    number: "21",
-    name: "Desa Wisata Tempur",
-    category: "highland",
-    categoryLabel: "PEGUNUNGAN",
-    district: "Keling",
-    type: "Desa Wisata",
-    description: "Desa di kawasan pegunungan dengan sawah bertingkat, sungai, dan panorama lereng Muria.",
-    highlight: "Terasering, sungai, kebun kopi, dan udara sejuk.",
-    story: "Desa Wisata Tempur berada di Kecamatan Keling. Lanskap perbukitan dan persawahan menjadi daya tarik utama kawasan ini.",
-    image: "https://static.tripzilla.id/media/30651/conversions/9-2-DesaTempur-By-rafidinata_-w768.webp",
-    credit: "TripZilla",
-    position: [-6.4740, 110.9300],
-    color: "#71A66B",
-    tags: ["Pegunungan", "Persawahan"],
-    crowdNote: "Alternatif perjalanan alam di kawasan lereng Muria.",
-    zoom: 13,
-  },
-  {
-    id: "bejagan",
-    number: "22",
-    name: "Bukit Bejagan",
-    category: "highland",
-    categoryLabel: "PANORAMA PERBUKITAN",
-    district: "Keling",
-    type: "Bukit",
-    description: "Panorama perbukitan Muria dari area pandang di kawasan Tempur.",
-    highlight: "Gardu pandang, kabut pagi, dan panorama lembah.",
-    story: "Bukit Bejagan berada di kawasan Duplak, Desa Tempur, Kecamatan Keling. Tempat ini dikenal dengan panorama perbukitan dan kabut pada pagi hari.",
-    image: "https://cdn.idntimes.com/content-images/community/2024/10/1000053682-d7a5cfe6be371380223a4ffc73ad4e08-7e6dd30028ca328782b9f1574fc62248.jpg",
-    credit: "IDN Times",
-    position: [-6.4560, 110.9340],
-    color: "#71A66B",
-    tags: ["Bukit", "Gardu pandang"],
-    crowdNote: "Pilihan alternatif bagi pencari panorama pegunungan.",
-    zoom: 14,
-  },
-  {
-    id: "candi-angin",
-    number: "23",
-    name: "Candi Angin",
-    category: "highland",
-    categoryLabel: "SITUS DI PEGUNUNGAN",
-    district: "Keling",
-    type: "Situs Sejarah",
-    description: "Situs batu kuno di kawasan hutan dan perbukitan Muria.",
-    highlight: "Situs batu, hutan, dan cerita sejarah lokal.",
-    story: "Candi Angin berada di kawasan Desa Tempur, Kecamatan Keling. Situs ini dikenal karena susunan batu kuno dan lokasinya di lingkungan perbukitan.",
-    image: "https://redaksi.inibaru.id/media/29048/large/normal/3c520aa1-9f75-4ab5-ad21-6cf607442f77__large.jpg",
-    credit: "Inibaru",
-    position: [-6.4300, 110.9500],
-    color: "#71A66B",
-    tags: ["Situs kuno", "Hutan"],
-    approximate: true,
-    zoom: 14,
-  },
-  {
-    id: "sreni",
-    number: "24",
-    name: "Wana Wisata Sreni Indah",
-    category: "highland",
-    categoryLabel: "HUTAN WISATA",
-    district: "Nalumsari",
-    type: "Hutan Pinus",
-    description: "Kawasan hutan dengan pepohonan pinus dan suasana alam yang sejuk.",
-    highlight: "Hutan pinus, rekreasi alam, dan fotografi.",
-    story: "Wana Wisata Sreni merupakan salah satu tujuan wisata alam di Kecamatan Nalumsari yang menawarkan suasana hutan dan lingkungan hijau.",
-    image: "https://assets.pikiran-rakyat.com/crop/0x0%3A0x0/720x0/webp/photo/2022/05/05/3330772299.jpg",
-    credit: "Pikiran Rakyat",
-    position: [-6.6900, 110.9100],
-    color: "#71A66B",
-    tags: ["Hutan pinus", "Alam"],
-    approximate: true,
-    zoom: 13,
-  },
-  {
-    id: "akar-seribu",
-    number: "25",
-    name: "Akar Seribu Plajan",
-    category: "highland",
-    categoryLabel: "HUTAN & EDUKASI",
-    district: "Pakis Aji",
-    type: "Wisata Alam",
-    description: "Kawasan pohon besar dengan akar-akar menjalar yang membentuk lanskap unik.",
-    highlight: "Pohon berakar besar, edukasi lingkungan, dan fotografi.",
-    story: "Akar Seribu berada di Desa Plajan. Kawasan ini dikenal karena bentuk akar pohon yang menjalar dan menjadi daya tarik wisata alam.",
-    image: "https://redaksi.inibaru.id/nuploads/59/akarseribuplajan1%20%281%29.jpg",
-    credit: "Inibaru",
-    position: [-6.5300, 110.7940],
-    color: "#71A66B",
-    tags: ["Hutan", "Fotografi"],
-    approximate: true,
-    zoom: 14,
-  },
-  {
-    id: "lemah-abang",
-    number: "26",
-    name: "Pantai Lemah Abang",
-    category: "coast",
-    categoryLabel: "HIDDEN COAST",
-    district: "Kembang",
-    type: "Pantai",
-    description: "Pantai dengan karakter pasir gelap dan tanah berwarna kemerahan di kawasan pesisir.",
-    highlight: "Kontras tanah merah, pasir gelap, dan panorama senja.",
-    story: "Pantai Lemah Abang berada di Desa Balong, Kecamatan Kembang. Karakter pantainya berbeda dari pantai berpasir putih di Jepara.",
-    image: "https://assets.pikiran-rakyat.com/crop/0x0%3A0x0/720x0/webp/photo/2024/10/01/3950077601.jpg",
-    credit: "Pikiran Rakyat",
-    position: [-6.4740, 110.8420],
-    color: "#31BBD0",
-    tags: ["Pantai alami", "Sunset"],
-    crowdNote: "Alternatif untuk pengalaman pesisir dengan lanskap berbeda.",
-    zoom: 13,
-  },
-];
+import {
+  destinationById,
+  destinations,
+  filters,
+  mapBounds,
+  routeGroups,
+} from "../../data/exploreData";
 
-const filters = [
-  { id: "all", label: "Semua destinasi", icon: Map },
-  { id: "coast", label: "Pantai", icon: Waves },
-  { id: "island", label: "Pulau", icon: Ship },
-  { id: "reef", label: "Terumbu karang", icon: Fish },
-  { id: "waterfall", label: "Air terjun", icon: Droplets },
-  { id: "highland", label: "Pegunungan", icon: Mountain },
-  { id: "heritage", label: "Sejarah", icon: Landmark },
-];
+const STORAGE_KEYS = {
+  saved: "jj-adventure-collection",
+  visited: "jj-adventure-visited",
+};
 
-const destinationById = Object.fromEntries(
-  destinations.map((destination) => [destination.id, destination]),
-);
+const DICE_PIPS = {
+  1: [4],
+  2: [0, 8],
+  3: [0, 4, 8],
+  4: [0, 2, 6, 8],
+  5: [0, 2, 4, 6, 8],
+  6: [0, 2, 3, 5, 6, 8],
+};
 
-const routeGroups = [
-  ["bandengan", "kartini", "pungkruk", "blebak", "pailus", "empu-rancak", "bondo", "ujung-piring", "lemah-abang", "teluk-awur"],
-  ["songgolangit", "kedung-ombo", "banyu-anjlok", "jurang-nganten", "akar-seribu", "tempur", "bejagan", "candi-angin", "sreni"],
-  ["goa-tritip", "benteng", "mandalika"],
-  ["karimunjawa", "menjangan-kecil", "puspa-reef"],
-  ["kartini", "panjang"],
-];
+function readStoredIds(key) {
+  try {
+    const value = JSON.parse(
+      window.localStorage.getItem(key) || "[]"
+    );
 
-const mapBounds = L.latLngBounds(
-  [-6.80, 110.25],
-  [-5.74, 111.00],
-);
+    return Array.isArray(value)
+      ? value.filter((id) => Boolean(destinationById[id]))
+      : [];
+  } catch {
+    return [];
+  }
+}
 
-function createMarkerIcon(destination, active) {
+function createMarkerIcon(destination, isActive) {
   return L.divIcon({
     className: "jj-map-marker-host",
     html: `
-      <span class="jj-map-marker ${active ? "is-active" : ""}" style="--marker-color:${destination.color}">
+      <span class="jj-map-marker ${isActive ? "is-active" : ""}" style="--marker-color:${destination.color}">
         <span class="jj-map-marker__body">
           <span class="jj-map-marker__number">${destination.number}</span>
         </span>
       </span>
     `,
-    iconSize: [46, 52],
-    iconAnchor: [23, 26],
+    iconSize: [50, 56],
+    iconAnchor: [25, 28],
   });
 }
 
-function DestinationMarker({ destination, active, onSelect }) {
+function DestinationMarker({
+  destination,
+  isActive,
+  onSelect,
+}) {
   const icon = useMemo(
-    () => createMarkerIcon(destination, active),
-    [destination, active],
+    () => createMarkerIcon(destination, isActive),
+    [destination, isActive]
   );
 
   return (
@@ -577,85 +96,121 @@ function DestinationMarker({ destination, active, onSelect }) {
       position={destination.position}
       icon={icon}
       title={destination.name}
-      eventHandlers={{ click: () => onSelect(destination.id) }}
+      eventHandlers={{
+        click: () => onSelect(destination.id),
+      }}
       riseOnHover
     >
-      <Tooltip direction="top" offset={[0, -19]} className="jj-map-tooltip">
+      <Tooltip
+        direction="top"
+        offset={[0, -20]}
+        className="jj-map-tooltip"
+      >
         {destination.name}
       </Tooltip>
     </Marker>
   );
 }
 
-function MapCamera({ active, mapRef }) {
+function MapCamera({ active }) {
   const map = useMap();
-  const initialised = useRef(false);
+
+  const initialized = useRef(false);
   const previousId = useRef(active.id);
 
   useEffect(() => {
-    mapRef.current = map;
+    const compact = window.innerWidth < 768;
+    const tablet = window.innerWidth < 1200;
 
     map.fitBounds(mapBounds, {
-      paddingTopLeft: [50, 75],
-      paddingBottomRight: [370, 170],
-      maxZoom: 9.6,
+      paddingTopLeft: compact
+        ? [35, 70]
+        : tablet
+          ? [205, 75]
+          : [270, 95],
+
+      paddingBottomRight: compact
+        ? [35, 180]
+        : tablet
+          ? [325, 175]
+          : [380, 190],
+
+      maxZoom: compact ? 8.7 : 9.6,
       animate: false,
     });
 
-    const timer = window.setTimeout(() => map.invalidateSize(), 150);
-    initialised.current = true;
+    const timer = window.setTimeout(
+      () => map.invalidateSize(),
+      180
+    );
 
-    return () => {
-      window.clearTimeout(timer);
-      mapRef.current = null;
-    };
-  }, [map, mapRef]);
+    initialized.current = true;
+
+    return () => window.clearTimeout(timer);
+  }, [map]);
 
   useEffect(() => {
-    if (!initialised.current || previousId.current === active.id) return;
+    if (
+      !initialized.current ||
+      previousId.current === active.id
+    ) return;
 
     previousId.current = active.id;
 
-    map.flyTo(active.position, active.zoom ?? 12.5, {
-      duration: 1.45,
-      easeLinearity: 0.22,
-    });
+    map.flyTo(
+      active.position,
+      active.zoom ?? 12.5,
+      {
+        duration: 1.25,
+        easeLinearity: 0.24,
+      }
+    );
   }, [active, map]);
 
   return null;
 }
 
-function MapControls({ mapRef }) {
+function MapControls() {
   const map = useMap();
 
+  const buttonClass =
+    "grid size-10 place-items-center rounded-xl border border-white/25 bg-[#063A4A]/90 text-white shadow-lg shadow-black/20 backdrop-blur-lg transition hover:-translate-y-0.5 hover:bg-[#087B98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2C879]";
+
   return (
-    <div className="jj-adventure__map-controls absolute bottom-48 left-5 z-[650] flex flex-col gap-2 sm:bottom-44 sm:left-8">
+    <div className="jj-adventure__map-controls absolute bottom-[185px] left-5 z-[650] flex flex-col gap-2 sm:bottom-[195px] sm:left-8">
+
       <button
         type="button"
+        className={buttonClass}
         onClick={() => map.zoomIn(1)}
-        className="grid h-10 w-10 place-items-center rounded-xl border border-white/30 bg-[#063A4A]/85 text-white shadow-lg backdrop-blur-xl transition hover:-translate-y-0.5 hover:bg-[#078FB5]"
         aria-label="Perbesar peta"
       >
-        <Plus size={18} />
+        <Plus size={17} />
       </button>
 
       <button
         type="button"
+        className={buttonClass}
         onClick={() => map.zoomOut(1)}
-        className="grid h-10 w-10 place-items-center rounded-xl border border-white/30 bg-[#063A4A]/85 text-white shadow-lg backdrop-blur-xl transition hover:-translate-y-0.5 hover:bg-[#078FB5]"
         aria-label="Perkecil peta"
       >
-        <Minus size={18} />
+        <Minus size={17} />
       </button>
 
       <button
         type="button"
-        onClick={() => map.flyToBounds(mapBounds, { padding: [45, 45], duration: 1.3 })}
-        className="grid h-10 w-10 place-items-center rounded-xl border border-[#E7C98F]/70 bg-[#FFF5DF] text-[#075B75] shadow-lg transition hover:-translate-y-0.5 hover:bg-white"
-        aria-label="Reset tampilan peta"
+        className="grid size-10 place-items-center rounded-xl border border-[#E7C98F]/70 bg-[#FFF5DF] text-[#075B75] shadow-lg transition hover:-translate-y-0.5 hover:bg-white"
+        onClick={() =>
+          map.flyToBounds(mapBounds, {
+            padding: [45, 45],
+            duration: 1.2,
+          })
+        }
+        aria-label="Atur ulang tampilan peta"
       >
-        <LocateFixed size={18} />
+        <Compass size={16} />
       </button>
+
     </div>
   );
 }
@@ -668,14 +223,17 @@ function AdventureRoutes() {
           .map((id) => destinationById[id]?.position)
           .filter(Boolean);
 
+        if (positions.length < 2) return null;
+
         return (
           <div key={`route-${index}`}>
+
             <Polyline
               positions={positions}
               pathOptions={{
                 color: "#082F38",
                 weight: 10,
-                opacity: 0.32,
+                opacity: 0.3,
                 lineCap: "round",
                 lineJoin: "round",
                 interactive: false,
@@ -701,13 +259,14 @@ function AdventureRoutes() {
               pathOptions={{
                 color: "#D8A95F",
                 weight: 2,
-                opacity: 0.95,
+                opacity: 0.9,
                 dashArray: "4 16",
                 lineCap: "round",
                 className: "jj-map-route-highlight",
                 interactive: false,
               }}
             />
+
           </div>
         );
       })}
@@ -715,219 +274,607 @@ function AdventureRoutes() {
   );
 }
 
-function PropertyCard({ destination, saved, onSave, onNext }) {
-  const CategoryIcon = filters.find((filter) => filter.id === destination.category)?.icon ?? Compass;
+function DiceFace({ value }) {
+  const visiblePips = DICE_PIPS[value] ?? DICE_PIPS[1];
 
   return (
-    <article key={destination.id} className="jj-property-card relative isolate overflow-hidden rounded-[27px] border-[7px] border-[#9B683C] bg-[#FFF4DD] shadow-[0_24px_60px_rgba(0,25,35,.32)]">
-      <div className="jj-property-card__grain pointer-events-none absolute inset-0" />
+    <span className="jj-dice__face" aria-hidden="true">
+      {Array.from({ length: 9 }, (_, index) => (
+        <span
+          key={index}
+          className={`jj-dice__pip ${
+            visiblePips.includes(index) ? "is-visible" : ""
+          }`}
+        />
+      ))}
+    </span>
+  );
+}
 
-      <div className="relative z-10 border-b border-[#D6B982] bg-[#F8E8C8] px-4 py-3">
-        <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[8px] font-black tracking-[0.12em] text-white" style={{ backgroundColor: destination.color }}>
-            <CategoryIcon size={11} />
-            {destination.categoryLabel}
-          </span>
+function DicePanel({
+  value,
+  isRolling,
+  lastMove,
+  onRoll,
+}) {
+  return (
+    <section
+      className="flex min-h-[78px] items-center gap-3 rounded-[19px] border border-white/20 bg-gradient-to-br from-[#063A4A]/95 to-[#075B75]/90 px-3.5 py-3 text-white shadow-[0_12px_28px_rgba(0,20,30,.24)] backdrop-blur-xl"
+      aria-label="Permainan dadu jelajah"
+    >
 
-          <span className="font-mono text-[9px] font-black tracking-wider text-[#906B43]">
-            CARD {destination.number}
-          </span>
-        </div>
+      <div
+        className={`jj-dice shrink-0 ${
+          isRolling ? "is-rolling" : ""
+        }`}
+        aria-label={`Dadu menunjukkan angka ${value}`}
+      >
+        <DiceFace value={value} />
       </div>
 
-      <div className="relative z-10 p-4 sm:p-5">
-        <div className="jj-property-card__photo relative aspect-[16/9] overflow-hidden rounded-[16px] border-[3px] border-white bg-[#B5D9D2] shadow-[0_5px_14px_rgba(6,58,74,.15)]">
-          <img
-            src={destination.image}
-            alt={destination.name}
-            loading="lazy"
-            referrerPolicy="no-referrer"
-            onError={(event) => event.currentTarget.classList.add("is-broken")}
-            className="h-full w-full object-cover transition duration-700 hover:scale-110"
-          />
+      <div className="min-w-0 flex-1">
 
-          <div className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-[#063A4A]/80 px-2.5 py-1.5 text-[8px] font-extrabold text-white backdrop-blur-md">
-            <MapPin size={10} />
-            {destination.district}
+        <span className="flex items-center gap-1.5 text-[7px] font-black tracking-[.15em] text-[#F2C879] sm:text-[8px]">
+          {isRolling
+            ? "DADU BERPUTAR"
+            : lastMove
+              ? `MAJU ${lastMove.steps} PETAK`
+              : "GILIRAN PETUALANGANMU"}
+        </span>
+
+        <strong className="mt-1 block truncate text-[10px] font-extrabold sm:text-[11px]">
+          {isRolling
+            ? "Menentukan tujuan..."
+            : lastMove
+              ? lastMove.to.name
+              : `${value} langkah tersedia`}
+        </strong>
+
+        <p className="mt-0.5 text-[8px] leading-4 text-white/60">
+          Dadu menentukan jumlah petak perjalanan.
+        </p>
+
+      </div>
+
+      <button
+        type="button"
+        onClick={onRoll}
+        disabled={isRolling}
+        className="inline-flex min-h-9 shrink-0 items-center justify-center gap-1.5 rounded-full border border-white/15 bg-gradient-to-br from-[#D19B61] to-[#B77B43] px-3 text-[8px] font-black text-white shadow-md transition hover:-translate-y-0.5 hover:brightness-110 disabled:cursor-wait disabled:opacity-60 sm:px-3.5 sm:text-[9px]"
+      >
+        <Dices
+          size={14}
+          className={isRolling ? "animate-spin" : ""}
+        />
+
+        {isRolling ? "Mengocok" : "Lempar"}
+      </button>
+
+    </section>
+  );
+}
+
+function DestinationGallery({ destination }) {
+  const images = destination.gallery?.length
+    ? destination.gallery
+    : [destination.image];
+
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    setActiveSlide(0);
+  }, [destination.id]);
+
+  const changeSlide = (direction) => {
+    setActiveSlide(
+      (current) =>
+        (current + direction + images.length) % images.length
+    );
+  };
+
+  return (
+    <div className="group relative isolate aspect-[16/9] overflow-hidden rounded-[15px] border-[3px] border-white bg-gradient-to-br from-[#7CCBC5] via-[#237A89] to-[#075B75] shadow-[0_6px_18px_rgba(6,58,74,.18)]">
+
+      <span className="absolute inset-0 grid place-items-center text-[9px] font-bold tracking-wider text-white/80">
+        FOTO DESTINASI
+      </span>
+
+      <img
+        key={`${destination.id}-${activeSlide}`}
+        src={images[activeSlide]}
+        alt={`${destination.name}, foto ${activeSlide + 1}`}
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        onError={(event) =>
+          event.currentTarget.classList.add("is-broken")
+        }
+        className="jj-gallery-image relative z-[1] h-full w-full object-cover transition duration-700 group-hover:scale-[1.045]"
+      />
+
+      <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-[#062F3A]/65 via-transparent to-[#062F3A]/10" />
+
+      <span className="absolute bottom-2.5 left-2.5 z-[3] inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#063A4A]/85 px-2.5 py-1.5 text-[8px] font-extrabold text-white backdrop-blur-md">
+        <MapPin size={10} />
+        {destination.district}
+      </span>
+
+      <span className="absolute right-2.5 top-2.5 z-[3] rounded-lg border border-white/40 bg-[#FFF4DD]/90 px-2 py-1 text-[7px] font-black tracking-widest text-[#795832]">
+        JEPARA
+      </span>
+
+      <span className="absolute bottom-2.5 right-2.5 z-[3] rounded-full bg-black/45 px-2 py-1 text-[8px] font-black text-white backdrop-blur-sm">
+        {String(activeSlide + 1).padStart(2, "0")}
+        {" / "}
+        {String(images.length).padStart(2, "0")}
+      </span>
+
+      {images.length > 1 && (
+        <>
+
+          <button
+            type="button"
+            onClick={() => changeSlide(-1)}
+            aria-label="Foto sebelumnya"
+            className="absolute left-2 top-1/2 z-[4] grid size-8 -translate-y-1/2 place-items-center rounded-full border border-white/30 bg-[#063A4A]/65 text-white opacity-0 shadow-lg backdrop-blur-md transition group-hover:opacity-100 focus-visible:opacity-100 max-md:opacity-100"
+          >
+            <ChevronLeft size={17} />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => changeSlide(1)}
+            aria-label="Foto berikutnya"
+            className="absolute right-2 top-1/2 z-[4] grid size-8 -translate-y-1/2 place-items-center rounded-full border border-white/30 bg-[#063A4A]/65 text-white opacity-0 shadow-lg backdrop-blur-md transition group-hover:opacity-100 focus-visible:opacity-100 max-md:opacity-100"
+          >
+            <ChevronRight size={17} />
+          </button>
+
+          <div className="absolute bottom-3 left-1/2 z-[4] flex -translate-x-1/2 items-center gap-1.5">
+            {images.map((image, index) => (
+              <button
+                key={`${destination.id}-slide-${index}`}
+                type="button"
+                onClick={() => setActiveSlide(index)}
+                aria-label={`Tampilkan foto ${index + 1}`}
+                aria-pressed={activeSlide === index}
+                className={`h-1.5 rounded-full transition-all ${
+                  activeSlide === index
+                    ? "w-5 bg-[#F2C879]"
+                    : "w-1.5 bg-white/75 hover:bg-white"
+                }`}
+              />
+            ))}
           </div>
 
-          <span className="absolute right-2.5 top-2.5 rounded-lg border border-white/40 bg-[#FFF4DD]/90 px-2 py-1 text-[7px] font-black tracking-widest text-[#795832]">
-            JEPARA
+        </>
+      )}
+
+    </div>
+  );
+}
+
+function InfoBlock({
+  title,
+  children,
+  icon: Icon,
+  tone = "cream",
+}) {
+  const tones = {
+    cream: "border-[#D4B782] bg-[#F5E9CF] text-[#735C3E]",
+    green: "border-[#B6CEAD] bg-[#E8F0E1] text-[#52745D]",
+    blue: "border-[#B6D9D9] bg-[#E5F1EF] text-[#376B70]",
+  };
+
+  return (
+    <section className={`rounded-xl border px-3.5 py-3 ${tones[tone]}`}>
+
+      <span className="flex items-center gap-1.5 text-[7px] font-black tracking-[.16em] opacity-80">
+        {Icon && <Icon size={11} />}
+        {title}
+      </span>
+
+      <div className="mt-1.5 text-[9px] leading-[1.65] sm:text-[10px]">
+        {children}
+      </div>
+
+    </section>
+  );
+}
+
+function PropertyCard({
+  destination,
+  saved,
+  onSave,
+}) {
+  const CategoryIcon =
+    filters.find(
+      (filter) => filter.id === destination.category
+    )?.icon ?? Compass;
+
+  const [showAnswer, setShowAnswer] = useState(false);
+
+  useEffect(() => {
+    setShowAnswer(false);
+  }, [destination.id]);
+
+  return (
+    <article
+      className={`jj-property-card relative flex max-h-[min(51svh,470px)] min-h-0 w-full flex-col overflow-y-auto overscroll-contain rounded-[25px] border-[6px] border-[#9B683C] bg-[#FFF4DD] text-[#063A4A] shadow-[0_24px_60px_rgba(0,25,35,.34)] md:max-h-[calc(100svh-455px)] max-md:max-h-none ${
+        saved ? "is-collected" : ""
+      }`}
+    >
+
+      <div className="jj-property-card__grain pointer-events-none absolute inset-0" />
+
+      <div className="sticky top-0 z-10 flex shrink-0 items-center justify-between gap-2 border-b border-[#D6B982] bg-[#F8E8C8] px-3.5 py-3 sm:px-4">
+
+        <span
+          className="inline-flex max-w-[75%] items-center gap-1.5 rounded-full px-3 py-1.5 text-[7px] font-black tracking-[.12em] text-white sm:text-[8px]"
+          style={{ backgroundColor: destination.color }}
+        >
+          <CategoryIcon size={11} />
+          <span className="truncate">
+            {destination.categoryLabel}
           </span>
-        </div>
+        </span>
 
-        <div className="mt-4 text-center">
-          <p className="text-[7px] font-black tracking-[0.2em] text-[#A17743]">
-            {destination.type.toUpperCase()} DESTINATION
-          </p>
+        <span className="shrink-0 font-mono text-[8px] font-black tracking-wider text-[#906B43] sm:text-[9px]">
+          PETAK {destination.number}
+        </span>
 
-          <h3 className="mt-2 font-heading text-[25px] font-black leading-[1.02] tracking-[-0.05em] text-[#063A4A]">
-            {destination.name}
-          </h3>
+      </div>
 
-          <div className="mx-auto my-3 flex max-w-[190px] items-center gap-2">
-            <span className="h-px flex-1 bg-[#CBA56D]" />
-            <span className="h-2 w-2 rotate-45 border border-[#B47D45]" />
-            <span className="h-px flex-1 bg-[#CBA56D]" />
-          </div>
+      <div className="relative z-[1] space-y-3.5 p-3.5 sm:space-y-4 sm:p-4">
 
-          <p className="text-[11px] leading-[1.75] text-[#5F7775]">
-            {destination.description}
-          </p>
-        </div>
-
-        <div className="mt-4 rounded-xl border border-[#D4B782] bg-[#F5E9CF] px-3 py-3">
-          <span className="text-[7px] font-black tracking-[0.17em] text-[#9A7042]">
-            KEUNGGULAN DESTINASI
-          </span>
-          <p className="mt-1.5 text-[10px] font-bold leading-5 text-[#735C3E]">
-            {destination.highlight}
-          </p>
-        </div>
-
-        {destination.crowdNote && (
-          <div className="mt-2 flex items-start gap-2 rounded-xl border border-[#A7C9A5]/50 bg-[#E6F0DF] px-3 py-2.5">
-            <Compass size={13} className="mt-0.5 shrink-0 text-[#538263]" />
-            <p className="text-[9px] font-bold leading-4 text-[#53745E]">
-              {destination.crowdNote}
-            </p>
+        {saved && (
+          <div className="absolute right-5 top-5 z-[5] rotate-[-8deg] rounded-md border-2 border-[#4D9878] bg-[#E2F0E4]/95 px-2 py-1 text-[7px] font-black tracking-[.16em] text-[#397A63] shadow-sm">
+            TERSIMPAN
           </div>
         )}
 
-        <div className="mt-4 flex flex-wrap justify-center gap-1.5">
+        <DestinationGallery destination={destination} />
+
+        <div className="px-1 text-center">
+
+          <p className="text-[7px] font-black tracking-[.2em] text-[#A17743]">
+            {destination.type.toUpperCase()} DESTINATION
+          </p>
+
+          <h3 className="mt-1.5 font-heading text-[22px] font-black leading-[1.08] tracking-[-.045em] text-[#063A4A] sm:text-[25px]">
+            {destination.name}
+          </h3>
+
+          <div className="mx-auto my-2.5 flex max-w-[180px] items-center gap-2">
+            <span className="h-px flex-1 bg-[#CBA56D]" />
+            <span className="size-2 rotate-45 border border-[#B47D45]" />
+            <span className="h-px flex-1 bg-[#CBA56D]" />
+          </div>
+
+          <p className="text-[10px] leading-[1.7] text-[#5F7775] sm:text-[11px]">
+            {destination.description}
+          </p>
+
+        </div>
+
+        <InfoBlock title="CERITA DI BALIK PETAK">
+          {destination.story}
+        </InfoBlock>
+
+        <InfoBlock
+          title="MISI JELAJAH"
+          icon={Compass}
+          tone="blue"
+        >
+          {destination.mission}
+        </InfoBlock>
+
+        <InfoBlock
+          title="TAHUKAH KAMU?"
+          icon={Blocks}
+          tone="green"
+        >
+          {destination.funFact}
+        </InfoBlock>
+
+        <InfoBlock title="TANTANGAN PENJELAJAH">
+
+          <p className="font-bold">
+            {destination.quizQuestion}
+          </p>
+
+          {showAnswer ? (
+            <p className="mt-2 border-t border-[#CDB58D] pt-2 text-[#52745D]">
+              {destination.quizAnswer}
+            </p>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setShowAnswer(true)}
+              className="mt-2 inline-flex items-center gap-1.5 font-black text-[#075B75] transition hover:gap-2.5"
+            >
+              Buka jawaban
+              <ArrowRight size={12} />
+            </button>
+          )}
+
+        </InfoBlock>
+
+        <div className="flex flex-wrap justify-center gap-1.5">
           {destination.tags.map((tag) => (
-            <span key={tag} className="rounded-full border border-[#D8C5A1] bg-white/70 px-2.5 py-1.5 text-[8px] font-bold text-[#8A7556]">
+            <span
+              key={tag}
+              className="rounded-full border border-[#D8C5A1] bg-white/75 px-2.5 py-1.5 text-[8px] font-bold text-[#8A7556]"
+            >
               {tag}
             </span>
           ))}
         </div>
 
-        <div className="mt-5 grid grid-cols-[1fr_44px] gap-2">
+        <div className="grid grid-cols-[minmax(0,1fr)_44px] gap-2">
+
           <button
             type="button"
             onClick={onSave}
-            className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-3 text-[10px] font-black transition-all duration-300 ${
+            aria-pressed={saved}
+            className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-3 text-[9px] font-black transition-all duration-300 sm:text-[10px] ${
               saved
-                ? "bg-[#DDEEE2] text-[#397A63]"
-                : "bg-[#075B75] text-white shadow-lg shadow-[#075B75]/20 hover:-translate-y-0.5 hover:bg-[#078FB5]"
+                ? "bg-[#DDEEE2] text-[#397A63] hover:bg-[#CFE7D6]"
+                : "bg-[#075B75] text-white shadow-lg shadow-[#075B75]/20 hover:-translate-y-0.5 hover:bg-[#087E9D]"
             }`}
           >
-            {saved ? <Check size={15} /> : <Bookmark size={15} />}
-            {saved ? "Tersimpan" : "Kumpulkan kartu"}
+            {saved
+              ? <BookmarkCheck size={15} />
+              : <Bookmark size={15} />
+            }
+
+            {saved
+              ? "Sudah di koleksi"
+              : "Ambil kartu ini"
+            }
           </button>
 
-          <button
-            type="button"
-            onClick={onNext}
-            aria-label="Destinasi berikutnya"
-            className="grid h-11 place-items-center rounded-full border border-[#CBA56D] bg-white text-[#906B43] transition hover:-translate-y-0.5 hover:bg-[#F8E8C8]"
+          <a
+            href={destination.sourceUrl}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Baca sumber informasi destinasi"
+            className="grid min-h-11 place-items-center rounded-full border border-[#CBA56D] bg-white text-[#906B43] transition hover:-translate-y-0.5 hover:bg-[#F8E8C8]"
           >
             <ArrowUpRight size={17} />
-          </button>
+          </a>
+
         </div>
 
-        <div className="mt-3 border-t border-dashed border-[#C7A36E] pt-3 text-center">
-          <span className="text-[7px] font-black tracking-[0.22em] text-[#AA8B61]">
-            JELAJAH JEPARA · ADVENTURE COLLECTION
-          </span>
+        <div className="border-t border-dashed border-[#C7A36E] pt-3 text-center text-[7px] font-black tracking-[.2em] text-[#AA8B61]">
+          JELAJAH JEPARA · DESTINATION PROPERTY
         </div>
+
       </div>
-
-      <span className="jj-property-card__notch jj-property-card__notch--left" />
-      <span className="jj-property-card__notch jj-property-card__notch--right" />
     </article>
+  );
+}
+
+function DestinationDeckCard({
+  destination,
+  selected,
+  collected,
+  onSelect,
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onSelect}
+      aria-pressed={selected}
+      className={`group relative flex min-h-[66px] min-w-[178px] shrink-0 items-center gap-2.5 overflow-hidden rounded-[14px] border p-2 text-left transition duration-300 hover:-translate-y-0.5 hover:shadow-lg sm:min-w-[195px] ${
+        selected
+          ? "border-[#F2C879] bg-[#FFF2D7] shadow-[0_0_0_3px_rgba(242,200,121,.13)]"
+          : "border-white/20 bg-white/[.08] hover:border-white/45 hover:bg-white/[.13]"
+      } ${
+        collected && !selected
+          ? "border-[#75C49A]/70"
+          : ""
+      }`}
+    >
+
+      <span className="relative h-[52px] w-[59px] shrink-0 overflow-hidden rounded-[9px] bg-gradient-to-br from-[#7CCBC5] to-[#075B75]">
+
+        <img
+          src={destination.image}
+          alt=""
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          onError={(event) =>
+            event.currentTarget.classList.add("is-broken")
+          }
+          className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
+        />
+
+        <span className="absolute left-1 top-1 rounded bg-[#063A4A]/85 px-1.5 py-0.5 text-[7px] font-black text-white">
+          {destination.number}
+        </span>
+
+      </span>
+
+      <span className="min-w-0 flex-1">
+
+        <span className={`block truncate text-[7px] font-black tracking-[.1em] ${
+          selected ? "text-[#A66A36]" : "text-[#F2D49C]"
+        }`}>
+          {destination.categoryLabel}
+        </span>
+
+        <strong className={`mt-1 block line-clamp-2 text-[9px] font-extrabold leading-tight ${
+          selected ? "text-[#063A4A]" : "text-white"
+        }`}>
+          {destination.name}
+        </strong>
+
+        <span className={`mt-1 block truncate text-[7px] ${
+          selected ? "text-[#8F7958]" : "text-white/55"
+        }`}>
+          {destination.district}
+        </span>
+
+      </span>
+
+      {collected && (
+        <span className={`grid size-5 shrink-0 place-items-center rounded-full ${
+          selected
+            ? "bg-[#DDEEE2] text-[#397A63]"
+            : "bg-[#397A63] text-white"
+        }`}>
+          <Check size={11} />
+        </span>
+      )}
+
+      {selected && (
+        <span className="absolute inset-x-2 bottom-0 h-[3px] rounded-full bg-[#D49C4B]" />
+      )}
+
+    </button>
   );
 }
 
 export default function ExploreSection() {
   const [activeId, setActiveId] = useState("bandengan");
   const [activeFilter, setActiveFilter] = useState("all");
-  const [savedIds, setSavedIds] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem("jj-adventure-collection") || "[]");
-    } catch {
-      return [];
-    }
-  });
-  const [visitedIds, setVisitedIds] = useState([]);
-  const [diceValue, setDiceValue] = useState(null);
-  const [isRolling, setIsRolling] = useState(false);
 
-  const mapRef = useRef(null);
+  const [savedIds, setSavedIds] = useState(
+    () => readStoredIds(STORAGE_KEYS.saved)
+  );
+
+  const [visitedIds, setVisitedIds] = useState(
+    () => readStoredIds(STORAGE_KEYS.visited)
+  );
+
+  const [diceValue, setDiceValue] = useState(1);
+  const [isRolling, setIsRolling] = useState(false);
+  const [lastMove, setLastMove] = useState(null);
+
   const rollTimer = useRef(null);
 
   const active = destinationById[activeId] ?? destinations[0];
   const isSaved = savedIds.includes(activeId);
 
-  const filteredDestinations = useMemo(
-    () => activeFilter === "all"
-      ? destinations
-      : destinations.filter((destination) => destination.category === activeFilter),
-    [activeFilter],
+  const filteredDestinations = useMemo(() => {
+    if (activeFilter === "saved") {
+      return destinations.filter(
+        (destination) => savedIds.includes(destination.id)
+      );
+    }
+
+    if (activeFilter === "all") return destinations;
+
+    return destinations.filter(
+      (destination) => destination.category === activeFilter
+    );
+  }, [activeFilter, savedIds]);
+
+  const progress = Math.round(
+    (visitedIds.length / destinations.length) * 100
   );
 
   useEffect(() => {
-    localStorage.setItem("jj-adventure-collection", JSON.stringify(savedIds));
-  }, [savedIds]);
+    try {
+      window.localStorage.setItem(
+        STORAGE_KEYS.saved,
+        JSON.stringify(savedIds)
+      );
 
-  useEffect(() => () => window.clearTimeout(rollTimer.current), []);
+      window.localStorage.setItem(
+        STORAGE_KEYS.visited,
+        JSON.stringify(visitedIds)
+      );
+    } catch {
+      return undefined;
+    }
+  }, [savedIds, visitedIds]);
+
+  useEffect(() => {
+    return () => window.clearTimeout(rollTimer.current);
+  }, []);
 
   const selectDestination = (id) => {
+    if (!destinationById[id]) return;
+
     setActiveId(id);
-    setVisitedIds((current) => current.includes(id) ? current : [...current, id]);
+
+    setVisitedIds((current) =>
+      current.includes(id)
+        ? current
+        : [...current, id]
+    );
   };
 
   const changeFilter = (filterId) => {
     setActiveFilter(filterId);
 
-    if (filterId !== "all" && active.category !== filterId) {
-      const next = destinations.find((destination) => destination.category === filterId);
-      if (next) selectDestination(next.id);
-    }
+    const next =
+      filterId === "saved"
+        ? destinations.find((destination) =>
+            savedIds.includes(destination.id)
+          )
+        : filterId === "all"
+          ? destinations[0]
+          : destinations.find(
+              (destination) => destination.category === filterId
+            );
+
+    if (next) selectDestination(next.id);
   };
 
   const toggleSaved = () => {
     setSavedIds((current) =>
       current.includes(activeId)
         ? current.filter((id) => id !== activeId)
-        : [...current, activeId],
+        : [...current, activeId]
     );
-  };
-
-  const goNext = () => {
-    const currentIndex = destinations.findIndex((item) => item.id === activeId);
-    const next = destinations[(currentIndex + 1) % destinations.length];
-    selectDestination(next.id);
-  };
-
-  const goPrevious = () => {
-    const currentIndex = destinations.findIndex((item) => item.id === activeId);
-    const previous = destinations[(currentIndex - 1 + destinations.length) % destinations.length];
-    selectDestination(previous.id);
   };
 
   const rollDice = () => {
     if (isRolling) return;
 
-    setIsRolling(true);
+    const movementPool =
+      filteredDestinations.length > 0
+        ? filteredDestinations
+        : destinations;
+
+    const currentIndex = movementPool.findIndex(
+      (destination) => destination.id === activeId
+    );
+
+    const startIndex = currentIndex >= 0 ? currentIndex : 0;
+
     const result = Math.floor(Math.random() * 6) + 1;
-    const currentIndex = destinations.findIndex((item) => item.id === activeId);
+
+    const target =
+      movementPool[
+        (startIndex + result) % movementPool.length
+      ];
+
+    const from = active;
+
+    setIsRolling(true);
+    setLastMove(null);
 
     rollTimer.current = window.setTimeout(() => {
       setDiceValue(result);
-      selectDestination(destinations[(currentIndex + result) % destinations.length].id);
+      selectDestination(target.id);
+      setLastMove({
+        from,
+        to: target,
+        steps: result,
+      });
       setIsRolling(false);
-    }, 850);
+    }, 950);
   };
-
-  const progress = Math.round((visitedIds.length / destinations.length) * 100);
 
   return (
     <section
       id="jelajah"
-      className="jj-adventure relative isolate h-svh min-h-[850px] w-full overflow-hidden bg-[#075B75] scroll-mt-0"
+      className="jj-adventure relative isolate h-svh min-h-[760px] w-full overflow-hidden bg-[#075B75] text-white scroll-mt-0 max-md:h-auto max-md:min-h-[1450px]"
     >
-      {/* SATELLITE MAP */}
+
       <MapContainer
         center={[-6.22, 110.60]}
         zoom={9}
@@ -938,6 +885,7 @@ export default function ExploreSection() {
         doubleClickZoom
         className="jj-adventure__map"
       >
+
         <TileLayer
           url="https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
           maxNativeZoom={19}
@@ -947,239 +895,254 @@ export default function ExploreSection() {
 
         <AdventureRoutes />
 
-        <MapCamera active={active} mapRef={mapRef} />
+        <MapCamera active={active} />
 
         {filteredDestinations.map((destination) => (
           <DestinationMarker
             key={destination.id}
             destination={destination}
-            active={destination.id === activeId}
+            isActive={destination.id === activeId}
             onSelect={selectDestination}
           />
         ))}
 
-        <MapControls mapRef={mapRef} />
+        <MapControls />
+
       </MapContainer>
 
-      {/* MAP COLOR GRADING */}
-      <div className="jj-adventure__map-grade pointer-events-none absolute inset-0 z-[400]" />
-      <div className="jj-adventure__wood-frame pointer-events-none absolute inset-[7px] z-[410] rounded-[30px]" />
+      <div
+        className="jj-adventure__map-grade pointer-events-none absolute inset-0 z-[1]"
+        aria-hidden="true"
+      />
 
-      {/* SEA FOAM */}
-      <div className="jj-adventure__foam pointer-events-none absolute inset-x-0 bottom-0 z-[420]" aria-hidden="true">
-        {Array.from({ length: 18 }, (_, index) => (
-          <span
-            key={index}
-            className="jj-adventure__foam-bubble"
-            style={{
-              "--bubble-left": `${(index * 17 + 4) % 100}%`,
-              "--bubble-delay": `${(index % 7) * 0.7}s`,
-              "--bubble-duration": `${4 + (index % 4)}s`,
-              "--bubble-size": `${5 + (index % 3) * 3}px`,
-            }}
-          />
-        ))}
-      </div>
+      <div
+        className="jj-adventure__wood-frame pointer-events-none absolute inset-[7px] z-[2] rounded-[30px]"
+        aria-hidden="true"
+      />
 
-      {/* FLOATING EXPERIENCE UI */}
-      <div className="jj-adventure__content relative z-[500] mx-auto flex h-full w-full max-w-[1700px] flex-col px-5 pb-4 pt-24 sm:px-8 sm:pt-28 lg:px-12">
-        <div className="flex min-h-0 flex-1 items-start justify-between gap-5">
-          {/* LEFT INTRO */}
-          <header className="jj-adventure__intro mt-2 w-[min(360px,38vw)]">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#063A4A]/75 px-3.5 py-2 text-[8px] font-black tracking-[0.17em] text-[#F5D69B] shadow-lg backdrop-blur-xl sm:text-[9px]">
-              <Compass size={14} />
-              02 / THE LIVING ADVENTURE BOARD
-            </div>
+      <div className="relative z-10 mx-auto grid h-full w-full max-w-[1700px] grid-rows-[minmax(0,1fr)_auto] gap-3 px-5 pb-4 pt-[7.4rem] sm:px-8 sm:pt-[7.7rem] lg:px-12 max-md:min-h-[1450px] max-md:grid-rows-[auto_auto] max-md:gap-6 max-md:px-4 max-md:pb-5 max-md:pt-[7.5rem]">
 
-            <h2 className="mt-5 font-heading text-4xl font-black leading-[0.98] tracking-[-0.065em] text-white drop-shadow-[0_4px_16px_rgba(0,20,30,.45)] sm:text-5xl lg:text-6xl">
+        <div className="grid min-h-0 grid-cols-1 items-start gap-5 md:grid-cols-[minmax(205px,.8fr)_minmax(285px,1fr)] md:gap-4 xl:grid-cols-[minmax(245px,295px)_minmax(160px,1fr)_minmax(300px,350px)] xl:gap-6">
+
+          <header className="min-w-0 pt-1 animate-[jj-intro-enter_.75s_cubic-bezier(.2,.8,.2,1)_both]">
+
+            <h2 className="mt-1 font-heading text-[clamp(2.8rem,4.5vw,4.5rem)] font-black leading-[.94] tracking-[-.065em] text-white [text-wrap:balance] drop-shadow-[0_4px_16px_rgba(0,20,30,.35)]">
               Jepara,
-              <span className="block text-[#F4CA7D]">penuh kejutan.</span>
+              <span className="mt-1 block text-[#F4CA7D]">
+                penuh kejutan.
+              </span>
             </h2>
 
-            <p className="mt-4 max-w-[320px] text-[11px] leading-6 text-white/85 drop-shadow-md sm:text-sm">
-              Lempar dadu, pilih petak, dan kumpulkan cerita dari pesisir,
-              kepulauan, hingga lereng Muria.
+            <p className="mt-4 max-w-[320px] text-[11px] leading-[1.8] text-white/85 drop-shadow-md sm:text-xs">
+              Lempar dadu, singgahi petak, dan kumpulkan cerita dari pesisir, kepulauan, hingga lereng Muria.
             </p>
 
-            <div className="mt-5 flex flex-wrap gap-2">
-              <span className="rounded-full border border-white/25 bg-[#063A4A]/65 px-3 py-1.5 text-[8px] font-black tracking-wider text-white/90 backdrop-blur-md">
+            <div className="mt-4 flex flex-wrap gap-2">
+
+              <span className="rounded-full border border-white/25 bg-[#063A4A]/70 px-3 py-1.5 text-[7px] font-black tracking-wider text-white/90 backdrop-blur-md">
                 16 KECAMATAN
               </span>
-              <span className="rounded-full border border-white/25 bg-[#063A4A]/65 px-3 py-1.5 text-[8px] font-black tracking-wider text-white/90 backdrop-blur-md">
+
+              <span className="rounded-full border border-white/25 bg-[#063A4A]/70 px-3 py-1.5 text-[7px] font-black tracking-wider text-white/90 backdrop-blur-md">
                 {destinations.length} DESTINASI
               </span>
+
             </div>
 
-            <div className="mt-5 hidden max-w-[280px] rounded-2xl border border-white/20 bg-[#063A4A]/65 p-3.5 shadow-lg backdrop-blur-xl sm:block">
+            <div className="mt-4 max-w-[310px] rounded-2xl border border-white/20 bg-[#063A4A]/75 p-3.5 shadow-lg shadow-black/15 backdrop-blur-xl">
+
               <div className="flex items-center justify-between gap-3">
+
                 <div className="flex items-center gap-2">
-                  <span className="grid h-8 w-8 place-items-center rounded-xl bg-[#F2D49C] text-[#075B75]">
+                  <span className="grid size-8 place-items-center rounded-xl bg-[#F2D49C] text-[#075B75]">
                     <Map size={15} />
                   </span>
-                  <span className="text-[9px] font-black text-white">PAPAN PETUALANGAN</span>
+
+                  <span className="text-[8px] font-black tracking-wide text-white">
+                    PAPAN PETUALANGAN
+                  </span>
                 </div>
-                <span className="text-[8px] font-black text-[#F2D49C]">
+
+                <strong className="text-[9px] text-[#F2D49C]">
                   {visitedIds.length}/{destinations.length}
-                </span>
+                </strong>
+
               </div>
 
               <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/20">
-                <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#65D5C5] to-[#F2C879] transition-all duration-700"
+                <span
+                  className="block h-full rounded-full bg-gradient-to-r from-[#65D5C5] to-[#F2C879] transition-all duration-700"
                   style={{ width: `${progress}%` }}
                 />
               </div>
 
               <p className="mt-2 text-[8px] text-white/65">
-                {progress}% perjalanan telah dijelajahi.
+                {progress}% petak telah kamu kunjungi.
               </p>
+
             </div>
+
           </header>
 
-          {/* RIGHT PROPERTY CARD */}
-          <aside className="jj-adventure__property-wrap w-[min(355px,34vw)] shrink-0">
-            <PropertyCard
-              key={active.id}
-              destination={active}
-              saved={isSaved}
-              onSave={toggleSaved}
-              onNext={goNext}
-            />
+          <div className="hidden min-w-0 items-end justify-center pb-3 xl:flex">
+            <div className="max-w-[260px] rounded-2xl border border-white/20 bg-[#063A4A]/65 px-3.5 py-3 shadow-lg shadow-black/10 backdrop-blur-lg">
 
-            <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-white/25 bg-[#063A4A]/75 px-3.5 py-3 text-white shadow-lg backdrop-blur-xl">
-              <div className="flex items-center gap-2.5">
-                <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#F2D49C] text-[#075B75]">
-                  <Dices size={18} />
+              <div className="flex items-center gap-2">
+
+                <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-[#F2D49C] text-[#075B75]">
+                  <MapPin size={15} />
                 </span>
+
                 <div>
-                  <p className="text-[9px] font-black tracking-wider text-[#F2D49C]">LEMpar DADU</p>
-                  <p className="mt-0.5 text-[8px] text-white/65">
-                    {isRolling ? "Menentukan langkah..." : diceValue ? `Hasil dadu: ${diceValue}` : "Tentukan tujuan berikutnya."}
+                  <strong className="block text-[9px] font-black text-white">
+                    Petakan perjalananmu
+                  </strong>
+
+                  <p className="mt-0.5 text-[8px] leading-4 text-white/65">
+                    Pilih penanda pada peta atau gunakan dadu untuk berpindah petak.
                   </p>
                 </div>
+
               </div>
 
-              <button
-                type="button"
-                onClick={rollDice}
-                disabled={isRolling}
-                className="inline-flex min-h-9 items-center gap-2 rounded-full bg-[#C18A55] px-4 text-[9px] font-black text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#A66A36] disabled:opacity-60"
-              >
-                <Dices size={14} className={isRolling ? "animate-spin" : ""} />
-                {isRolling ? "Rolling" : "Roll"}
-              </button>
-            </div>
-          </aside>
-        </div>
-
-        {/* DESTINATION BOARD DOCK */}
-        <footer className="jj-adventure__dock mt-auto">
-          <div className="rounded-[24px] border border-white/20 bg-[#063A4A]/85 p-3 shadow-[0_18px_45px_rgba(0,20,30,.35)] backdrop-blur-2xl sm:rounded-[27px] sm:p-4">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <span className="grid h-8 w-8 place-items-center rounded-xl bg-[#F2D49C] text-[#075B75]">
-                  <Map size={15} />
-                </span>
-                <div>
-                  <p className="text-[8px] font-black tracking-[0.18em] text-[#F2D49C]">
-                    DESTINATION PROPERTY DECK
-                  </p>
-                  <h3 className="mt-0.5 font-heading text-sm font-black text-white">
-                    Pilih petak perjalananmu.
-                  </h3>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2 text-[8px] font-bold text-white/65">
-                <Bookmark size={12} />
-                {savedIds.length} kartu terkumpul
-              </div>
-            </div>
-
-            {/* CATEGORY FILTERS */}
-            <div className="jj-adventure__filters mb-3 flex gap-2 overflow-x-auto pb-1">
-              {filters.map((filter) => {
-                const Icon = filter.icon;
-                const activeFilterValue = activeFilter === filter.id;
-
-                return (
-                  <button
-                    key={filter.id}
-                    type="button"
-                    onClick={() => changeFilter(filter.id)}
-                    aria-pressed={activeFilterValue}
-                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-2 text-[8px] font-extrabold transition-all duration-200 ${
-                      activeFilterValue
-                        ? "border-[#F2C879] bg-[#FFF0D4] text-[#063A4A] shadow-[0_0_0_3px_rgba(242,200,121,.12)]"
-                        : "border-white/20 bg-white/5 text-white/75 hover:border-white/50 hover:bg-white/10"
-                    }`}
-                  >
-                    <Icon size={12} />
-                    {filter.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* PHOTO PROPERTY CARDS */}
-            <div className="jj-adventure__deck flex gap-2.5 overflow-x-auto pb-1">
-              {filteredDestinations.map((destination) => {
-                const isActive = destination.id === activeId;
-                const isSavedDestination = savedIds.includes(destination.id);
-
-                return (
-                  <button
-                    key={destination.id}
-                    type="button"
-                    onClick={() => selectDestination(destination.id)}
-                    aria-pressed={isActive}
-                    className={`jj-adventure__deck-card group relative flex min-w-[165px] shrink-0 items-center gap-2.5 overflow-hidden rounded-[14px] border p-2 text-left transition-all duration-300 sm:min-w-[190px] ${
-                      isActive
-                        ? "is-active border-[#F2C879] bg-[#FFF2D7] shadow-[0_0_0_3px_rgba(242,200,121,.13)]"
-                        : "border-white/20 bg-white/10 hover:-translate-y-1 hover:border-white/50 hover:bg-white/15"
-                    }`}
-                  >
-                    <span className="relative h-[53px] w-[59px] shrink-0 overflow-hidden rounded-[9px] bg-[#9BC9C1]">
-                      <img
-                        src={destination.image}
-                        alt={destination.name}
-                        loading="lazy"
-                        referrerPolicy="no-referrer"
-                        onError={(event) => event.currentTarget.classList.add("is-broken")}
-                        className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
-                      />
-                      <span className="absolute left-1 top-1 rounded bg-[#063A4A]/85 px-1.5 py-0.5 text-[7px] font-black text-white">
-                        {destination.number}
-                      </span>
-                    </span>
-
-                    <span className="min-w-0 flex-1">
-                      <span className={`block truncate text-[7px] font-black tracking-[0.1em] ${isActive ? "text-[#A66A36]" : "text-[#F2D49C]"}`}>
-                        {destination.categoryLabel}
-                      </span>
-
-                      <span className={`mt-1 block line-clamp-2 text-[9px] font-extrabold leading-tight ${isActive ? "text-[#063A4A]" : "text-white"}`}>
-                        {destination.name}
-                      </span>
-
-                      <span className={`mt-1 block truncate text-[7px] ${isActive ? "text-[#8F7958]" : "text-white/55"}`}>
-                        {destination.district}
-                      </span>
-                    </span>
-
-                    {isSavedDestination && (
-                      <Check size={12} className="shrink-0 text-[#64B889]" />
-                    )}
-
-                    {isActive && (
-                      <span className="absolute inset-x-2 bottom-0 h-[3px] rounded-full bg-[#D49C4B]" />
-                    )}
-                  </button>
-                );
-              })}
             </div>
           </div>
+
+          <aside className="flex min-h-0 min-w-0 flex-col gap-3 md:col-start-2 md:row-start-1 xl:col-start-auto xl:row-start-auto">
+
+            <div className="mx-auto flex min-h-0 w-full max-w-[470px] flex-1 flex-col xl:max-w-none">
+              <PropertyCard
+                key={active.id}
+                destination={active}
+                saved={isSaved}
+                onSave={toggleSaved}
+              />
+            </div>
+
+            <div className="mx-auto w-full max-w-[470px] xl:max-w-none">
+              <DicePanel
+                value={diceValue}
+                isRolling={isRolling}
+                lastMove={lastMove}
+                onRoll={rollDice}
+              />
+            </div>
+
+          </aside>
+
+        </div>
+
+        <footer className="relative z-10 min-w-0 self-end rounded-[25px] border border-white/20 bg-gradient-to-br from-[#063A4A]/95 to-[#053341]/95 p-3 shadow-[0_18px_45px_rgba(0,20,30,.35)] backdrop-blur-2xl sm:p-4">
+
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+
+            <div className="flex items-center gap-2.5">
+
+              <span className="grid size-8 place-items-center rounded-xl bg-[#F2D49C] text-[#075B75] shadow-inner">
+                <Map size={15} />
+              </span>
+
+              <div>
+                <p className="text-[7px] font-black tracking-[.18em] text-[#F2D49C] sm:text-[8px]">
+                  DESTINATION PROPERTY DECK
+                </p>
+
+                <h3 className="mt-0.5 font-heading text-sm font-black tracking-tight text-white sm:text-base">
+                  Kumpulkan petak perjalananmu.
+                </h3>
+              </div>
+
+            </div>
+
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[.06] px-3 py-1.5 text-[7px] font-bold text-white/70 sm:text-[8px]">
+              <BookmarkCheck size={12} className="text-[#F2C879]" />
+              {savedIds.length} dari {destinations.length} kartu terkumpul
+            </div>
+
+          </div>
+
+          <div className="jj-adventure__filters mb-3 flex gap-2 overflow-x-auto pb-1">
+
+            {filters.map((filter) => {
+              const Icon = filter.icon;
+              const selected = activeFilter === filter.id;
+
+              return (
+                <button
+                  key={filter.id}
+                  type="button"
+                  onClick={() => changeFilter(filter.id)}
+                  aria-pressed={selected}
+                  className={`inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 py-2 text-[8px] font-extrabold transition hover:-translate-y-0.5 ${
+                    selected
+                      ? "border-[#F2C879] bg-gradient-to-br from-[#FFF4DC] to-[#F4DFB9] text-[#063A4A] shadow-[0_3px_12px_rgba(242,200,121,.18)]"
+                      : "border-white/20 bg-white/[.04] text-white/75 hover:border-white/45 hover:bg-white/10"
+                  }`}
+                >
+                  <Icon size={12} />
+                  {filter.label}
+                </button>
+              );
+            })}
+
+            <button
+              type="button"
+              onClick={() => changeFilter("saved")}
+              aria-pressed={activeFilter === "saved"}
+              className={`inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 py-2 text-[8px] font-extrabold transition hover:-translate-y-0.5 ${
+                activeFilter === "saved"
+                  ? "border-[#F2C879] bg-gradient-to-br from-[#FFF4DC] to-[#F4DFB9] text-[#063A4A]"
+                  : "border-white/20 bg-white/[.04] text-white/75 hover:border-white/45 hover:bg-white/10"
+              }`}
+            >
+              <BookmarkCheck size={12} />
+              Kartu saya
+              <span className="rounded-full bg-black/10 px-1.5 py-0.5">
+                {savedIds.length}
+              </span>
+            </button>
+
+          </div>
+
+          <div
+            className="jj-adventure__deck flex gap-2.5 overflow-x-auto pb-1"
+            aria-label="Daftar kartu destinasi"
+          >
+
+            {filteredDestinations.length > 0 ? (
+              filteredDestinations.map((destination) => (
+                <DestinationDeckCard
+                  key={destination.id}
+                  destination={destination}
+                  selected={destination.id === activeId}
+                  collected={savedIds.includes(destination.id)}
+                  onSelect={() => selectDestination(destination.id)}
+                />
+              ))
+            ) : (
+              <div className="flex min-h-[66px] w-full flex-wrap items-center gap-3 rounded-xl border border-dashed border-white/25 px-4 py-3 text-[9px] text-white/70">
+
+                <Bookmark size={16} className="text-[#F2C879]" />
+
+                <span className="flex-1">
+                  Belum ada kartu yang dikumpulkan. Pilih destinasi lalu ambil kartu pertamamu.
+                </span>
+
+                <button
+                  type="button"
+                  onClick={() => changeFilter("all")}
+                  className="font-black text-[#F2C879] hover:text-white"
+                >
+                  Lihat semua destinasi
+                </button>
+
+              </div>
+            )}
+
+          </div>
+
         </footer>
+
       </div>
     </section>
   );

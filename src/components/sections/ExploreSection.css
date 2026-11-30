@@ -1,30 +1,35 @@
-/* =========================================
-   JELAJAH JEPARA ADVENTURE BOARD
-========================================= */
-
 .jj-adventure {
-  --jj-ocean-dark: #063a4a;
+  --jj-ocean-dark: ;
   --jj-ocean: #075b75;
   --jj-aqua: #75d9e8;
   --jj-gold: #f2c879;
   --jj-wood: #9b683c;
   --jj-cream: #fff4dd;
 
+  position: relative;
+  isolation: isolate;
+
   background:
-    radial-gradient(circle at 12% 20%, rgba(117,217,232,.24), transparent 28%),
-    radial-gradient(circle at 88% 80%, rgba(242,200,121,.18), transparent 25%),
+    radial-gradient(
+      circle at 12% 20%,
+      rgba(117,217,232,.2),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 88% 80%,
+      rgba(242,200,121,.15),
+      transparent 27%
+    ),
     #075b75;
 }
-
-/* MAP */
 
 .jj-adventure__map {
   position: absolute;
   z-index: 0;
   inset: 9px;
   overflow: hidden;
+  border-radius: 27px;
   background: #075b75;
-  border-radius: 26px;
 }
 
 .jj-adventure__map .leaflet-container {
@@ -35,20 +40,20 @@
 }
 
 .jj-adventure__map .leaflet-tile-pane {
-  filter: saturate(1.14) contrast(1.06) brightness(.93);
+  filter: saturate(1.12) contrast(1.05) brightness(.94);
 }
 
 .jj-adventure__map .leaflet-control-attribution {
   position: absolute;
-  right: 0;
-  bottom: 180px;
-  max-width: 270px;
+  right: 12px;
+  bottom: clamp(175px, 21vh, 220px);
+  max-width: 265px;
   margin: 0;
   padding: 5px 9px;
   color: rgba(255,255,255,.8);
-  background: rgba(3,43,54,.76);
+  background: rgba(3,43,54,.8);
   border: 1px solid rgba(255,255,255,.16);
-  border-radius: 9px 0 0 9px;
+  border-radius: 10px;
   font-size: 8px;
   line-height: 1.5;
   backdrop-filter: blur(9px);
@@ -63,35 +68,32 @@
   color: #fff;
 }
 
-/* COLOR GRADING */
-
 .jj-adventure__map-grade {
   background:
     linear-gradient(
       90deg,
-      rgba(3,42,53,.58) 0%,
-      rgba(3,42,53,.23) 23%,
-      transparent 53%,
-      rgba(3,42,53,.17) 100%
+      rgba(3,42,53,.64) 0%,
+      rgba(3,42,53,.28) 25%,
+      transparent 57%,
+      rgba(3,42,53,.13) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(3,42,53,.24) 0%,
-      transparent 27%,
-      transparent 59%,
-      rgba(3,42,53,.32) 100%
+      rgba(3,42,53,.18) 0%,
+      transparent 30%,
+      transparent 62%,
+      rgba(3,42,53,.3) 100%
     );
 }
-
-/* WOODEN BOARD FRAME */
 
 .jj-adventure__wood-frame {
   border: 8px solid #8e5a34;
   box-shadow:
-    inset 0 0 0 2px rgba(255,228,174,.7),
+    inset 0 0 0 2px rgba(255,228,174,.72),
     inset 0 0 0 5px rgba(72,41,24,.35),
     0 0 0 2px #e4bd7b,
     0 14px 36px rgba(0,20,30,.24);
+  animation: jj-board-enter 850ms cubic-bezier(.2,.8,.2,1) both;
 }
 
 .jj-adventure__wood-frame::before {
@@ -118,41 +120,46 @@
   pointer-events: none;
 }
 
-.jj-adventure__wood-frame {
-  animation: jj-board-frame-enter 900ms cubic-bezier(.2,.8,.2,1) both;
-}
-
-/* INTRO PANEL */
-
 .jj-adventure__intro {
-  animation: jj-board-intro-enter 850ms cubic-bezier(.2,.8,.2,1) both;
+  min-width: 0;
 }
 
 .jj-adventure__intro h2 {
   text-wrap: balance;
 }
 
-/* PROPERTY CARD */
-
 .jj-property-card {
   isolation: isolate;
   transform-origin: 80% 20%;
-  animation: jj-property-enter 700ms cubic-bezier(.18,.8,.2,1) both;
+  backface-visibility: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(155,104,60,.45) transparent;
+
+  animation:
+    jj-card-enter 650ms cubic-bezier(.18,.8,.2,1) both;
+
   transition:
-    transform 350ms cubic-bezier(.2,.8,.2,1),
-    box-shadow 350ms ease;
+    box-shadow 350ms ease,
+    border-color 350ms ease;
 }
 
-.jj-property-card:hover {
-  transform: translateY(-4px) rotateY(-1deg);
-  box-shadow:
-    0 30px 65px rgba(0,20,30,.35),
-    0 0 0 1px rgba(255,255,255,.3);
+.jj-property-card::-webkit-scrollbar {
+  width: 5px;
+}
+
+.jj-property-card::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.jj-property-card::-webkit-scrollbar-thumb {
+  border-radius: 20px;
+  background: rgba(155,104,60,.4);
 }
 
 .jj-property-card__grain {
-  z-index: -1;
-  opacity: .2;
+  z-index: 0;
+  opacity: .16;
+
   background:
     repeating-linear-gradient(
       0deg,
@@ -161,7 +168,11 @@
       rgba(148,102,54,.1) 6px,
       transparent 8px
     ),
-    linear-gradient(145deg, #fff9e9, #f5e7c9);
+    linear-gradient(
+      145deg,
+      #fff9e9,
+      #f5e7c9
+    );
 }
 
 .jj-property-card__grain::before {
@@ -171,48 +182,66 @@
   width: 120px;
   height: 2px;
   content: "";
-  background: linear-gradient(90deg, transparent, #bd9255, transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #bd9255,
+    transparent
+  );
 }
 
-.jj-property-card__photo img {
+.jj-property-card.is-collected {
+  box-shadow:
+    0 0 0 2px rgba(117,196,154,.35),
+    0 24px 60px rgba(0,25,35,.34);
+}
+
+.jj-property-card > div:first-child {
+  pointer-events: none;
+}
+
+.jj-property-card > div:nth-child(2) {
+  isolation: isolate;
+}
+
+.jj-property-card .jj-gallery-image {
+  position: relative;
+  z-index: 1;
   transform: scale(1);
   backface-visibility: hidden;
+  transition:
+    transform 700ms cubic-bezier(.2,.7,.2,1),
+    opacity 250ms ease;
 }
 
-.jj-property-card__photo img:hover {
-  transform: scale(1.08);
+.jj-property-card .group:hover .jj-gallery-image {
+  transform: scale(1.045);
 }
 
-.jj-property-card__photo img.is-broken {
+.jj-gallery-image.is-broken {
   display: none;
 }
 
-.jj-property-card__photo:has(img.is-broken) {
-  background:
-    radial-gradient(circle at 70% 20%, rgba(255,255,255,.45), transparent 25%),
-    linear-gradient(135deg, #7ccbc5, #237a89 55%, #075b75);
+.jj-property-card button {
+  -webkit-tap-highlight-color: transparent;
 }
 
-.jj-property-card__notch {
-  position: absolute;
-  z-index: 20;
-  top: 48%;
-  width: 29px;
-  height: 29px;
-  background: #075b75;
-  border: 6px solid #d7bd8b;
-  border-radius: 50%;
+.jj-property-card button:focus-visible {
+  outline: 2px solid #b47d45;
+  outline-offset: 3px;
 }
 
-.jj-property-card__notch--left {
-  left: -20px;
+.jj-adventure__map-controls {
+  pointer-events: auto;
 }
 
-.jj-property-card__notch--right {
-  right: -20px;
+.jj-adventure__map-controls button {
+  -webkit-tap-highlight-color: transparent;
 }
 
-/* LEAFLET GAME ROUTES */
+.jj-adventure__map-controls button:active {
+  transform: scale(.94);
+}
 
 .jj-map-route {
   stroke-dasharray: 3 14;
@@ -225,24 +254,16 @@
   animation: jj-route-flow 15s linear infinite reverse;
 }
 
-@keyframes jj-route-flow {
-  to {
-    stroke-dashoffset: -300;
-  }
-}
-
-/* DESTINATION MARKERS */
-
 .jj-map-marker-host {
-  background: transparent;
   border: 0;
+  background: transparent;
 }
 
 .jj-map-marker {
   position: relative;
   display: grid;
-  width: 46px;
-  height: 52px;
+  width: 50px;
+  height: 56px;
   place-items: center;
   cursor: pointer;
   transform: translateY(0);
@@ -252,17 +273,24 @@
 .jj-map-marker__body {
   position: relative;
   display: grid;
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   place-items: center;
   color: #075b75;
-  background: linear-gradient(145deg, #fffdf3, #e9dfc7);
+  background: linear-gradient(
+    145deg,
+    #fffdf3,
+    #e9dfc7
+  );
   border: 3px solid white;
-  border-radius: 12px 12px 12px 4px;
+  border-radius: 12px 12px 12px 5px;
+
   box-shadow:
-    0 5px 13px rgba(0,25,35,.33),
+    0 6px 15px rgba(0,25,35,.32),
     inset 0 1px 3px rgba(255,255,255,.9);
+
   transform: rotate(-45deg);
+
   transition:
     background 250ms ease,
     box-shadow 250ms ease,
@@ -271,7 +299,7 @@
 
 .jj-map-marker__number {
   display: block;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 1000;
   transform: rotate(45deg);
 }
@@ -288,7 +316,12 @@
 
 .jj-map-marker.is-active .jj-map-marker__body {
   color: white;
-  background: linear-gradient(145deg, #1aa3bd, #075b75);
+  background: linear-gradient(
+    145deg,
+    #1aa3bd,
+    #075b75
+  );
+
   box-shadow:
     0 0 0 5px rgba(255,255,255,.4),
     0 0 0 11px rgba(117,217,232,.2),
@@ -305,107 +338,113 @@
 }
 
 .jj-map-tooltip {
-  padding: 7px 10px !important;
+  padding: 8px 11px !important;
   color: white !important;
-  background: rgba(6,58,74,.94) !important;
+  background: rgba(6,58,74,.95) !important;
   border: 1px solid rgba(255,255,255,.3) !important;
-  border-radius: 9px !important;
-  box-shadow: 0 5px 14px rgba(0,20,30,.25) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 7px 18px rgba(0,20,30,.25) !important;
   font-family: "Nunito Sans", sans-serif !important;
   font-size: 9px !important;
   font-weight: 900 !important;
 }
 
 .jj-map-tooltip::before {
-  border-top-color: rgba(6,58,74,.94) !important;
-}
-
-/* DESTINATION DECK */
-
-.jj-adventure__deck {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(242,200,121,.7) transparent;
-  scroll-snap-type: x proximity;
-  overscroll-behavior-inline: contain;
-}
-
-.jj-adventure__deck-card {
-  scroll-snap-align: start;
-}
-
-.jj-adventure__deck-card img.is-broken {
-  display: none;
-}
-
-.jj-adventure__deck-card:has(img.is-broken) > span:first-child {
-  background: linear-gradient(135deg, #7ccbc5, #075b75);
+  border-top-color: rgba(6,58,74,.95) !important;
 }
 
 .jj-adventure__filters {
   scrollbar-width: none;
+  overscroll-behavior-inline: contain;
 }
 
 .jj-adventure__filters::-webkit-scrollbar {
   display: none;
 }
 
-/* SEA FOAM */
+.jj-adventure__deck {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(242,200,121,.65) transparent;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-inline: contain;
+}
 
-.jj-adventure__foam {
-  height: 130px;
-  overflow: hidden;
-  pointer-events: none;
+.jj-adventure__deck::-webkit-scrollbar {
+  height: 5px;
+}
+
+.jj-adventure__deck::-webkit-scrollbar-track {
+  background: rgba(255,255,255,.05);
+  border-radius: 20px;
+}
+
+.jj-adventure__deck::-webkit-scrollbar-thumb {
+  background: rgba(242,200,121,.55);
+  border-radius: 20px;
+}
+
+.jj-adventure__deck > button {
+  scroll-snap-align: start;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.jj-adventure__deck > button:focus-visible {
+  outline: 2px solid #f2c879;
+  outline-offset: 3px;
+}
+
+.jj-adventure__deck img.is-broken {
+  display: none;
+}
+
+.jj-adventure__deck button:has(img.is-broken) > span:first-child {
   background: linear-gradient(
-    0deg,
-    rgba(72,181,187,.18),
-    rgba(72,181,187,.06) 45%,
-    transparent
+    135deg,
+    #7ccbc5,
+    #237a89 55%,
+    #075b75
   );
 }
 
-.jj-adventure__foam::before,
-.jj-adventure__foam::after {
-  position: absolute;
-  left: -10%;
-  width: 120%;
-  height: 40px;
-  content: "";
-  border-top: 2px solid rgba(224,252,246,.4);
+.jj-dice {
+  perspective: 500px;
+  will-change: transform;
+  transform: rotate(-5deg);
+}
+
+.jj-dice__face {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 3px;
+  transform: rotate(5deg);
+}
+
+.jj-dice__pip {
+  width: 8px;
+  height: 8px;
+  place-self: center;
   border-radius: 50%;
+  background: transparent;
 }
 
-.jj-adventure__foam::before {
-  bottom: 14px;
-  animation: jj-foam-wave 9s ease-in-out infinite alternate;
-}
-
-.jj-adventure__foam::after {
-  bottom: 4px;
-  border-color: rgba(224,252,246,.2);
-  animation: jj-foam-wave 12s ease-in-out infinite alternate-reverse;
-}
-
-.jj-adventure__foam-bubble {
-  position: absolute;
-  bottom: -20px;
-  left: var(--bubble-left);
-  width: var(--bubble-size);
-  height: var(--bubble-size);
-  background: rgba(238,255,250,.75);
-  border: 1px solid rgba(255,255,255,.7);
-  border-radius: 50%;
+.jj-dice__pip.is-visible {
+  background: #075b75;
   box-shadow:
-    inset -2px -2px 3px rgba(7,91,117,.18),
-    0 0 8px rgba(255,255,255,.25);
-  animation: jj-sea-bubble var(--bubble-duration) ease-in var(--bubble-delay) infinite;
+    inset 0 1px 1px rgba(255,255,255,.35),
+    0 1px 1px rgba(0,0,0,.2);
 }
 
-/* ENTRY / EXIT ANIMATIONS */
+.jj-dice.is-rolling {
+  animation: jj-dice-roll 950ms cubic-bezier(.22,.76,.24,1) both;
+}
 
-@keyframes jj-board-frame-enter {
+@keyframes jj-board-enter {
   from {
     opacity: 0;
-    transform: scale(.97);
+    transform: scale(.975);
   }
 
   to {
@@ -414,7 +453,7 @@
   }
 }
 
-@keyframes jj-board-intro-enter {
+@keyframes jj-intro-enter {
   from {
     opacity: 0;
     transform: translate3d(-35px,18px,0);
@@ -428,15 +467,21 @@
   }
 }
 
-@keyframes jj-property-enter {
+@keyframes jj-card-enter {
   from {
     opacity: 0;
-    transform: translate3d(24px,18px,0) rotateY(-8deg) scale(.96);
+    transform: translate3d(20px,15px,0) rotateY(-7deg) scale(.97);
   }
 
   to {
     opacity: 1;
     transform: translate3d(0,0,0) rotateY(0) scale(1);
+  }
+}
+
+@keyframes jj-route-flow {
+  to {
+    stroke-dashoffset: -300;
   }
 }
 
@@ -462,72 +507,90 @@
   }
 }
 
-@keyframes jj-sea-bubble {
+@keyframes jj-dice-roll {
   0% {
-    opacity: 0;
-    transform: translate3d(0,0,0) scale(.65);
+    transform: rotate(-5deg) translateY(0);
   }
 
-  15% {
-    opacity: .8;
+  25% {
+    transform: rotate(105deg) translateY(-8px) scale(1.06);
   }
 
-  85% {
-    opacity: .45;
+  55% {
+    transform: rotate(255deg) translateY(-3px) scale(1.02);
+  }
+
+  80% {
+    transform: rotate(345deg) translateY(-5px);
   }
 
   100% {
-    opacity: 0;
-    transform: translate3d(13px,-145px,0) scale(1.25);
+    transform: rotate(355deg) translateY(0);
   }
 }
 
-@keyframes jj-foam-wave {
-  from {
-    transform: translateX(-2%) rotate(-1deg);
+@media (max-width: 1199px) and (min-width: 768px) {
+  .jj-adventure__map .leaflet-control-attribution {
+    bottom: 170px;
   }
 
-  to {
-    transform: translateX(2%) rotate(1deg);
-  }
-}
-
-/* TABLET */
-
-@media (max-width: 1100px) and (min-width: 768px) {
-  .jj-adventure__intro {
-    width: 32vw;
+  .jj-dice {
+    width: 55px;
+    height: 55px;
+    flex-basis: 55px;
   }
 
-  .jj-adventure__property-wrap {
-    width: min(315px, 33vw);
+  .jj-dice__face {
+    width: 38px;
+    height: 38px;
   }
 
-  .jj-property-card__photo {
-    aspect-ratio: 16 / 8;
-  }
-
-  .jj-property-card .text-\[11px\] {
-    font-size: 10px;
+  .jj-dice__pip {
+    width: 7px;
+    height: 7px;
   }
 }
 
-/* MOBILE */
+@media (max-height: 820px) and (min-width: 768px) {
+  .jj-adventure__map .leaflet-control-attribution {
+    bottom: 155px;
+  }
+
+  .jj-property-card {
+    scrollbar-gutter: stable;
+  }
+
+  .jj-dice {
+    width: 52px;
+    height: 52px;
+    flex-basis: 52px;
+  }
+
+  .jj-dice__face {
+    width: 36px;
+    height: 36px;
+  }
+
+  .jj-dice__pip {
+    width: 6px;
+    height: 6px;
+  }
+}
 
 @media (max-width: 767px) {
-  .jj-adventure {
-    height: auto;
-    min-height: 1450px;
-  }
-
   .jj-adventure__map {
-    inset: 8px;
-    border-radius: 21px;
+    inset: 7px;
+    border-radius: 22px;
   }
 
   .jj-adventure__map-grade {
     background:
-      linear-gradient(180deg, rgba(3,42,53,.48), rgba(3,42,53,.05) 38%, rgba(3,42,53,.28));
+      linear-gradient(
+        180deg,
+        rgba(3,42,53,.5),
+        rgba(3,42,53,.12) 38%,
+        rgba(3,42,53,.3)
+      );
   }
 
   .jj-adventure__wood-frame {
@@ -535,86 +598,59 @@
     border-radius: 24px;
   }
 
-  .jj-adventure__content {
-    height: auto;
-    min-height: 1450px;
-    gap: 18px;
-    padding: 7.5rem 1rem 1rem;
-  }
-
-  .jj-adventure__content > div:first-child {
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .jj-adventure__intro {
-    width: 100%;
-    max-width: 520px;
-    margin-top: 0;
-  }
-
-  .jj-adventure__intro h2 {
-    font-size: clamp(2.7rem, 11vw, 4rem);
-  }
-
-  .jj-adventure__property-wrap {
-    width: min(100%, 470px);
-    margin-inline: auto;
-  }
-
-  .jj-adventure__property-wrap > .mt-3 {
-    margin-top: 9px;
-  }
-
-  .jj-property-card__photo {
-    aspect-ratio: 16 / 8;
-  }
-
-  .jj-adventure__dock {
-    position: relative;
-    margin-top: auto;
-  }
-
   .jj-adventure__map-controls {
     position: absolute !important;
-    top: 43%;
-    right: 12px;
+    top: 43% !important;
+    right: 12px !important;
     bottom: auto !important;
     left: auto !important;
   }
 
-  .jj-adventure__foam {
-    height: 90px;
-  }
-
   .jj-adventure__map .leaflet-control-attribution {
+    right: 8px;
     bottom: 8px;
     max-width: 180px;
     font-size: 7px;
   }
+
+  .jj-property-card {
+    overflow: hidden;
+  }
+
+  .jj-property-card__grain {
+    opacity: .12;
+  }
+
+  .jj-dice {
+    width: 58px;
+    height: 58px;
+    flex-basis: 58px;
+  }
 }
 
-/* SMALL MOBILE */
-
 @media (max-width: 420px) {
-  .jj-adventure__content {
-    padding-inline: 13px;
+  .jj-adventure__map {
+    inset: 6px;
+  }
+
+  .jj-adventure__wood-frame {
+    border-width: 5px;
   }
 
   .jj-property-card {
     border-width: 5px;
   }
 
-  .jj-adventure__dock > div {
-    padding: 10px;
+  .jj-dice__face {
+    width: 38px;
+    height: 38px;
   }
 
-  .jj-adventure__deck-card {
-    min-width: 160px;
+  .jj-dice__pip {
+    width: 7px;
+    height: 7px;
   }
 }
-
-/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
   .jj-adventure *,

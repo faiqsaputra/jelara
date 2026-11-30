@@ -175,17 +175,12 @@ export default function AboutJeparaSection() {
       id="tentang-jepara"
       className="jj-about relative isolate overflow-hidden px-5 pt-[170px] pb-[170px] sm:px-8 sm:pt-[195px] sm:pb-[195px] lg:px-12 lg:pt-[225px] lg:pb-[225px]"
     >
-      <WaveTransition position="top" />
 
       <div className="jj-about__background" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto max-w-[1400px]">
         <header data-about-reveal="up" className="jj-about__header">
           <div>
-            <span className="jj-about__eyebrow">
-              JELAJAH JEPARA / 01
-            </span>
-
             <h2>
               Mengenal tanah
               <span> yang penuh cerita.</span>
@@ -522,7 +517,6 @@ export default function AboutJeparaSection() {
         </footer>
       </div>
 
-      <WaveTransition position="bottom" />
     </section>
   );
 }

@@ -17,6 +17,7 @@ import MainLayout from "./components/layout/MainLayout";
 import HomePage from "./pages/HomePage";
 import FeaturePage from "./pages/FeaturePage";
 import NotFoundPage from "./pages/NotFoundPage";
+import CommunityPage from "./pages/CommunityPage";
 
 const FEATURE_ROUTES = [
   "jelajah",
@@ -35,7 +36,7 @@ function AppRoutes() {
     <Routes>
       <Route element={<MainLayout />}>
         <Route index element={<HomePage />} />
-
+        <Route path="/komunitas" element={<CommunityPage />} />
         {FEATURE_ROUTES.map((feature) => (
           <Route
             key={feature}
