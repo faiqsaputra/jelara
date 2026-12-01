@@ -11,6 +11,7 @@ const DESKTOP_LINKS = [
   { id: "beranda", label: "Beranda", path: "/#beranda" },
   { id: "tentang-jepara", label: "Tentang Jepara", path: "/#tentang-jepara" },
   { id: "jelajah", label: "Jelajah", path: "/#jelajah" },
+  { id: "kuliner", label: "Kuliner", path: "/#kuliner" },
   { id: "warisan", label: "Warisan Jepara", path: "/#warisan" },
   { id: "jejak", label: "Jejak Jepara", path: "/#jejak" },
 ];

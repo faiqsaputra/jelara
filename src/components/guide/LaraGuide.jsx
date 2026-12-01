@@ -1,9 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowUpRight,
+  BookOpen,
   Compass,
+  ExternalLink,
   Leaf,
   MapPin,
   MessageCircle,
@@ -14,7 +16,12 @@ import {
   X,
 } from "lucide-react";
 
+import { getLaraResponse } from "../../services/lara/getLaraResponse";
 import "./lara-guide.css";
+
+/* =========================================
+   KONFIGURASI LARA
+========================================= */
 
 const QUICK_QUESTIONS = [
   {
@@ -54,209 +61,23 @@ const WELCOME_MESSAGE = {
   id: "welcome",
   role: "assistant",
   content:
-    "Halo! Aku LARA, teman perjalananmu menjelajahi Jepara. 🦅\n\nAku siap membantumu menemukan destinasi menarik, mengenal budaya lokal, hingga mencicipi cerita kuliner khas Jepara.\n\nHari ini kamu ingin menjelajahi apa?",
+    "Halo, Penjelajah! Aku LARA, teman perjalananmu menjelajahi Jepara. 🦅\n\nAku siap membantumu mengenal destinasi, sejarah, budaya, kerajinan, kuliner, hingga kekayaan alam Jepara.\n\nAda cerita apa yang ingin kamu temukan hari ini?",
+  suggestions: [],
 };
 
-const DESTINATION_DATA = {
-  beaches: [
-    "Pantai Bandengan",
-    "Pantai Kartini",
-    "Pantai Blebak",
-    "Pantai Bondo",
-    "Pantai Pailus",
-    "Pantai Ujung Piring",
-  ],
-  islands: [
-    "Pulau Panjang",
-    "Karimunjawa",
-    "Pulau Mandalika",
-    "Menjangan Kecil",
-  ],
-  nature: [
-    "Air Terjun Songgolangit",
-    "Desa Wisata Tempur",
-    "Bukit Bejagan",
-    "Wana Wisata Sreni Indah",
-  ],
-};
+const MAX_MESSAGES = 100;
 
-function createDummyResponse(question) {
-  const text = question.toLowerCase();
+/* =========================================
+   HELPER
+========================================= */
 
-  if (/^(halo|hai|hi|hello|assalamualaikum|selamat)/.test(text)) {
-    return {
-      content:
-        "Halo juga! Senang bisa menemanimu hari ini. 🌊\n\nJepara punya banyak hal menarik untuk ditemukan. Kamu lebih tertarik menjelajahi alam, budaya, kerajinan, atau kuliner?",
-      suggestions: [
-        "Wisata alam Jepara",
-        "Seni ukir Jepara",
-        "Kuliner khas Jepara",
-      ],
-    };
-  }
-
-  if (
-    /harga tiket|harga masuk|jam buka|jadwal kapal|jadwal buka|cuaca|kondisi sekarang/.test(
-      text,
-    )
-  ) {
-    return {
-      content:
-        "Wah, informasi itu memang penting sebelum memulai perjalanan. Namun, data harga tiket, jadwal operasional, dan kondisi terkini belum tersedia dalam mode demo LARA ini. Aku tidak ingin memberikan informasi yang belum terverifikasi. 😊",
-      suggestions: [
-        "Rekomendasikan destinasi Jepara",
-        "Jelajahi peta Jepara",
-      ],
-    };
-  }
-
-  if (
-    /kuliner|makanan|masakan|jajanan|makan khas|pindang|horok|bontosan|adon-adon|moto belong/.test(
-      text,
-    )
-  ) {
-    return {
-      content:
-        "Jepara punya banyak kuliner khas yang menarik untuk dicoba! 🍲\n\nBeberapa di antaranya:\n\n• Pindang Serani, olahan ikan dengan kuah segar berbumbu.\n• Horok-Horok, makanan tradisional berbahan pati.\n• Moto Belong, jajanan berbahan singkong dengan isian pisang.\n• Adon-Adon Coro, minuman tradisional berbahan rempah.\n• Cetot, jajanan tradisional bertekstur kenyal.\n• Lontong Krubyuk dan Bontosan.\n\nKamu bisa menemukan cerita kuliner tersebut di bagian Jejak Kuliner.",
-      action: {
-        target: "jejak",
-        label: "Jelajahi Jejak Kuliner",
-      },
-      suggestions: [
-        "Ceritakan Pindang Serani",
-        "Apa itu Horok-Horok?",
-        "Jajanan tradisional Jepara",
-      ],
-    };
-  }
-
-  if (
-    /flora|fauna|hewan|tumbuhan|burung|elang|penyu|mangrove|terumbu|ekosistem|konservasi|lingkungan/.test(
-      text,
-    )
-  ) {
-    return {
-      content:
-        "Jepara memiliki keanekaragaman ekosistem yang menarik, terutama di kawasan Karimunjawa. 🌿\n\nBeberapa yang bisa kamu kenali:\n\n• Mangrove sebagai bagian dari ekosistem pesisir.\n• Hutan pantai dengan vegetasi khas pesisir.\n• Terumbu karang sebagai habitat berbagai biota laut.\n• Elang laut dada putih yang menjadi salah satu burung khas kawasan pesisir.\n• Penyu laut yang perlu dilindungi keberlangsungannya.\n\nEkosistem ini menghadapi tekanan dari aktivitas manusia dan perubahan lingkungan. Karena itu, menjaga kelestariannya sama pentingnya dengan menikmatinya.",
-      action: {
-        target: "jejak",
-        label: "Jelajahi Jejak Hayati",
-      },
-      suggestions: [
-        "Kenapa mangrove penting?",
-        "Apa ancaman terumbu karang?",
-        "Flora khas Karimunjawa",
-      ],
-    };
-  }
-
-  if (
-    /ukir|ukiran|kriya|kerajinan|troso|tenun|mulyoharjo|mebel|relief/.test(
-      text,
-    )
-  ) {
-    return {
-      content:
-        "Jepara dikenal melalui tradisi kerajinan dan keterampilan masyarakatnya. 🪵\n\nAda dua cerita menarik yang bisa kamu temukan:\n\n• Seni Ukir Jepara, warisan keterampilan yang dikenal melalui detail motif dan keindahan pengerjaannya.\n• Tenun Troso, kerajinan tekstil tradisional dari Desa Troso, Pecangaan.\n\nKeduanya menunjukkan bagaimana kreativitas dan keterampilan lokal menjadi bagian dari identitas Jepara.",
-      action: {
-        target: "warisan",
-        label: "Jelajahi Warisan Jepara",
-      },
-      suggestions: [
-        "Sejarah seni ukir Jepara",
-        "Mengenal Tenun Troso",
-        "Tradisi budaya Jepara",
-      ],
-    };
-  }
-
-  if (
-    /sejarah|kartini|kalinyamat|perang obor|lomban|jembul|tradisi|budaya|tokoh/.test(
-      text,
-    )
-  ) {
-    return {
-      content:
-        "Jepara memiliki perjalanan sejarah dan tradisi yang kaya. ✨\n\nBeberapa cerita yang dapat kamu jelajahi:\n\n• R.A. Kartini, tokoh penting dalam sejarah emansipasi perempuan Indonesia.\n• Ratu Kalinyamat, tokoh sejarah yang berkaitan erat dengan Jepara.\n• Perang Obor, tradisi budaya yang diwariskan masyarakat Tegalsambi.\n• Pesta Lomban, tradisi masyarakat pesisir Jepara.\n• Jembul Tulakan, tradisi budaya dari Desa Tulakan.\n\nSetiap tradisi dan tokoh tersebut memiliki kisah yang menarik untuk dikenali.",
-      action: {
-        target: "warisan",
-        label: "Jelajahi Warisan Jepara",
-      },
-      suggestions: [
-        "Ceritakan Ratu Kalinyamat",
-        "Apa itu Perang Obor?",
-        "Tradisi Pesta Lomban",
-      ],
-    };
-  }
-
-  if (
-    /pulau|karimunjawa|pantai|air terjun|wisata alam|destinasi|tempat wisata|hidden gem|tersembunyi/.test(
-      text,
-    )
-  ) {
-    let destinationList = [
-      ...DESTINATION_DATA.beaches.slice(0, 3),
-      ...DESTINATION_DATA.islands.slice(0, 2),
-      ...DESTINATION_DATA.nature.slice(0, 2),
-    ];
-
-    let introduction =
-      "Jepara memiliki banyak destinasi yang bisa kamu jelajahi, mulai dari wisata pantai hingga kawasan alam.";
-
-    if (/pulau|karimunjawa|laut|snorkeling/.test(text)) {
-      destinationList = DESTINATION_DATA.islands;
-      introduction =
-        "Kalau kamu tertarik dengan wisata kepulauan dan bahari, beberapa destinasi ini bisa masuk daftar perjalananmu.";
-    } else if (/pantai|sunset|pasir/.test(text)) {
-      destinationList = DESTINATION_DATA.beaches;
-      introduction =
-        "Untuk menikmati suasana pesisir Jepara, kamu bisa mulai mengenal beberapa pantai berikut.";
-    } else if (/air terjun|bukit|gunung|hutan|dataran tinggi/.test(text)) {
-      destinationList = DESTINATION_DATA.nature;
-      introduction =
-        "Jepara juga memiliki lanskap alam selain pantai. Berikut beberapa tempat yang bisa kamu kenali.";
-    }
-
-    return {
-      content: `${introduction}\n\n${destinationList
-        .map((item) => `• ${item}`)
-        .join("\n")}\n\nKamu bisa membuka peta interaktif untuk melihat daftar destinasi lainnya.`,
-      action: {
-        target: "jelajah",
-        label: "Buka Peta Jelajah",
-      },
-      suggestions: [
-        "Rekomendasikan wisata pantai",
-        "Wisata kepulauan Jepara",
-        "Wisata alam tersembunyi",
-      ],
-    };
-  }
-
-  if (/jelajah|peta|mulai|bantu|menu|fitur|website/.test(text)) {
-    return {
-      content:
-        "Aku bisa membantumu menjelajahi empat pengalaman utama JELAJAH JEPARA. 🧭\n\n1. Beranda: mengenal Jepara dan LARA.\n2. Jelajah: menemukan destinasi melalui peta interaktif.\n3. Warisan Jepara: mengenal seni ukir, budaya, dan sejarah.\n4. Jejak Jepara: menelusuri flora-fauna, kerajinan, dan kuliner.\n\nKamu tinggal memilih perjalanan yang ingin dimulai!",
-      suggestions: [
-        "Jelajahi destinasi",
-        "Kenali warisan Jepara",
-        "Temukan kuliner khas",
-      ],
-    };
-  }
-
-  return {
-    content:
-      "Menarik sekali! Aku ingin membantumu menemukan jawabannya. 😊\n\nSaat ini aku masih menggunakan data demonstrasi, jadi informasi yang tersedia berfokus pada destinasi wisata, flora-fauna, seni ukir, budaya, sejarah, dan kuliner Jepara.\n\nCoba tanyakan salah satu topik tersebut, ya!",
-    suggestions: [
-      "Rekomendasi tempat wisata",
-      "Flora dan fauna Jepara",
-      "Kuliner khas Jepara",
-      "Sejarah dan budaya Jepara",
-    ],
-  };
+function createMessageId(prefix = "message") {
+  return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
+
+/* =========================================
+   LARA AVATAR
+========================================= */
 
 function LaraAvatar({ size = "normal", reducedMotion = false }) {
   const [frame, setFrame] = useState(1);
@@ -288,6 +109,10 @@ function LaraAvatar({ size = "normal", reducedMotion = false }) {
   );
 }
 
+/* =========================================
+   QUICK QUESTION
+========================================= */
+
 function QuickQuestion({ item, onClick }) {
   const Icon = item.icon;
 
@@ -300,13 +125,64 @@ function QuickQuestion({ item, onClick }) {
       <span className="jj-lara__quick-icon">
         <Icon size={16} />
       </span>
+
       <span>{item.label}</span>
+
       <ArrowUpRight size={14} className="jj-lara__quick-arrow" />
     </button>
   );
 }
 
-function MessageBubble({ message, onSuggestion, onNavigate, reducedMotion }) {
+/* =========================================
+   SUMBER INFORMASI
+========================================= */
+
+function LaraSources({ sources = [] }) {
+  if (!sources.length) return null;
+
+  return (
+    <div className="jj-lara__sources">
+      <div className="jj-lara__sources-heading">
+        <BookOpen size={13} />
+        <span>SUMBER INFORMASI</span>
+      </div>
+
+      <div className="jj-lara__sources-list">
+        {sources.map((source, index) => (
+          <a
+            key={source.id || `${source.url}-${index}`}
+            href={source.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="jj-lara__source-item"
+          >
+            <span className="jj-lara__source-number">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+
+            <span className="jj-lara__source-info">
+              <strong>{source.title}</strong>
+              <small>{source.publisher}</small>
+            </span>
+
+            <ExternalLink size={13} />
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* =========================================
+   MESSAGE BUBBLE
+========================================= */
+
+function MessageBubble({
+  message,
+  onSuggestion,
+  onNavigate,
+  reducedMotion,
+}) {
   const isAssistant = message.role === "assistant";
 
   return (
@@ -321,7 +197,15 @@ function MessageBubble({ message, onSuggestion, onNavigate, reducedMotion }) {
       )}
 
       <div className="jj-lara__message-content">
-        <div className="jj-lara__bubble">{message.content}</div>
+        {message.title && (
+          <span className="jj-lara__message-title">
+            {message.title}
+          </span>
+        )}
+
+        <div className="jj-lara__bubble">
+          {message.content}
+        </div>
 
         {message.action && (
           <button
@@ -333,6 +217,10 @@ function MessageBubble({ message, onSuggestion, onNavigate, reducedMotion }) {
             {message.action.label}
             <ArrowUpRight size={14} />
           </button>
+        )}
+
+        {isAssistant && (
+          <LaraSources sources={message.sources} />
         )}
 
         {message.suggestions?.length > 0 && (
@@ -353,6 +241,10 @@ function MessageBubble({ message, onSuggestion, onNavigate, reducedMotion }) {
   );
 }
 
+/* =========================================
+   TYPING INDICATOR
+========================================= */
+
 function TypingIndicator({ reducedMotion }) {
   return (
     <div className="jj-lara__message-row is-assistant">
@@ -362,11 +254,76 @@ function TypingIndicator({ reducedMotion }) {
         <span />
         <span />
         <span />
-        <small>LARA sedang berpikir</small>
+        <small>LARA sedang mencari informasi</small>
       </div>
     </div>
   );
 }
+
+/* =========================================
+   HEADER CHAT
+========================================= */
+
+function LaraHeader({ onReset, onClose, reducedMotion }) {
+  return (
+    <>
+      <header className="jj-lara__header">
+        <div className="jj-lara__identity">
+          <div className="jj-lara__header-avatar">
+            <LaraAvatar size="header" reducedMotion={reducedMotion} />
+            <span className="jj-lara__online-dot" />
+          </div>
+
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <h2>LARA</h2>
+              <span className="jj-lara__status">
+                Pemandu Jepara
+              </span>
+            </div>
+
+            <p>Teman perjalananmu menemukan cerita.</p>
+          </div>
+        </div>
+
+        <div className="jj-lara__header-actions">
+          <button
+            type="button"
+            onClick={onReset}
+            aria-label="Mulai percakapan baru"
+            title="Percakapan baru"
+          >
+            <RotateCcw size={16} />
+          </button>
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Tutup LARA"
+            title="Tutup"
+          >
+            <X size={19} />
+          </button>
+        </div>
+      </header>
+
+      <div className="jj-lara__subheader">
+        <span>
+          <Sparkles size={14} />
+          SENANG MENEMANIMU MENJELAJAH
+        </span>
+
+        <span className="jj-lara__knowledge-badge">
+          KNOWLEDGE BASE
+        </span>
+      </div>
+    </>
+  );
+}
+
+/* =========================================
+   LARA GUIDE
+========================================= */
 
 export default function LaraGuide() {
   const navigate = useNavigate();
@@ -383,6 +340,10 @@ export default function LaraGuide() {
   const inputRef = useRef(null);
   const responseTimerRef = useRef(null);
 
+  /* ---------------------------------------
+     GREETING
+  --------------------------------------- */
+
   useEffect(() => {
     const timer = window.setTimeout(() => {
       setShowGreeting(false);
@@ -391,12 +352,20 @@ export default function LaraGuide() {
     return () => window.clearTimeout(timer);
   }, []);
 
+  /* ---------------------------------------
+     AUTO SCROLL
+  --------------------------------------- */
+
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({
       behavior: reducedMotion ? "auto" : "smooth",
       block: "end",
     });
   }, [messages, isTyping, reducedMotion]);
+
+  /* ---------------------------------------
+     AUTO FOCUS
+  --------------------------------------- */
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -407,6 +376,10 @@ export default function LaraGuide() {
 
     return () => window.clearTimeout(timer);
   }, [isOpen]);
+
+  /* ---------------------------------------
+     KEYBOARD
+  --------------------------------------- */
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -422,6 +395,10 @@ export default function LaraGuide() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen]);
 
+  /* ---------------------------------------
+     CLEANUP
+  --------------------------------------- */
+
   useEffect(() => {
     return () => {
       if (responseTimerRef.current) {
@@ -430,71 +407,40 @@ export default function LaraGuide() {
     };
   }, []);
 
-  const handleNavigate = (target) => {
-    if (!Object.hasOwn(SECTION_LABELS, target)) return;
+  /* ---------------------------------------
+     NAVIGASI SECTION
+  --------------------------------------- */
 
-    setIsOpen(false);
+  const handleNavigate = useCallback(
+    (target) => {
+      if (!Object.hasOwn(SECTION_LABELS, target)) return;
 
-    navigate({
-      pathname: "/",
-      hash: `#${target}`,
-    });
+      setIsOpen(false);
 
-    if (location.pathname === "/") {
-      window.requestAnimationFrame(() => {
+      navigate({
+        pathname: "/",
+        hash: `#${target}`,
+      });
+
+      if (location.pathname === "/") {
         window.requestAnimationFrame(() => {
-          document.getElementById(target)?.scrollIntoView({
-            behavior: reducedMotion ? "auto" : "smooth",
-            block: "start",
+          window.requestAnimationFrame(() => {
+            document.getElementById(target)?.scrollIntoView({
+              behavior: reducedMotion ? "auto" : "smooth",
+              block: "start",
+            });
           });
         });
-      });
-    }
-  };
+      }
+    },
+    [navigate, location.pathname, reducedMotion],
+  );
 
-  const handleSend = (value = input) => {
-    const question = value.trim();
+  /* ---------------------------------------
+     RESET CHAT
+  --------------------------------------- */
 
-    if (!question || isTyping) return;
-
-    setShowGreeting(false);
-
-    const userMessage = {
-      id: `user-${Date.now()}`,
-      role: "user",
-      content: question,
-    };
-
-    setMessages((current) => [...current, userMessage]);
-    setInput("");
-    setIsTyping(true);
-
-    if (responseTimerRef.current) {
-      window.clearTimeout(responseTimerRef.current);
-    }
-
-    responseTimerRef.current = window.setTimeout(() => {
-      const result = createDummyResponse(question);
-
-      setMessages((current) => [
-        ...current,
-        {
-          id: `lara-${Date.now()}`,
-          role: "assistant",
-          ...result,
-        },
-      ]);
-
-      setIsTyping(false);
-    }, reducedMotion ? 150 : 700);
-  };
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    handleSend();
-  };
-
-  const handleReset = () => {
+  const handleReset = useCallback(() => {
     if (responseTimerRef.current) {
       window.clearTimeout(responseTimerRef.current);
     }
@@ -502,10 +448,108 @@ export default function LaraGuide() {
     setMessages([WELCOME_MESSAGE]);
     setInput("");
     setIsTyping(false);
+  }, []);
+
+  /* ---------------------------------------
+     SEND MESSAGE
+  --------------------------------------- */
+
+  const handleSend = useCallback(
+    (value = input) => {
+      const question = value.trim();
+
+      if (!question || isTyping) return;
+
+      setShowGreeting(false);
+
+      const userMessage = {
+        id: createMessageId("user"),
+        role: "user",
+        content: question,
+      };
+
+      setMessages((current) => [
+        ...current.slice(-(MAX_MESSAGES - 2)),
+        userMessage,
+      ]);
+
+      setInput("");
+      setIsTyping(true);
+
+      if (responseTimerRef.current) {
+        window.clearTimeout(responseTimerRef.current);
+      }
+
+      responseTimerRef.current = window.setTimeout(() => {
+        try {
+          const result = getLaraResponse(question);
+
+          const assistantMessage = {
+            id: createMessageId("lara"),
+            role: "assistant",
+            content:
+              result?.answer ||
+              "Maaf, aku belum menemukan informasi yang cukup untuk menjawab pertanyaan tersebut.",
+            title: result?.title || null,
+            sources: result?.sources || [],
+            action: result?.action || null,
+            suggestions: result?.suggestions || [],
+            responseType: result?.type || "fallback",
+          };
+
+          setMessages((current) => [
+            ...current.slice(-(MAX_MESSAGES - 2)),
+            assistantMessage,
+          ]);
+        } catch (error) {
+          console.error("LARA response error:", error);
+
+          setMessages((current) => [
+            ...current,
+            {
+              id: createMessageId("lara-error"),
+              role: "assistant",
+              content:
+                "Maaf, sepertinya aku sedang mengalami gangguan saat mencari informasi. Coba kirim pertanyaanmu sekali lagi, ya!",
+              sources: [],
+              suggestions: [
+                "Apa saja kuliner khas Jepara?",
+                "Ceritakan sejarah Jepara.",
+              ],
+              responseType: "error",
+            },
+          ]);
+        } finally {
+          setIsTyping(false);
+          responseTimerRef.current = null;
+        }
+      }, reducedMotion ? 100 : 550);
+    },
+    [input, isTyping, reducedMotion],
+  );
+
+  /* ---------------------------------------
+     FORM SUBMIT
+  --------------------------------------- */
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    handleSend();
+  };
+
+  /* ---------------------------------------
+     OPEN / CLOSE
+  --------------------------------------- */
+
+  const toggleGuide = () => {
+    setIsOpen((current) => !current);
+    setShowGreeting(false);
   };
 
   return (
     <div className="jj-lara">
+      {/* CHAT PANEL */}
+
       <AnimatePresence>
         {isOpen && (
           <motion.section
@@ -527,51 +571,15 @@ export default function LaraGuide() {
             }}
             className="jj-lara__panel"
             aria-label="Percakapan dengan LARA"
+            aria-live="polite"
           >
-            <header className="jj-lara__header">
-              <div className="jj-lara__identity">
-                <div className="jj-lara__header-avatar">
-                  <LaraAvatar size="header" reducedMotion={reducedMotion} />
-                  <span className="jj-lara__online-dot" />
-                </div>
+            <LaraHeader
+              onReset={handleReset}
+              onClose={() => setIsOpen(false)}
+              reducedMotion={reducedMotion}
+            />
 
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <h2>LARA</h2>
-                    <span className="jj-lara__status">Pemandu Jepara</span>
-                  </div>
-                  <p>Teman perjalananmu menemukan cerita.</p>
-                </div>
-              </div>
-
-              <div className="jj-lara__header-actions">
-                <button
-                  type="button"
-                  onClick={handleReset}
-                  aria-label="Mulai percakapan baru"
-                  title="Percakapan baru"
-                >
-                  <RotateCcw size={16} />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setIsOpen(false)}
-                  aria-label="Tutup LARA"
-                  title="Tutup"
-                >
-                  <X size={19} />
-                </button>
-              </div>
-            </header>
-
-            <div className="jj-lara__subheader">
-              <span>
-                <Sparkles size={14} />
-                SENANG MENEMANIMU MENJELAJAH
-              </span>
-              <span className="jj-lara__demo-badge">DEMO</span>
-            </div>
+            {/* CONVERSATION */}
 
             <div className="jj-lara__conversation">
               <div className="jj-lara__date">
@@ -587,6 +595,8 @@ export default function LaraGuide() {
                   reducedMotion={reducedMotion}
                 />
               ))}
+
+              {/* QUICK QUESTIONS */}
 
               {messages.length === 1 && (
                 <div className="jj-lara__quick-area">
@@ -606,19 +616,26 @@ export default function LaraGuide() {
                 </div>
               )}
 
-              {isTyping && <TypingIndicator reducedMotion={reducedMotion} />}
+              {isTyping && (
+                <TypingIndicator reducedMotion={reducedMotion} />
+              )}
 
               <div ref={messagesEndRef} />
             </div>
 
-            <form className="jj-lara__composer" onSubmit={handleSubmit}>
+            {/* MESSAGE COMPOSER */}
+
+            <form
+              className="jj-lara__composer"
+              onSubmit={handleSubmit}
+            >
               <div className="jj-lara__input-wrap">
                 <input
                   ref={inputRef}
                   type="text"
                   value={input}
                   onChange={(event) => setInput(event.target.value)}
-                  placeholder="Tanyakan sesuatu kepada LARA..."
+                  placeholder="Tanyakan sesuatu tentang Jepara..."
                   maxLength={500}
                   disabled={isTyping}
                   aria-label="Tulis pesan untuk LARA"
@@ -636,15 +653,18 @@ export default function LaraGuide() {
 
               <div className="jj-lara__composer-footer">
                 <span>
-                  <Sparkles size={12} />
+                  <MessageCircle size={12} />
                   Pemandu digital JELAJAH JEPARA
                 </span>
+
                 <span>{input.length}/500</span>
               </div>
             </form>
           </motion.section>
         )}
       </AnimatePresence>
+
+      {/* GREETING BUBBLE */}
 
       <AnimatePresence>
         {!isOpen && showGreeting && (
@@ -663,22 +683,23 @@ export default function LaraGuide() {
             <span className="jj-lara__greeting-sparkle">
               <Sparkles size={13} />
             </span>
+
             <span>
               <strong>Halo, aku LARA!</strong>
               <small>Temukan cerita menarik di Jepara.</small>
             </span>
+
             <ArrowUpRight size={17} />
           </motion.button>
         )}
       </AnimatePresence>
 
+      {/* FLOATING LAUNCHER */}
+
       <motion.button
         type="button"
         className={`jj-lara__launcher ${isOpen ? "is-open" : ""}`}
-        onClick={() => {
-          setIsOpen((current) => !current);
-          setShowGreeting(false);
-        }}
+        onClick={toggleGuide}
         whileHover={reducedMotion ? undefined : { y: -4, scale: 1.04 }}
         whileTap={reducedMotion ? undefined : { scale: 0.92 }}
         aria-label={isOpen ? "Tutup LARA" : "Buka asisten virtual LARA"}

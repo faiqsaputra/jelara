@@ -683,3 +683,98 @@
     scroll-behavior: auto !important;
   }
 }
+/* =========================================
+   LARA KNOWLEDGE BASE SOURCES
+========================================= */
+
+.jj-lara__knowledge-badge {
+  padding: 5px 8px;
+  border: 1px solid rgba(117, 217, 232, 0.35);
+  border-radius: 3px;
+  color: #d8f5f5;
+  background: rgba(7, 91, 117, 0.35);
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.jj-lara__sources {
+  width: min(100%, 340px);
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid rgba(7, 91, 117, 0.15);
+  border-radius: 10px;
+  background: rgba(255, 244, 226, 0.72);
+}
+
+.jj-lara__sources-heading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 10px;
+  color: #075b75;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+
+.jj-lara__sources-list {
+  display: grid;
+  gap: 7px;
+}
+
+.jj-lara__source-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px;
+  border: 1px solid rgba(7, 91, 117, 0.1);
+  border-radius: 7px;
+  color: #183b45;
+  background: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  transition: border-color 180ms ease, background 180ms ease;
+}
+
+.jj-lara__source-item:hover {
+  border-color: #75d9e8;
+  background: white;
+}
+
+.jj-lara__source-number {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid #d9b47c;
+  color: #075b75;
+  background: #fff4e2;
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.jj-lara__source-info {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 3px;
+}
+
+.jj-lara__source-info strong {
+  overflow: hidden;
+  color: #063a4a;
+  font-size: 10px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+}
+
+.jj-lara__source-info small {
+  color: #71858a;
+  font-size: 9px;
+}
+
+.jj-lara__source-item > svg {
+  flex-shrink: 0;
+  color: #078fb5;
+}

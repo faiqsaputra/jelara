@@ -47,6 +47,14 @@ const MOBILE_TABS = [
 
 const MORE_LINKS = [
   {
+    id: "kuliner",
+    label: "Kuliner Khas",
+    description: "Menjelajahi cita rasa Jepara",
+    path: "/#kuliner",
+    sectionId: "kuliner",
+    icon: Utensils,
+  },
+  {
     id: "jejak",
     label: "Jejak Jepara",
     description: "Mengenal alam dan kehidupan Jepara",
@@ -71,14 +79,6 @@ const MORE_LINKS = [
     icon: Hammer,
   },
   {
-    id: "kuliner",
-    label: "Kuliner Khas",
-    description: "Menjelajahi cita rasa Jepara",
-    path: "/#jejak",
-    sectionId: "jejak",
-    icon: Utensils,
-  },
-  {
     id: "budaya",
     label: "Tradisi & Sejarah",
     description: "Mengenal warisan budaya Jepara",
@@ -92,6 +92,7 @@ const SECTION_IDS = [
   "beranda",
   "tentang-jepara",
   "jelajah",
+  "kuliner",
   "warisan",
   "jejak",
 ];
@@ -355,8 +356,7 @@ export default function MobileNavbar() {
 
   const isHomePage = location.pathname === "/";
   const communityActive = location.pathname.startsWith("/komunitas");
-  const activeMore = isHomePage && activeSection === "jejak";
-
+  const activeMore = isHomePage && ["kuliner", "jejak"].includes(activeSection);
   const closeMore = () => setMoreOpen(false);
 
   useEffect(() => {
