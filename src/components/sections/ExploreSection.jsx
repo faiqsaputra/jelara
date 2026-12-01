@@ -1548,10 +1548,7 @@ export default function ExploreSection() {
       <div className="relative z-10 mx-auto grid h-full w-full max-w-[1700px] grid-rows-[minmax(0,1fr)_auto] gap-3 px-5 pb-4 pt-[7.4rem] sm:px-8 sm:pt-[7.7rem] lg:px-12 max-md:min-h-[1450px] max-md:grid-rows-[auto_auto] max-md:gap-6 max-md:px-4 max-md:pb-5 max-md:pt-[7.5rem]">
         <div className="grid min-h-0 grid-cols-1 items-start gap-5 md:grid-cols-[minmax(205px,.8fr)_minmax(285px,1fr)] md:gap-4 xl:grid-cols-[minmax(245px,295px)_minmax(160px,1fr)_minmax(300px,350px)] xl:gap-6">
           <header className="min-w-0 pt-1 animate-[jj-intro-enter_.75s_cubic-bezier(.2,.8,.2,1)_both]">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#063A4A]/70 px-3 py-2 text-[7px] font-black tracking-[.17em] text-[#F2D49C] backdrop-blur-md sm:text-[8px]">
-              <Compass size={13} />
-              02 / THE LIVING ADVENTURE BOARD
-            </div>
+            
 
             <h2 className="mt-4 font-heading text-[clamp(2.8rem,4.5vw,4.5rem)] font-black leading-[.94] tracking-[-.065em] text-white [text-wrap:balance] drop-shadow-[0_4px_16px_rgba(0,20,30,.35)]">
               Jepara,
