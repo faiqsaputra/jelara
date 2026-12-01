@@ -201,21 +201,6 @@
   font-weight: 700;
 }
 
-/* LARA GUIDE PANEL */
-
-.cq-hero-guide {
-  position: relative;
-  display: flex;
-  min-height: 390px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  overflow: hidden;
-  padding: 23px 26px 25px;
-  border: 1px solid #e7ddca;
-  border-radius: 18px;
-  background: #f2eadb;
-}
 
 .cq-guide-topline {
   display: flex;
@@ -1253,7 +1238,6 @@
 }
 
 /* HERO GUIDE */
-
 .cq-hero-guide {
   position: relative;
   min-height: 390px;
@@ -1262,12 +1246,24 @@
 
   border: 3px solid var(--cq-ocean);
   border-radius: 6px;
-  background:
-    linear-gradient(145deg, #fff9eb, #f3e6c9);
+
+  /* Background Jepara Coast */
+  background-image:
+    linear-gradient(
+      135deg,
+      rgba(255, 244, 226, 0.62) 0%,
+      rgba(255, 244, 226, 0.32) 50%,
+      rgba(6, 58, 74, 0.28) 100%
+    ),
+    url("/images/hero/jepara-coast-hero.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 
   box-shadow:
     6px 6px 0 var(--cq-gold),
-    12px 12px 0 rgba(6, 58, 74, .08);
+    12px 12px 0 rgba(6, 58, 74, 0.08);
 }
 
 .cq-hero-guide::before,
@@ -1317,7 +1313,7 @@
 }
 
 .cq-guide-name {
-  color: var(--cq-ocean);
+  color: #d9c49d;
   font-size: 20px;
   font-weight: 1000;
 }
@@ -1327,7 +1323,7 @@
   font-size: 11px;
   line-height: 1.7;
 }
-
+.cq-hero-guide
 .cq-guide-stamp {
   color: rgba(7, 91, 117, .12);
   font-size: 12px;
@@ -1621,7 +1617,7 @@
 /* =========================================================
    BOTTOM NOTE
 ========================================================= */
-
+.cq-hero-guide
 .cq-bottom-note {
   margin-top: 55px;
   padding: 25px 0;

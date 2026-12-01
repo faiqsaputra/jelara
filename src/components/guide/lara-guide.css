@@ -778,3 +778,738 @@
   flex-shrink: 0;
   color: #078fb5;
 }
+
+/* =========================================================
+   LARA PIXEL ART SKIN
+   JELAJAH JEPARA
+   Theme: Coastal Adventure / Retro Pixel Interface
+========================================================= */
+
+.jj-lara {
+  --lara-ocean: #075b75;
+  --lara-deep: #063a4a;
+  --lara-blue: #078fb5;
+  --lara-aqua: #75d9e8;
+  --lara-cream: #fff4e2;
+  --lara-ink: #183b45;
+  --lara-gold: #d9b47c;
+  --lara-coral: #ec7955;
+  --lara-paper: #fffaf0;
+}
+
+/* =========================================================
+   PIXEL GRID BACKGROUND
+========================================================= */
+
+.jj-lara__panel {
+  position: relative;
+  isolation: isolate;
+  border: 3px solid var(--lara-deep);
+  border-radius: 5px;
+  background: var(--lara-paper);
+
+  box-shadow:
+    6px 6px 0 var(--lara-gold),
+    12px 12px 0 rgba(6, 58, 74, 0.12);
+}
+
+/* Pixel corner decoration */
+
+.jj-lara__panel::before,
+.jj-lara__panel::after {
+  position: absolute;
+  z-index: 5;
+  width: 12px;
+  height: 12px;
+  content: "";
+  pointer-events: none;
+}
+
+.jj-lara__panel::before {
+  top: 0;
+  right: 0;
+  background: var(--lara-coral);
+  box-shadow: -12px 0 0 var(--lara-gold);
+}
+
+.jj-lara__panel::after {
+  bottom: 0;
+  left: 0;
+  background: var(--lara-aqua);
+  box-shadow: 12px 0 0 var(--lara-gold);
+}
+
+/* =========================================================
+   FLOATING LAUNCHER
+========================================================= */
+
+.jj-lara__launcher {
+  width: 76px;
+  height: 76px;
+
+  border: 3px solid var(--lara-cream);
+  border-radius: 5px;
+
+  background: var(--lara-ocean);
+
+  box-shadow:
+    5px 5px 0 var(--lara-gold),
+    9px 9px 0 rgba(6, 58, 74, 0.15);
+
+  image-rendering: pixelated;
+  transition:
+    transform 180ms steps(3),
+    box-shadow 180ms steps(3),
+    background 180ms ease;
+}
+
+.jj-lara__launcher:hover {
+  transform: translate(-3px, -3px);
+  box-shadow:
+    8px 8px 0 var(--lara-coral),
+    12px 12px 0 rgba(6, 58, 74, 0.15);
+}
+
+.jj-lara__launcher.is-open {
+  border-color: var(--lara-gold);
+  border-radius: 5px;
+  background: var(--lara-deep);
+  box-shadow: 4px 4px 0 var(--lara-coral);
+}
+
+/* Launcher ring */
+
+.jj-lara__launcher-ring {
+  inset: -8px;
+  border: 2px solid var(--lara-aqua);
+  border-radius: 3px;
+}
+
+/* Online indicator */
+
+.jj-lara__launcher-status {
+  right: -4px;
+  bottom: -4px;
+
+  width: 15px;
+  height: 15px;
+
+  border: 3px solid var(--lara-cream);
+  border-radius: 2px;
+
+  background: #59a96a;
+  box-shadow: 2px 2px 0 var(--lara-deep);
+}
+
+/* =========================================================
+   AVATAR
+========================================================= */
+
+.jj-lara__avatar {
+  border-radius: 2px;
+}
+
+.jj-lara__avatar img {
+  image-rendering: auto;
+  object-fit: contain;
+}
+
+.jj-lara__avatar--small,
+.jj-lara__avatar--header {
+  border: 2px solid var(--lara-ocean);
+  border-radius: 3px;
+  background: var(--lara-cream);
+
+  box-shadow: 3px 3px 0 var(--lara-gold);
+}
+
+.jj-lara__header-avatar {
+  padding: 3px;
+  border: 2px solid var(--lara-cream);
+  border-radius: 3px;
+  background: var(--lara-aqua);
+
+  box-shadow: 3px 3px 0 var(--lara-gold);
+}
+
+.jj-lara__online-dot {
+  width: 12px;
+  height: 12px;
+
+  border: 2px solid var(--lara-cream);
+  border-radius: 2px;
+
+  box-shadow: 1px 1px 0 var(--lara-deep);
+}
+
+/* =========================================================
+   GREETING BUBBLE
+========================================================= */
+
+.jj-lara__greeting {
+  border: 2px solid var(--lara-ocean);
+  border-radius: 4px;
+
+  background: var(--lara-cream);
+
+  box-shadow:
+    4px 4px 0 var(--lara-gold),
+    7px 7px 0 rgba(6, 58, 74, 0.08);
+
+  backdrop-filter: none;
+}
+
+.jj-lara__greeting:hover {
+  transform: translate(-2px, -2px);
+  box-shadow:
+    6px 6px 0 var(--lara-coral);
+}
+
+.jj-lara__greeting-sparkle {
+  border: 2px solid var(--lara-ocean);
+  border-radius: 3px;
+  background: var(--lara-aqua);
+  color: var(--lara-deep);
+}
+
+.jj-lara__greeting strong {
+  color: var(--lara-ocean);
+  font-weight: 900;
+}
+
+.jj-lara__greeting small {
+  color: #647b7e;
+}
+
+/* =========================================================
+   CHAT HEADER
+========================================================= */
+
+.jj-lara__header {
+  position: relative;
+  padding: 17px;
+
+  border-bottom: 3px solid var(--lara-gold);
+  border-radius: 0;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(117, 217, 232, 0.12),
+      transparent 60%
+    ),
+    var(--lara-deep);
+
+  box-shadow: inset 0 -3px 0 rgba(255, 244, 226, 0.12);
+}
+
+.jj-lara__identity h2 {
+  color: var(--lara-cream);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+
+.jj-lara__status {
+  border: 1px solid var(--lara-aqua);
+  border-radius: 3px;
+
+  background: rgba(117, 217, 232, 0.12);
+  color: var(--lara-aqua);
+
+  font-family: monospace;
+  letter-spacing: 0.04em;
+}
+
+.jj-lara__header-actions button {
+  border: 1px solid rgba(117, 217, 232, 0.45);
+  border-radius: 3px;
+
+  background: rgba(255, 244, 226, 0.1);
+
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2);
+
+  transition:
+    transform 150ms steps(2),
+    background 150ms ease;
+}
+
+.jj-lara__header-actions button:hover {
+  transform: translate(-2px, -2px);
+  background: var(--lara-ocean);
+}
+
+/* =========================================================
+   SUBHEADER
+========================================================= */
+
+.jj-lara__subheader {
+  min-height: 39px;
+
+  border-bottom: 2px solid var(--lara-ocean);
+  border-radius: 0;
+
+  padding: 10px 15px;
+
+  background: var(--lara-aqua);
+  color: var(--lara-deep);
+
+  font-family: monospace;
+  font-weight: 900;
+}
+
+.jj-lara__knowledge-badge,
+.jj-lara__demo-badge {
+  border: 1px solid var(--lara-ocean);
+  border-radius: 2px;
+
+  padding: 4px 7px;
+
+  background: var(--lara-cream);
+  color: var(--lara-ocean);
+
+  font-family: monospace;
+  font-size: 8px;
+  font-weight: 900;
+
+  box-shadow: 2px 2px 0 rgba(6, 58, 74, 0.15);
+}
+
+/* =========================================================
+   CONVERSATION AREA
+========================================================= */
+
+.jj-lara__conversation {
+  background-color: var(--lara-cream);
+
+  background-image:
+    linear-gradient(
+      rgba(6, 58, 74, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(6, 58, 74, 0.035) 1px,
+      transparent 1px
+    );
+
+  background-size: 16px 16px;
+}
+
+.jj-lara__date {
+  border: 1px solid rgba(7, 91, 117, 0.2);
+  border-radius: 2px;
+
+  padding: 6px 10px;
+
+  background: var(--lara-paper);
+  color: var(--lara-ocean);
+
+  font-family: monospace;
+  font-size: 8px;
+  font-weight: 900;
+
+  box-shadow: 2px 2px 0 var(--lara-gold);
+}
+
+/* =========================================================
+   MESSAGE BUBBLES
+========================================================= */
+
+.jj-lara__message-content {
+  gap: 9px;
+}
+
+.jj-lara__message-title {
+  color: var(--lara-gold-dark, #986a2d);
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.jj-lara__bubble {
+  border: 2px solid rgba(7, 91, 117, 0.3);
+  border-radius: 4px;
+
+  padding: 12px 14px;
+
+  background: var(--lara-paper);
+  color: var(--lara-ink);
+
+  box-shadow: 3px 3px 0 rgba(6, 58, 74, 0.12);
+}
+
+.jj-lara__message-row.is-assistant .jj-lara__bubble {
+  border-left: 4px solid var(--lara-aqua);
+}
+
+.jj-lara__message-row.is-user .jj-lara__bubble {
+  border: 2px solid var(--lara-deep);
+  border-radius: 4px;
+
+  background: var(--lara-ocean);
+  color: white;
+
+  box-shadow: 3px 3px 0 var(--lara-gold);
+}
+
+/* =========================================================
+   SUGGESTIONS
+========================================================= */
+
+.jj-lara__suggestions button {
+  min-height: 32px;
+
+  border: 2px solid var(--lara-ocean);
+  border-radius: 3px;
+
+  padding: 6px 10px;
+
+  background: #e8f8f8;
+  color: var(--lara-ocean);
+
+  font-family: monospace;
+  font-size: 9px;
+  font-weight: 800;
+
+  box-shadow: 2px 2px 0 var(--lara-aqua);
+
+  transition:
+    transform 150ms steps(2),
+    box-shadow 150ms steps(2),
+    background 150ms ease;
+}
+
+.jj-lara__suggestions button:hover {
+  transform: translate(-2px, -2px);
+
+  border-color: var(--lara-coral);
+  background: var(--lara-cream);
+
+  box-shadow: 4px 4px 0 var(--lara-coral);
+}
+
+/* =========================================================
+   QUICK QUESTION CARDS
+========================================================= */
+
+.jj-lara__quick-heading {
+  color: var(--lara-gold-dark, #986a2d);
+  font-family: monospace;
+  font-weight: 900;
+}
+
+.jj-lara__quick-card {
+  min-height: 51px;
+
+  border: 2px solid var(--lara-ocean);
+  border-radius: 3px;
+
+  padding: 8px;
+
+  background: var(--lara-paper);
+  color: var(--lara-deep);
+
+  box-shadow: 3px 3px 0 var(--lara-gold);
+
+  transition:
+    transform 160ms steps(2),
+    box-shadow 160ms steps(2),
+    background 160ms ease;
+}
+
+.jj-lara__quick-card:hover {
+  transform: translate(-2px, -2px);
+
+  border-color: var(--lara-coral);
+  background: #eaf9fa;
+
+  box-shadow: 5px 5px 0 var(--lara-coral);
+}
+
+.jj-lara__quick-icon {
+  width: 30px;
+  height: 30px;
+
+  border: 2px solid var(--lara-ocean);
+  border-radius: 2px;
+
+  background: var(--lara-aqua);
+  color: var(--lara-deep);
+}
+
+.jj-lara__quick-arrow {
+  color: var(--lara-coral);
+}
+
+/* =========================================================
+   TYPING INDICATOR
+========================================================= */
+
+.jj-lara__typing {
+  border: 2px solid var(--lara-ocean);
+  border-radius: 4px;
+
+  background: var(--lara-paper);
+  color: var(--lara-ocean);
+
+  box-shadow: 3px 3px 0 var(--lara-gold);
+}
+
+.jj-lara__typing span {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 0;
+  background: var(--lara-coral);
+
+  animation: jj-lara-pixel-typing 1s steps(3) infinite;
+}
+
+@keyframes jj-lara-pixel-typing {
+  0%, 100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+/* =========================================================
+   MESSAGE ACTION
+========================================================= */
+
+.jj-lara__action {
+  border: 2px solid var(--lara-gold-dark, #986a2d);
+  border-radius: 3px;
+
+  background: var(--lara-cream);
+  color: var(--lara-deep);
+
+  box-shadow: 3px 3px 0 var(--lara-gold);
+
+  transition:
+    transform 150ms steps(2),
+    box-shadow 150ms steps(2);
+}
+
+.jj-lara__action:hover {
+  transform: translate(-2px, -2px);
+  background: #fff9ee;
+
+  box-shadow: 5px 5px 0 var(--lara-coral);
+}
+
+/* =========================================================
+   SOURCE CARDS
+========================================================= */
+
+.jj-lara__sources {
+  border: 2px solid var(--lara-ocean);
+  border-radius: 3px;
+
+  padding: 12px;
+
+  background: #f7f0df;
+
+  box-shadow: 3px 3px 0 var(--lara-gold);
+}
+
+.jj-lara__sources-heading {
+  color: var(--lara-ocean);
+  font-family: monospace;
+  font-weight: 900;
+}
+
+.jj-lara__source-item {
+  border: 1px solid rgba(7, 91, 117, 0.4);
+  border-radius: 2px;
+
+  background: var(--lara-paper);
+
+  box-shadow: 2px 2px 0 rgba(6, 58, 74, 0.12);
+
+  transition:
+    transform 150ms steps(2),
+    border-color 150ms ease,
+    box-shadow 150ms steps(2);
+}
+
+.jj-lara__source-item:hover {
+  transform: translate(-1px, -1px);
+
+  border-color: var(--lara-coral);
+  background: white;
+
+  box-shadow: 3px 3px 0 var(--lara-coral);
+}
+
+.jj-lara__source-number {
+  border: 2px solid var(--lara-ocean);
+  border-radius: 2px;
+
+  background: var(--lara-aqua);
+  color: var(--lara-deep);
+
+  box-shadow: 2px 2px 0 var(--lara-gold);
+}
+
+.jj-lara__source-info strong {
+  color: var(--lara-deep);
+}
+
+/* =========================================================
+   MESSAGE COMPOSER
+========================================================= */
+
+.jj-lara__composer {
+  border-top: 3px solid var(--lara-ocean);
+  border-radius: 0;
+
+  background: var(--lara-paper);
+}
+
+.jj-lara__input-wrap {
+  border: 2px solid var(--lara-ocean);
+  border-radius: 3px;
+
+  padding: 5px 6px 5px 12px;
+
+  background: white;
+
+  box-shadow: 3px 3px 0 var(--lara-gold);
+
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms steps(2);
+}
+
+.jj-lara__input-wrap:focus-within {
+  border-color: var(--lara-coral);
+
+  box-shadow:
+    3px 3px 0 var(--lara-coral),
+    0 0 0 3px rgba(117, 217, 232, 0.2);
+}
+
+.jj-lara__input-wrap input {
+  color: var(--lara-deep);
+  font-size: 11px;
+}
+
+.jj-lara__input-wrap button {
+  width: 38px;
+  height: 38px;
+
+  border: 2px solid var(--lara-deep);
+  border-radius: 2px;
+
+  background: var(--lara-ocean);
+  color: white;
+
+  box-shadow: 2px 2px 0 var(--lara-gold);
+
+  transition:
+    transform 150ms steps(2),
+    background 150ms ease;
+}
+
+.jj-lara__input-wrap button:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  background: var(--lara-coral);
+}
+
+.jj-lara__input-wrap button:disabled {
+  box-shadow: none;
+}
+
+.jj-lara__composer-footer {
+  color: #829899;
+  font-family: monospace;
+  font-size: 8px;
+}
+
+/* =========================================================
+   PIXEL DECORATIONS
+========================================================= */
+
+.jj-lara__panel,
+.jj-lara__launcher,
+.jj-lara__greeting,
+.jj-lara__quick-card,
+.jj-lara__source-item {
+  image-rendering: auto;
+}
+
+/* Keep icon geometry clean */
+
+.jj-lara svg {
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 640px) {
+  .jj-lara__launcher {
+    width: 65px;
+    height: 65px;
+
+    border-radius: 4px;
+
+    box-shadow:
+      4px 4px 0 var(--lara-gold),
+      7px 7px 0 rgba(6, 58, 74, 0.12);
+  }
+
+  .jj-lara__panel {
+    border-width: 3px;
+    border-radius: 4px;
+
+    box-shadow:
+      4px 4px 0 var(--lara-gold),
+      7px 7px 0 rgba(6, 58, 74, 0.12);
+  }
+
+  .jj-lara__header {
+    padding: 13px;
+  }
+
+  .jj-lara__conversation {
+    background-size: 14px 14px;
+  }
+
+  .jj-lara__quick-card {
+    min-height: 46px;
+  }
+
+  .jj-lara__bubble {
+    padding: 10px 12px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .jj-lara__panel {
+    border-width: 2px;
+  }
+
+  .jj-lara__quick-grid {
+    gap: 6px;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .jj-lara__launcher,
+  .jj-lara__launcher-ring,
+  .jj-lara__typing span {
+    animation: none !important;
+  }
+}

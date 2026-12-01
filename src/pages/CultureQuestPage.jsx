@@ -222,19 +222,21 @@ export default function CultureQuestPage() {
                   </div>
                 </div>
 
-                {/* LARA GUIDE */}
-                <aside className="cq-hero-guide relative flex min-h-[330px] flex-col items-stretch justify-between gap-4 overflow-hidden p-4 sm:min-h-[390px] sm:p-6">
+                <aside className="cq-hero-guide relative isolate flex min-h-[330px] flex-col items-stretch justify-between gap-4 overflow-hidden bg-[url('/image/hero/jepara-coast-hero.png')] bg-cover bg-center bg-no-repeat p-4 sm:min-h-[390px] sm:p-6">
 
-                  <div className="cq-guide-topline flex w-full items-center justify-between gap-3">
+                  {/* Overlay background */}
+                  <div className="pointer-events-none absolute inset-0 z-0 bg-[#FFF4E2]/55" />
+
+                  <div className="cq-guide-topline relative z-10 flex w-full items-center justify-between gap-3">
                     <span>PANDUAN EKSPEDISI</span>
                     <span>01 / JEPARA</span>
                   </div>
 
-                  <div className="cq-guide-mascot flex h-[190px] w-full items-center justify-center sm:h-[230px]">
+                  <div className="cq-guide-mascot relative z-10 flex h-[190px] w-full items-center justify-center sm:h-[230px]">
                     <LaraAnimation />
                   </div>
 
-                  <div className="cq-guide-caption w-full">
+                  <div className="cq-guide-caption relative z-10 w-full">
                     <p className="cq-guide-name">
                       Kenalan dengan LARA
                     </p>
@@ -245,7 +247,7 @@ export default function CultureQuestPage() {
                     </p>
                   </div>
 
-                  <div className="cq-guide-stamp" aria-hidden="true">
+                  <div className="cq-guide-stamp pointer-events-none z-10" aria-hidden="true">
                     JEPARA<br />
                     CULTURE<br />
                     ARCHIVE

@@ -19,6 +19,7 @@ import {
 import { getLaraResponse } from "../../services/getLaraResponse";
 import "./lara-guide.css";
 
+// Pertanyaan yang bisa langsung dipilih pengguna.
 
 const QUICK_QUESTIONS = [
   {
@@ -64,17 +65,96 @@ const WELCOME_MESSAGE = {
 
 const MAX_MESSAGES = 100;
 
-/* =========================================
-   HELPER
-========================================= */
+const FALLBACK_MESSAGE =
+  "Maaf, aku belum menemukan informasi yang cukup untuk memastikan jawaban tersebut.\n\nAku tidak ingin memberikan informasi yang keliru. Coba tanyakan hal lain seputar Jepara, ya!";
+
+// Utilitas pesan.
 
 function createMessageId(prefix = "message") {
   return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
-/* =========================================
-   LARA AVATAR
-========================================= */
+function normalizeText(value) {
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/[.,!?;:]+$/g, "")
+    .replace(/\s+/g, " ");
+}
+
+// Respons percakapan sederhana, tidak perlu mencari ke Knowledge Base.
+
+function getLocalResponse(question) {
+  const text = normalizeText(question);
+
+  const greetingPattern =
+    /^(hai|halo|hello|hi|hey|hy|assalamualaikum|assalamu alaikum|pagi|selamat pagi|siang|selamat siang|sore|selamat sore|malam|selamat malam)( lara)?$/i;
+
+  if (greetingPattern.test(text)) {
+    return {
+      type: "greeting",
+      title: "Hai, Penjelajah!",
+      answer:
+        "Hai juga! 👋 Senang bertemu denganmu.\n\nAku LARA, pemandu digital JELAJAH JEPARA. Aku siap menemanimu menemukan tempat menarik, kuliner khas, cerita budaya, dan kekayaan alam Jepara.\n\nHari ini kamu ingin menjelajahi apa?",
+      suggestions: QUICK_QUESTIONS.map((item) => item.question),
+      sources: [],
+    };
+  }
+
+  if (/^(apa kabar|gimana kabar|bagaimana kabar|apa kabarmu)( lara)?$/i.test(text)) {
+    return {
+      type: "greeting",
+      title: "Aku baik, terima kasih!",
+      answer:
+        "Aku baik dan siap menemanimu menjelajahi Jepara! 🦅\n\nBagaimana denganmu? Sudah siap menemukan cerita baru hari ini?",
+      suggestions: [
+        "Rekomendasikan tempat wisata menarik di Jepara.",
+        "Apa saja kuliner khas Jepara?",
+      ],
+      sources: [],
+    };
+  }
+
+  if (/^(makasih|makasih ya|terima kasih|terima kasih ya|thanks|thank you)( lara)?$/i.test(text)) {
+    return {
+      type: "conversation",
+      answer:
+        "Sama-sama! Senang bisa menemanimu. 😊\n\nJangan ragu untuk bertanya lagi. Masih banyak cerita Jepara yang bisa kita jelajahi bersama!",
+      suggestions: [
+        "Rekomendasikan tempat wisata menarik di Jepara.",
+        "Ceritakan seni dan budaya Jepara.",
+      ],
+      sources: [],
+    };
+  }
+
+  return null;
+}
+
+// Respons alternatif ketika informasi tidak ditemukan.
+
+function createFallbackResponse(result) {
+  const suggestions =
+    Array.isArray(result?.suggestions) && result.suggestions.length > 0
+      ? result.suggestions
+      : QUICK_QUESTIONS.map((item) => item.question);
+
+  return {
+    id: createMessageId("lara"),
+    role: "assistant",
+    content:
+      typeof result?.answer === "string" && result.answer.trim()
+        ? result.answer
+        : FALLBACK_MESSAGE,
+    title: result?.title || null,
+    sources: Array.isArray(result?.sources) ? result.sources : [],
+    action: result?.action || null,
+    suggestions,
+    responseType: "fallback",
+  };
+}
+
+// Avatar LARA.
 
 function LaraAvatar({ size = "normal", reducedMotion = false }) {
   const [frame, setFrame] = useState(1);
@@ -106,9 +186,7 @@ function LaraAvatar({ size = "normal", reducedMotion = false }) {
   );
 }
 
-/* =========================================
-   QUICK QUESTION
-========================================= */
+// Kartu pertanyaan cepat.
 
 function QuickQuestion({ item, onClick }) {
   const Icon = item.icon;
@@ -130,12 +208,14 @@ function QuickQuestion({ item, onClick }) {
   );
 }
 
-/* =========================================
-   SUMBER INFORMASI
-========================================= */
+// Daftar sumber informasi.
 
 function LaraSources({ sources = [] }) {
-  if (!sources.length) return null;
+  const validSources = sources.filter(
+    (source) => source?.url && source?.title,
+  );
+
+  if (!validSources.length) return null;
 
   return (
     <div className="jj-lara__sources">
@@ -145,7 +225,7 @@ function LaraSources({ sources = [] }) {
       </div>
 
       <div className="jj-lara__sources-list">
-        {sources.map((source, index) => (
+        {validSources.map((source, index) => (
           <a
             key={source.id || `${source.url}-${index}`}
             href={source.url}
@@ -159,7 +239,7 @@ function LaraSources({ sources = [] }) {
 
             <span className="jj-lara__source-info">
               <strong>{source.title}</strong>
-              <small>{source.publisher}</small>
+              <small>{source.publisher || "Sumber informasi"}</small>
             </span>
 
             <ExternalLink size={13} />
@@ -170,9 +250,7 @@ function LaraSources({ sources = [] }) {
   );
 }
 
-/* =========================================
-   MESSAGE BUBBLE
-========================================= */
+// Tampilan pesan.
 
 function MessageBubble({
   message,
@@ -204,7 +282,7 @@ function MessageBubble({
           {message.content}
         </div>
 
-        {message.action && (
+        {message.action?.target && (
           <button
             type="button"
             className="jj-lara__action"
@@ -222,9 +300,9 @@ function MessageBubble({
 
         {message.suggestions?.length > 0 && (
           <div className="jj-lara__suggestions">
-            {message.suggestions.map((suggestion) => (
+            {message.suggestions.map((suggestion, index) => (
               <button
-                key={suggestion}
+                key={`${message.id}-suggestion-${index}`}
                 type="button"
                 onClick={() => onSuggestion(suggestion)}
               >
@@ -238,9 +316,7 @@ function MessageBubble({
   );
 }
 
-/* =========================================
-   TYPING INDICATOR
-========================================= */
+// Indikator ketika LARA sedang memproses pesan.
 
 function TypingIndicator({ reducedMotion }) {
   return (
@@ -257,9 +333,7 @@ function TypingIndicator({ reducedMotion }) {
   );
 }
 
-/* =========================================
-   HEADER CHAT
-========================================= */
+// Header percakapan.
 
 function LaraHeader({ onReset, onClose, reducedMotion }) {
   return (
@@ -274,6 +348,7 @@ function LaraHeader({ onReset, onClose, reducedMotion }) {
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <h2>LARA</h2>
+
               <span className="jj-lara__status">
                 Pemandu Jepara
               </span>
@@ -318,9 +393,7 @@ function LaraHeader({ onReset, onClose, reducedMotion }) {
   );
 }
 
-/* =========================================
-   LARA GUIDE
-========================================= */
+// Komponen utama LARA.
 
 export default function LaraGuide() {
   const navigate = useNavigate();
@@ -333,13 +406,14 @@ export default function LaraGuide() {
   const [isTyping, setIsTyping] = useState(false);
   const [messages, setMessages] = useState([WELCOME_MESSAGE]);
 
-  const messagesEndRef = useRef(null);
+  const conversationRef = useRef(null);
   const inputRef = useRef(null);
-  const responseTimerRef = useRef(null);
 
-  /* ---------------------------------------
-     GREETING
-  --------------------------------------- */
+  // Mencegah permintaan ganda dan respons lama masuk ke percakapan baru.
+  const isSendingRef = useRef(false);
+  const requestIdRef = useRef(0);
+
+  // Menghilangkan bubble sapaan otomatis.
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -349,20 +423,22 @@ export default function LaraGuide() {
     return () => window.clearTimeout(timer);
   }, []);
 
-  /* ---------------------------------------
-     AUTO SCROLL
-  --------------------------------------- */
+  // Menggulir isi percakapan tanpa menggeser halaman utama.
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({
-      behavior: reducedMotion ? "auto" : "smooth",
-      block: "end",
-    });
-  }, [messages, isTyping, reducedMotion]);
+    if (!isOpen) return;
 
-  /* ---------------------------------------
-     AUTO FOCUS
-  --------------------------------------- */
+    const conversation = conversationRef.current;
+
+    if (!conversation) return;
+
+    conversation.scrollTo({
+      top: conversation.scrollHeight,
+      behavior: reducedMotion ? "auto" : "smooth",
+    });
+  }, [messages, isTyping, isOpen, reducedMotion]);
+
+  // Fokus otomatis ke kolom pesan.
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -374,9 +450,7 @@ export default function LaraGuide() {
     return () => window.clearTimeout(timer);
   }, [isOpen]);
 
-  /* ---------------------------------------
-     KEYBOARD
-  --------------------------------------- */
+  // Menutup panel dengan tombol Escape.
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -392,21 +466,16 @@ export default function LaraGuide() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen]);
 
-  /* ---------------------------------------
-     CLEANUP
-  --------------------------------------- */
+  // Mengabaikan respons yang masih berjalan ketika komponen dilepas.
 
   useEffect(() => {
     return () => {
-      if (responseTimerRef.current) {
-        window.clearTimeout(responseTimerRef.current);
-      }
+      requestIdRef.current += 1;
+      isSendingRef.current = false;
     };
   }, []);
 
-  /* ---------------------------------------
-     NAVIGASI SECTION
-  --------------------------------------- */
+  // Navigasi menuju bagian website.
 
   const handleNavigate = useCallback(
     (target) => {
@@ -433,31 +502,32 @@ export default function LaraGuide() {
     [navigate, location.pathname, reducedMotion],
   );
 
-  /* ---------------------------------------
-     RESET CHAT
-  --------------------------------------- */
+  // Memulai percakapan baru.
 
   const handleReset = useCallback(() => {
-    if (responseTimerRef.current) {
-      window.clearTimeout(responseTimerRef.current);
-    }
+    requestIdRef.current += 1;
+    isSendingRef.current = false;
 
     setMessages([WELCOME_MESSAGE]);
     setInput("");
     setIsTyping(false);
   }, []);
 
-  /* ---------------------------------------
-     SEND MESSAGE
-  --------------------------------------- */
+  // Mengirim dan memproses pesan.
 
   const handleSend = useCallback(
-    (value = input) => {
+    async (value = input) => {
       const question = value.trim();
 
-      if (!question || isTyping) return;
+      if (!question || isSendingRef.current) return;
+
+      isSendingRef.current = true;
+
+      const currentRequestId = ++requestIdRef.current;
 
       setShowGreeting(false);
+      setInput("");
+      setIsTyping(true);
 
       const userMessage = {
         id: createMessageId("user"),
@@ -465,78 +535,97 @@ export default function LaraGuide() {
         content: question,
       };
 
-      setMessages((current) => [
-        ...current.slice(-(MAX_MESSAGES - 2)),
-        userMessage,
-      ]);
+      setMessages((current) => (
+        [...current, userMessage].slice(-MAX_MESSAGES)
+      ));
 
-      setInput("");
-      setIsTyping(true);
+      try {
+        // Memberi jeda singkat agar indikator mengetik terlihat.
+        await new Promise((resolve) => {
+          window.setTimeout(resolve, reducedMotion ? 80 : 450);
+        });
 
-      if (responseTimerRef.current) {
-        window.clearTimeout(responseTimerRef.current);
-      }
+        if (currentRequestId !== requestIdRef.current) return;
 
-      responseTimerRef.current = window.setTimeout(() => {
-        try {
-          const result = getLaraResponse(question);
+        // Cek sapaan sebelum menggunakan Knowledge Base.
+        let result = getLocalResponse(question);
 
-          const assistantMessage = {
-            id: createMessageId("lara"),
-            role: "assistant",
-            content:
-              result?.answer ||
-              "Maaf, aku belum menemukan informasi yang cukup untuk menjawab pertanyaan tersebut.",
-            title: result?.title || null,
-            sources: result?.sources || [],
-            action: result?.action || null,
-            suggestions: result?.suggestions || [],
-            responseType: result?.type || "fallback",
-          };
+        // Pertanyaan lainnya diproses oleh sistem pengetahuan LARA.
+        if (!result) {
+          const rawResult = await getLaraResponse(question);
 
-          setMessages((current) => [
-            ...current.slice(-(MAX_MESSAGES - 2)),
-            assistantMessage,
-          ]);
-        } catch (error) {
-          console.error("LARA response error:", error);
+          result =
+            typeof rawResult === "string"
+              ? { answer: rawResult }
+              : rawResult ?? {};
 
-          setMessages((current) => [
-            ...current,
-            {
-              id: createMessageId("lara-error"),
-              role: "assistant",
-              content:
-                "Maaf, sepertinya aku sedang mengalami gangguan saat mencari informasi. Coba kirim pertanyaanmu sekali lagi, ya!",
-              sources: [],
-              suggestions: [
-                "Apa saja kuliner khas Jepara?",
-                "Ceritakan sejarah Jepara.",
-              ],
-              responseType: "error",
-            },
-          ]);
-        } finally {
-          setIsTyping(false);
-          responseTimerRef.current = null;
+          // Periksa apakah jawaban berasal dari fallback.
+          if (
+            result.type === "fallback" ||
+            !result.answer ||
+            !String(result.answer).trim()
+          ) {
+            result = createFallbackResponse(result);
+          }
         }
-      }, reducedMotion ? 100 : 550);
+
+        if (currentRequestId !== requestIdRef.current) return;
+
+        const assistantMessage = {
+          id: createMessageId("lara"),
+          role: "assistant",
+          content: result.answer,
+          title: result.title || null,
+          sources: Array.isArray(result.sources) ? result.sources : [],
+          action: result.action || null,
+          suggestions: Array.isArray(result.suggestions)
+            ? result.suggestions
+            : [],
+          responseType: result.type || "knowledge",
+        };
+
+        setMessages((current) => (
+          [...current, assistantMessage].slice(-MAX_MESSAGES)
+        ));
+      } catch (error) {
+        console.error("LARA response error:", error);
+
+        if (currentRequestId !== requestIdRef.current) return;
+
+        setMessages((current) => [
+          ...current,
+          {
+            id: createMessageId("lara-error"),
+            role: "assistant",
+            title: "Sepertinya ada gangguan.",
+            content:
+              "Maaf, aku sedang mengalami kendala saat mencari informasi. Coba kirim pertanyaanmu sekali lagi, ya!",
+            sources: [],
+            suggestions: [
+              "Apa saja kuliner khas Jepara?",
+              "Ceritakan sejarah Jepara.",
+            ],
+            responseType: "error",
+          },
+        ].slice(-MAX_MESSAGES));
+      } finally {
+        if (currentRequestId === requestIdRef.current) {
+          setIsTyping(false);
+          isSendingRef.current = false;
+        }
+      }
     },
-    [input, isTyping, reducedMotion],
+    [input, reducedMotion],
   );
 
-  /* ---------------------------------------
-     FORM SUBMIT
-  --------------------------------------- */
+  // Pengiriman melalui formulir.
 
   const handleSubmit = (event) => {
     event.preventDefault();
     handleSend();
   };
 
-  /* ---------------------------------------
-     OPEN / CLOSE
-  --------------------------------------- */
+  // Membuka dan menutup LARA.
 
   const toggleGuide = () => {
     setIsOpen((current) => !current);
@@ -545,8 +634,6 @@ export default function LaraGuide() {
 
   return (
     <div className="jj-lara">
-      {/* CHAT PANEL */}
-
       <AnimatePresence>
         {isOpen && (
           <motion.section
@@ -568,7 +655,6 @@ export default function LaraGuide() {
             }}
             className="jj-lara__panel"
             aria-label="Percakapan dengan LARA"
-            aria-live="polite"
           >
             <LaraHeader
               onReset={handleReset}
@@ -576,9 +662,12 @@ export default function LaraGuide() {
               reducedMotion={reducedMotion}
             />
 
-            {/* CONVERSATION */}
-
-            <div className="jj-lara__conversation">
+            <div
+              ref={conversationRef}
+              className="jj-lara__conversation"
+              aria-live="polite"
+              aria-relevant="additions"
+            >
               <div className="jj-lara__date">
                 PERCAKAPAN DENGAN LARA
               </div>
@@ -592,8 +681,6 @@ export default function LaraGuide() {
                   reducedMotion={reducedMotion}
                 />
               ))}
-
-              {/* QUICK QUESTIONS */}
 
               {messages.length === 1 && (
                 <div className="jj-lara__quick-area">
@@ -616,11 +703,7 @@ export default function LaraGuide() {
               {isTyping && (
                 <TypingIndicator reducedMotion={reducedMotion} />
               )}
-
-              <div ref={messagesEndRef} />
             </div>
-
-            {/* MESSAGE COMPOSER */}
 
             <form
               className="jj-lara__composer"
@@ -661,8 +744,6 @@ export default function LaraGuide() {
         )}
       </AnimatePresence>
 
-      {/* GREETING BUBBLE */}
-
       <AnimatePresence>
         {!isOpen && showGreeting && (
           <motion.button
@@ -690,8 +771,6 @@ export default function LaraGuide() {
           </motion.button>
         )}
       </AnimatePresence>
-
-      {/* FLOATING LAUNCHER */}
 
       <motion.button
         type="button"
