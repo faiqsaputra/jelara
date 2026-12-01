@@ -1050,6 +1050,1451 @@
   font-size: 17px;
 }
 
+/* =========================================================
+   CULTURE QUEST
+   PIXEL ART GAME INTERFACE
+   Theme: Jelajah Jepara
+========================================================= */
+
+.culture-quest {
+  --cq-ink: #063a4a;
+  --cq-ocean: #075b75;
+  --cq-ocean-light: #75d9e8;
+  --cq-gold: #d9b47c;
+  --cq-gold-dark: #a66a36;
+  --cq-coral: #ec7955;
+  --cq-cream: #fff4e2;
+  --cq-paper: #fffaf0;
+  --cq-muted: #698084;
+  --cq-border: #d8c6a7;
+
+  min-height: 100vh;
+  color: var(--cq-ink);
+  background:
+    radial-gradient(circle at 10% 12%, rgba(217, 180, 124, .15), transparent 24%),
+    radial-gradient(circle at 92% 42%, rgba(117, 217, 232, .12), transparent 26%),
+    #fff4e2;
+}
+
+/* PIXEL GRID BACKGROUND */
+
+.culture-quest::before {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(6, 58, 74, .025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6, 58, 74, .025) 1px, transparent 1px);
+  background-size: 22px 22px;
+  content: "";
+  pointer-events: none;
+}
+
+.culture-quest > * {
+  position: relative;
+  z-index: 1;
+}
+
+.cq-container {
+  position: relative;
+  width: min(1280px, calc(100% - 64px));
+  padding-bottom: 90px;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.cq-header {
+  min-height: 72px;
+  margin-top: 20px;
+  margin-bottom: 35px;
+  padding-inline: 24px;
+
+  border: 2px solid var(--cq-ocean);
+  border-radius: 7px;
+  background: #fffaf0;
+
+  box-shadow:
+    4px 4px 0 var(--cq-gold),
+    8px 8px 0 rgba(6, 58, 74, .07);
+
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.cq-header::before,
+.cq-header::after {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: var(--cq-coral);
+  content: "";
+  pointer-events: none;
+}
+
+.cq-header::before {
+  top: -2px;
+  right: 32px;
+}
+
+.cq-header::after {
+  right: 17px;
+  bottom: -2px;
+  background: var(--cq-gold);
+}
+
+.cq-back-home {
+  color: #52717a;
+  font-size: 11px;
+  font-weight: 1000;
+  transition: color 180ms ease;
+}
+
+.cq-back-home:hover {
+  color: var(--cq-coral);
+}
+
+.cq-back-arrow {
+  font-size: 20px;
+}
+
+.cq-brand {
+  color: var(--cq-ocean);
+  font-size: 17px;
+  font-weight: 1000;
+  letter-spacing: -.7px;
+}
+
+.cq-brand-mark {
+  width: 39px;
+  height: 39px;
+
+  border: 2px solid var(--cq-ocean);
+  border-radius: 5px;
+  background: #f5e4c4;
+  color: var(--cq-ocean);
+
+  box-shadow: 3px 3px 0 var(--cq-gold);
+
+  image-rendering: pixelated;
+}
+
+.cq-header-label {
+  color: var(--cq-gold-dark);
+  font-size: 9px;
+  font-weight: 1000;
+  letter-spacing: 1.8px;
+}
+
+/* =========================================================
+   SHARED TYPOGRAPHY
+========================================================= */
+
+.cq-eyebrow {
+  gap: 9px;
+  color: var(--cq-gold-dark);
+  font-size: 9px;
+  font-weight: 1000;
+  letter-spacing: 2px;
+}
+
+.cq-eyebrow-line {
+  width: 30px;
+  height: 3px;
+  background: var(--cq-coral);
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.cq-hero {
+  gap: clamp(30px, 5vw, 75px);
+  min-height: 430px;
+  padding-block: 35px 55px;
+}
+
+.cq-hero h1 {
+  color: var(--cq-ink);
+  font-size: clamp(46px, 6vw, 76px);
+  font-weight: 1000;
+  letter-spacing: -4px;
+  line-height: .97;
+}
+
+.cq-hero h1 span {
+  color: var(--cq-coral);
+}
+
+.cq-hero-description {
+  color: #627b7d;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.cq-hero-meta {
+  gap: 34px;
+  margin-top: 30px;
+  padding-top: 19px;
+  border-top: 2px dashed var(--cq-border);
+}
+
+.cq-hero-meta strong {
+  color: var(--cq-ocean);
+  font-size: 27px;
+}
+
+.cq-hero-meta span {
+  color: #8b8d7f;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* HERO GUIDE */
+
+.cq-hero-guide {
+  position: relative;
+  min-height: 390px;
+  overflow: hidden;
+  padding: 21px 23px;
+
+  border: 3px solid var(--cq-ocean);
+  border-radius: 6px;
+  background:
+    linear-gradient(145deg, #fff9eb, #f3e6c9);
+
+  box-shadow:
+    6px 6px 0 var(--cq-gold),
+    12px 12px 0 rgba(6, 58, 74, .08);
+}
+
+.cq-hero-guide::before,
+.cq-hero-guide::after {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: var(--cq-coral);
+  content: "";
+  pointer-events: none;
+}
+
+.cq-hero-guide::before {
+  top: 0;
+  right: 0;
+  box-shadow: -16px 0 0 var(--cq-gold);
+}
+
+.cq-hero-guide::after {
+  bottom: 0;
+  left: 0;
+  background: var(--cq-ocean-light);
+  box-shadow: 16px 0 0 var(--cq-gold);
+}
+
+.cq-guide-topline {
+  color: var(--cq-ocean);
+  font-size: 8px;
+  font-weight: 1000;
+  letter-spacing: 1.6px;
+}
+
+.cq-guide-mascot {
+  height: 230px;
+}
+
+.cq-guide-mascot img,
+.cq-guide-mascot svg,
+.cq-guide-mascot canvas {
+  image-rendering: auto;
+  object-fit: contain;
+}
+
+.cq-guide-caption {
+  padding-top: 15px;
+  border-top: 2px dashed #d9c49d;
+}
+
+.cq-guide-name {
+  color: var(--cq-ocean);
+  font-size: 20px;
+  font-weight: 1000;
+}
+
+.cq-guide-caption p:last-child {
+  color: #72817c;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.cq-guide-stamp {
+  color: rgba(7, 91, 117, .12);
+  font-size: 12px;
+  font-weight: 1000;
+}
+
+/* =========================================================
+   MISSION SECTION
+========================================================= */
+
+.cq-mission-section {
+  padding-top: 42px;
+}
+
+.cq-section-heading {
+  margin-bottom: 30px;
+}
+
+.cq-section-heading h2 {
+  color: var(--cq-ocean);
+  font-size: clamp(30px, 4vw, 43px);
+  font-weight: 1000;
+  letter-spacing: -1.8px;
+}
+
+.cq-section-description {
+  color: #728588;
+  font-size: 12px;
+}
+
+.cq-section-index {
+  color: var(--cq-gold-dark);
+}
+
+.cq-section-index span {
+  font-size: 8px;
+  font-weight: 1000;
+  letter-spacing: 1.7px;
+}
+
+.cq-section-index strong {
+  color: var(--cq-ocean);
+  font-size: 26px;
+}
+
+/* =========================================================
+   PIXEL QUEST CARDS
+========================================================= */
+
+.cq-mission-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 19px;
+}
+
+.cq-mission-card {
+  position: relative;
+  overflow: hidden;
+
+  border: 2px solid var(--cq-ocean);
+  border-radius: 5px;
+  background: #fffaf0;
+
+  box-shadow: 5px 5px 0 var(--cq-gold);
+
+  transition:
+    transform 220ms cubic-bezier(.2, .8, .2, 1),
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+/* Aksen pixel di sudut kartu */
+
+.cq-mission-card::before,
+.cq-mission-card::after {
+  position: absolute;
+  z-index: 5;
+  width: 12px;
+  height: 8px;
+  content: "";
+  pointer-events: none;
+}
+
+.cq-mission-card::before {
+  top: 0;
+  right: 0;
+  background: var(--cq-coral);
+  box-shadow: -12px 0 0 var(--cq-gold);
+}
+
+.cq-mission-card::after {
+  right: 0;
+  bottom: 0;
+  background: var(--cq-gold);
+}
+
+.cq-mission-card:hover {
+  border-color: var(--cq-coral);
+  box-shadow: 8px 8px 0 var(--cq-gold);
+  transform: translate(-2px, -2px);
+}
+
+.cq-mission-card:active {
+  box-shadow: 2px 2px 0 var(--cq-gold);
+  transform: translate(3px, 3px);
+}
+
+.cq-mission-card:focus-visible {
+  outline: 3px solid var(--cq-coral);
+  outline-offset: 5px;
+}
+
+/* IMAGE */
+
+.cq-card-image {
+  position: relative;
+  height: 225px;
+  overflow: hidden;
+  background: #dce8df;
+  border-bottom: 2px solid var(--cq-ocean);
+}
+
+.cq-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: auto;
+  transition:
+    transform 450ms ease,
+    filter 450ms ease;
+}
+
+.cq-mission-card:hover .cq-card-image img {
+  filter: saturate(1.12) contrast(1.04);
+  transform: scale(1.07);
+}
+
+/* Efek pixel grid pada area gambar */
+
+.cq-card-image::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .10) 1px, transparent 1px);
+
+  background-size: 12px 12px;
+  content: "";
+  opacity: .25;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+.cq-card-image::after {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(3, 42, 53, .05),
+      transparent 35%,
+      rgba(3, 42, 53, .55)
+    );
+}
+
+/* Nomor petak */
+
+.cq-card-number {
+  top: 12px;
+  left: 12px;
+
+  padding: 7px 9px;
+  border: 2px solid #fff4e2;
+  border-radius: 3px;
+  background: var(--cq-ocean);
+  color: white;
+
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: 1000;
+  letter-spacing: .5px;
+
+  box-shadow: 3px 3px 0 rgba(3, 42, 53, .3);
+  backdrop-filter: none;
+}
+
+/* Label kategori */
+
+.cq-card-category {
+  bottom: 12px;
+  left: 12px;
+
+  padding: 7px 10px;
+  border: 1px solid #f2c879;
+  border-radius: 2px;
+  background: var(--cq-ocean);
+  color: white;
+
+  font-size: 7px;
+  font-weight: 1000;
+  letter-spacing: 1.2px;
+
+  box-shadow: 3px 3px 0 rgba(3, 42, 53, .25);
+}
+
+/* CARD CONTENT */
+
+.cq-card-content {
+  padding: 17px 16px 14px;
+}
+
+.cq-card-location {
+  color: var(--cq-gold-dark);
+  font-size: 8px;
+  font-weight: 1000;
+  letter-spacing: 1.1px;
+}
+
+.cq-card-content h3 {
+  margin-top: 8px;
+  color: var(--cq-ocean);
+  font-size: 23px;
+  font-weight: 1000;
+  letter-spacing: -.8px;
+  line-height: 1.1;
+}
+
+.cq-card-subtitle {
+  min-height: 42px;
+  margin-top: 8px;
+  color: #718184;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+/* CARD FOOTER */
+
+.cq-card-footer {
+  margin-top: 15px;
+  padding-top: 12px;
+  border-top: 2px dashed #e4d5b8;
+}
+
+.cq-card-duration {
+  align-items: center;
+  color: #8b8170;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.cq-footer-divider {
+  color: var(--cq-gold);
+}
+
+/* START BUTTON */
+
+.cq-start-button {
+  min-height: 36px;
+  padding: 8px 12px;
+
+  border: 2px solid #063a4a;
+  border-radius: 3px;
+  background: var(--cq-coral);
+  color: white;
+
+  font-size: 9px;
+  font-weight: 1000;
+  letter-spacing: .3px;
+
+  box-shadow: 3px 3px 0 #a84f36;
+
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+.cq-start-button:hover {
+  background: #d96645;
+  box-shadow: 1px 1px 0 #a84f36;
+  transform: translate(2px, 2px);
+}
+
+.cq-start-button:active {
+  box-shadow: none;
+  transform: translate(3px, 3px);
+}
+
+
+
+/* =========================================================
+   BOTTOM NOTE
+========================================================= */
+
+.cq-bottom-note {
+  margin-top: 55px;
+  padding: 25px 0;
+
+  border-top: 2px dashed #ddcba9;
+  border-bottom: 2px dashed #ddcba9;
+}
+
+.cq-bottom-note-number,
+.cq-bottom-note-author {
+  color: var(--cq-gold-dark);
+  font-size: 8px;
+  font-weight: 1000;
+  letter-spacing: 1.5px;
+}
+
+.cq-bottom-note p {
+  color: #657a7b;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* =========================================================
+   INTRO / DESTINATION DETAIL
+========================================================= */
+
+.cq-intro-layout {
+  gap: 45px;
+}
+
+.cq-intro-image {
+  border: 4px solid var(--cq-ocean);
+  border-radius: 5px;
+  background: #e3e8d9;
+
+  box-shadow:
+    6px 6px 0 var(--cq-gold),
+    12px 12px 0 rgba(6, 58, 74, .08);
+}
+
+.cq-intro-image > span {
+  left: 14px;
+  bottom: 14px;
+
+  border: 1px solid #f2c879;
+  background: var(--cq-ocean);
+
+  font-size: 8px;
+  font-weight: 1000;
+  letter-spacing: 1.2px;
+}
+
+.cq-intro-content h1 {
+  color: var(--cq-ocean);
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 1000;
+  line-height: 1;
+}
+
+.cq-intro-subtitle {
+  color: var(--cq-coral);
+  font-size: 12px;
+  font-weight: 1000;
+}
+
+.cq-intro-location {
+  padding: 13px;
+  border: 1px dashed var(--cq-gold);
+  background: rgba(255, 250, 240, .7);
+}
+
+.cq-intro-location span,
+.cq-learning-note > span {
+  color: var(--cq-gold-dark);
+  font-size: 8px;
+  font-weight: 1000;
+  letter-spacing: 1.3px;
+}
+
+.cq-intro-location strong {
+  color: var(--cq-ocean);
+  font-size: 12px;
+}
+
+.cq-introduction-text {
+  color: #667d7e;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.cq-learning-note {
+  padding: 16px;
+  border: 2px solid #b9d6c5;
+  border-left: 6px solid #5c9a78;
+  background: #edf5e9;
+}
+
+.cq-learning-note p {
+  color: #587366;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* =========================================================
+   BUTTON SYSTEM
+========================================================= */
+
+.cq-primary-button,
+.cq-secondary-button {
+  min-height: 44px;
+  gap: 12px;
+  padding: 11px 18px;
+
+  border-radius: 3px;
+
+  font-size: 10px;
+  font-weight: 1000;
+
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+.cq-primary-button {
+  border: 2px solid #063a4a;
+  background: var(--cq-ocean);
+  color: white;
+  box-shadow: 4px 4px 0 #d9b47c;
+}
+
+.cq-primary-button:hover {
+  border-color: #063a4a;
+  background: #087b9a;
+  box-shadow: 2px 2px 0 #d9b47c;
+  transform: translate(2px, 2px);
+}
+
+.cq-primary-button:active {
+  box-shadow: none;
+  transform: translate(4px, 4px);
+}
+
+.cq-primary-button:disabled {
+  cursor: not-allowed;
+  opacity: .45;
+  transform: none;
+  box-shadow: none;
+}
+
+.cq-secondary-button {
+  border: 2px solid var(--cq-ocean);
+  background: #fffaf0;
+  color: var(--cq-ocean);
+  box-shadow: 3px 3px 0 var(--cq-gold);
+}
+
+.cq-secondary-button:hover {
+  background: #e9f4f2;
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   PLAYING / QUIZ SCREEN
+========================================================= */
+
+.cq-playing-page {
+  max-width: 880px;
+  margin-inline: auto;
+}
+
+.cq-playing-top {
+  gap: 12px;
+}
+
+.cq-playing-top > span {
+  padding: 8px 11px;
+  border: 1px solid var(--cq-gold);
+  background: #fff8e8;
+  color: var(--cq-ocean);
+  font-size: 8px;
+  font-weight: 1000;
+  letter-spacing: 1.3px;
+}
+
+.cq-progress-area {
+  margin: 27px 0 20px;
+}
+
+.cq-progress-label {
+  color: var(--cq-ocean);
+  font-size: 10px;
+  font-weight: 1000;
+}
+
+.cq-progress-label small {
+  color: #8c9995;
+  font-size: 9px;
+}
+
+.cq-progress-label > span:last-child {
+  color: var(--cq-coral);
+  font-size: 9px;
+  font-weight: 1000;
+}
+
+.cq-progress-track {
+  height: 11px;
+  border: 2px solid var(--cq-ocean);
+  border-radius: 2px;
+  background: #e8dfcb;
+  box-shadow: 2px 2px 0 var(--cq-gold);
+}
+
+.cq-progress-fill {
+  background: repeating-linear-gradient(
+    90deg,
+    #078fb5 0,
+    #078fb5 12px,
+    #20b8d5 12px,
+    #20b8d5 19px
+  );
+  transition: width 400ms ease;
+}
+
+/* QUESTION PANEL */
+
+.cq-question-card {
+  padding: 32px 36px;
+
+  border: 3px solid var(--cq-ocean);
+  border-radius: 5px;
+  background: #fffaf0;
+
+  box-shadow:
+    6px 6px 0 var(--cq-gold),
+    12px 12px 0 rgba(6, 58, 74, .06);
+}
+
+.cq-question-heading {
+  padding-bottom: 14px;
+  border-bottom: 2px dashed var(--cq-border);
+}
+
+.cq-question-heading span:first-child {
+  color: var(--cq-coral);
+  font-size: 9px;
+  font-weight: 1000;
+  letter-spacing: 1.4px;
+}
+
+.cq-question-heading span:last-child {
+  color: #8c9b95;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.cq-question-number {
+  margin-top: 26px;
+  color: var(--cq-gold-dark);
+  font-size: 9px;
+  font-weight: 1000;
+  letter-spacing: 1.5px;
+}
+
+.cq-question-card h1 {
+  color: var(--cq-ocean);
+  font-size: clamp(25px, 4vw, 37px);
+  font-weight: 1000;
+  line-height: 1.2;
+}
+
+/* ANSWER OPTIONS */
+
+.cq-answer-list {
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.cq-answer-option {
+  min-height: 58px;
+  gap: 13px;
+  padding: 11px 14px;
+
+  border: 2px solid #d8cbb4;
+  border-radius: 4px;
+  background: #fffdf6;
+  color: var(--cq-ink);
+
+  box-shadow: 3px 3px 0 rgba(217, 180, 124, .65);
+
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.cq-answer-option:hover:not(:disabled) {
+  border-color: var(--cq-ocean);
+  background: #edf7f4;
+  box-shadow: 2px 2px 0 var(--cq-ocean-light);
+  transform: translate(1px, 1px);
+}
+
+.cq-answer-letter {
+  width: 31px;
+  height: 31px;
+  flex: 0 0 31px;
+
+  border: 2px solid var(--cq-ocean);
+  border-radius: 3px;
+  background: #e8f3f0;
+  color: var(--cq-ocean);
+
+  font-family: monospace;
+  font-size: 12px;
+  font-weight: 1000;
+}
+
+.cq-answer-text {
+  color: #355760;
+  font-size: 12px;
+  font-weight: 850;
+  line-height: 1.6;
+}
+
+.cq-answer-option.is-selected {
+  border-color: var(--cq-ocean);
+  background: #e6f3ef;
+  box-shadow: 3px 3px 0 var(--cq-ocean);
+}
+
+.cq-answer-option.is-correct {
+  border-color: #579b75;
+  background: #eaf6e9;
+  box-shadow: 3px 3px 0 #9cc8a8;
+}
+
+.cq-answer-option.is-wrong {
+  border-color: var(--cq-coral);
+  background: #fff0e9;
+  box-shadow: 3px 3px 0 #e9ad98;
+}
+
+.cq-answer-status {
+  color: #43825f;
+  font-size: 8px;
+  font-weight: 1000;
+  letter-spacing: .8px;
+}
+
+/* EXPLANATION */
+
+.cq-explanation {
+  margin-top: 20px;
+  padding: 17px 19px;
+
+  border: 2px solid #b8d8c4;
+  border-left: 6px solid #579b75;
+  border-radius: 3px;
+  background: #edf6eb;
+}
+
+.cq-explanation-label {
+  color: #397a59;
+  font-size: 8px;
+  font-weight: 1000;
+  letter-spacing: 1.4px;
+}
+
+.cq-explanation p {
+  color: #5e786c;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* =========================================================
+   RESULT SCREEN
+========================================================= */
+
+.cq-result-page {
+  max-width: 850px;
+  margin-inline: auto;
+  padding-top: 45px;
+}
+
+.cq-result-page > h1 {
+  color: var(--cq-ocean);
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 1000;
+  letter-spacing: -2px;
+}
+
+.cq-result-description {
+  color: #718486;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.cq-result-score {
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.cq-result-score > div {
+  padding: 22px;
+
+  border: 2px solid var(--cq-ocean);
+  border-radius: 4px;
+  background: #fffaf0;
+
+  box-shadow: 4px 4px 0 var(--cq-gold);
+}
+
+.cq-result-score span {
+  color: var(--cq-gold-dark);
+  font-size: 8px;
+  font-weight: 1000;
+  letter-spacing: 1.3px;
+}
+
+.cq-result-score strong {
+  color: var(--cq-ocean);
+  font-size: 38px;
+  font-weight: 1000;
+}
+
+/* ARCHIVE */
+
+.cq-result-archive {
+  padding: 24px;
+
+  border: 2px solid var(--cq-ocean);
+  border-radius: 4px;
+  background: #fffaf0;
+
+  box-shadow: 5px 5px 0 var(--cq-gold);
+}
+
+.cq-archive-heading {
+  gap: 10px;
+}
+
+.cq-result-archive h2 {
+  color: var(--cq-ocean);
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 1000;
+}
+
+.cq-result-archive > p {
+  color: #738486;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.cq-source-list {
+  gap: 8px;
+}
+
+.cq-source-list a {
+  padding: 8px 11px;
+
+  border: 1px solid #d9c49d;
+  border-radius: 3px;
+  background: #fffdf6;
+  color: var(--cq-ocean);
+
+  font-size: 9px;
+  font-weight: 900;
+
+  transition:
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.cq-source-list a:hover {
+  background: #e9f5f2;
+  transform: translateY(-2px);
+}
+
+.cq-result-actions {
+  gap: 12px;
+}
+
+/* =========================================================
+   MUSIC BUTTON
+========================================================= */
+
+.cq-music-toggle {
+  border: 2px solid var(--cq-ocean);
+  border-radius: 4px;
+  background: var(--cq-coral);
+  color: white;
+
+  box-shadow: 3px 3px 0 #a84f36;
+
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.cq-music-toggle:hover,
+.cq-music-toggle.is-playing {
+  background: #d96645;
+  transform: translateY(-2px);
+}
+
+.cq-music-toggle:active {
+  box-shadow: none;
+  transform: translate(3px, 3px);
+}
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes cq-pixel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cq-card-hover {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.cq-mission-card {
+  animation: cq-pixel-enter 550ms cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.cq-mission-card:nth-child(2) {
+  animation-delay: 80ms;
+}
+
+.cq-mission-card:nth-child(3) {
+  animation-delay: 160ms;
+}
+
+.cq-mission-card:nth-child(4) {
+  animation-delay: 220ms;
+}
+
+.cq-mission-card:nth-child(5) {
+  animation-delay: 280ms;
+}
+
+.cq-mission-card:nth-child(6) {
+  animation-delay: 340ms;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+  .cq-container {
+    width: min(100% - 40px, 720px);
+  }
+
+  .cq-hero {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .cq-hero-copy {
+    max-width: 100%;
+  }
+
+  .cq-hero-guide {
+    min-height: 330px;
+  }
+
+  .cq-guide-mascot {
+    height: 190px;
+  }
+
+  .cq-mission-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+  }
+
+  .cq-card-image {
+    height: 190px;
+  }
+
+  .cq-intro-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+  }
+
+  .cq-intro-image {
+    height: 390px;
+  }
+}
+
+@media (max-width: 640px) {
+  .cq-container,
+  .cq-header {
+    width: calc(100% - 30px);
+  }
+
+  .cq-container {
+    padding-bottom: 80px;
+  }
+
+  .cq-header {
+    grid-template-columns: 1fr auto;
+    min-height: 60px;
+    gap: 10px;
+    margin-top: 12px;
+    margin-bottom: 25px;
+    padding-inline: 13px;
+  }
+
+  .cq-header-label {
+    display: none;
+  }
+
+  .cq-back-home {
+    font-size: 10px;
+  }
+
+  .cq-brand {
+    font-size: 14px;
+  }
+
+  .cq-brand-mark {
+    width: 32px;
+    height: 32px;
+    font-size: 19px;
+  }
+
+  .cq-hero {
+    min-height: auto;
+    padding: 15px 0 35px;
+  }
+
+  .cq-hero h1 {
+    margin-top: 18px;
+    font-size: clamp(42px, 12vw, 60px);
+    letter-spacing: -2.8px;
+  }
+
+  .cq-hero-description {
+    margin-top: 17px;
+    font-size: 12px;
+  }
+
+  .cq-hero-meta {
+    gap: 20px;
+    margin-top: 22px;
+    padding-top: 16px;
+  }
+
+  .cq-hero-meta strong {
+    font-size: 22px;
+  }
+
+  .cq-hero-guide {
+    min-height: 310px;
+    padding: 16px;
+  }
+
+  .cq-guide-mascot {
+    height: 180px;
+  }
+
+  .cq-mission-section {
+    padding-top: 28px;
+  }
+
+  .cq-section-heading {
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .cq-section-heading h2 {
+    font-size: 29px;
+  }
+
+  .cq-section-description {
+    font-size: 10px;
+    line-height: 1.7;
+  }
+
+  .cq-section-index {
+    display: none;
+  }
+
+  .cq-mission-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .cq-card-image {
+    height: clamp(190px, 58vw, 260px);
+  }
+
+  .cq-card-content {
+    padding: 15px 14px 13px;
+  }
+
+  .cq-card-content h3 {
+    font-size: 22px;
+  }
+
+  .cq-card-subtitle {
+    min-height: auto;
+    font-size: 10px;
+  }
+
+  .cq-card-footer {
+    margin-top: 13px;
+    padding-top: 11px;
+  }
+
+  .cq-start-button {
+    min-height: 34px;
+    padding-inline: 10px;
+    font-size: 8px;
+  }
+
+  .cq-bottom-note {
+    grid-template-columns: 1fr;
+    gap: 9px;
+    margin-top: 35px;
+  }
+
+  .cq-bottom-note p {
+    font-size: 14px;
+  }
+
+  .cq-bottom-note-author {
+    justify-self: end;
+  }
+
+  .cq-intro-page,
+  .cq-playing-page,
+  .cq-result-page {
+    padding-top: 5px;
+  }
+
+  .cq-intro-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 17px;
+  }
+
+  .cq-intro-image {
+    height: 250px;
+  }
+
+  .cq-intro-content h1 {
+    font-size: 38px;
+  }
+
+  .cq-introduction-text {
+    font-size: 11px;
+  }
+
+  .cq-question-card {
+    padding: 21px 15px;
+  }
+
+  .cq-question-heading {
+    gap: 9px;
+  }
+
+  .cq-question-heading span:last-child {
+    max-width: 115px;
+    text-align: right;
+  }
+
+  .cq-question-number {
+    margin-top: 25px;
+  }
+
+  .cq-question-card h1 {
+    font-size: 25px;
+  }
+
+  .cq-answer-list {
+    gap: 10px;
+    margin-top: 21px;
+  }
+
+  .cq-answer-option {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .cq-answer-text {
+    font-size: 11px;
+  }
+
+  .cq-answer-status {
+    font-size: 7px;
+  }
+
+  .cq-explanation {
+    padding: 14px;
+  }
+
+  .cq-explanation p {
+    font-size: 10px;
+  }
+
+  .cq-result-page {
+    padding-top: 20px;
+  }
+
+  .cq-result-page > h1 {
+    font-size: 36px;
+  }
+
+  .cq-result-description {
+    font-size: 11px;
+  }
+
+  .cq-result-score {
+    gap: 9px;
+  }
+
+  .cq-result-score > div {
+    padding: 15px;
+  }
+
+  .cq-result-score strong {
+    font-size: 28px;
+  }
+
+  .cq-result-archive {
+    padding: 17px 14px;
+  }
+
+  .cq-result-actions {
+    flex-direction: column-reverse;
+  }
+
+  .cq-result-actions button {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .culture-quest *,
+  .culture-quest *::before,
+  .culture-quest *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
 @media (max-width: 640px) {
   .cq-header {
     grid-template-columns: 1fr auto auto;

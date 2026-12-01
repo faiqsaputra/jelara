@@ -3,8 +3,6 @@ import {
   ArrowDown,
   ArrowUpRight,
   BookOpen,
-  Compass,
-  Landmark,
   Palette,
   Utensils,
   Waves,
@@ -190,7 +188,7 @@ export default function HeroSection() {
               </div>
 
               <div className="jj-hero__active-content">
-                <div className="jj-hero__active-icon" style={{ "--active-color": active.color }}>
+                <div className="jj-hero__active-icon">
                   <ActiveIcon size={21} />
                 </div>
 
@@ -219,7 +217,7 @@ export default function HeroSection() {
                     className={`jj-hero__quick-item ${isActive ? "is-active" : ""}`}
                     aria-pressed={isActive}
                   >
-                    <span className="jj-hero__quick-icon" style={{ "--active-color": item.color }}>
+                    <span className="jj-hero__quick-icon">
                       <Icon size={16} />
                     </span>
 

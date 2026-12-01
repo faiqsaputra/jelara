@@ -1,0 +1,472 @@
+.jj-mission-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  overflow-y: auto;
+  background: rgba(3, 27, 36, .76);
+  backdrop-filter: blur(9px);
+}
+
+.jj-mission-modal {
+  position: relative;
+  width: min(100%, 540px);
+  max-height: min(92svh, 900px);
+  overflow-y: auto;
+  border: 5px solid #075B75;
+  border-radius: 24px;
+  background: #FFF4E2;
+  box-shadow:
+    0 0 0 3px #F2C879,
+    0 24px 80px rgba(0, 20, 30, .4);
+  color: #183B45;
+}
+
+.jj-mission-modal__topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 18px;
+  border-bottom: 2px dashed rgba(7, 91, 117, .2);
+  background: #F8E8C8;
+}
+
+.jj-mission-modal__topline > span {
+  color: #075B75;
+  font-size: 9px;
+  font-weight: 1000;
+  letter-spacing: .15em;
+}
+
+.jj-mission-modal__topline button {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid rgba(7, 91, 117, .2);
+  border-radius: 10px;
+  color: #075B75;
+}
+
+.jj-mission-modal__hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 20px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 90% 20%, rgba(255,255,255,.16) 0 5px, transparent 6px),
+    linear-gradient(120deg, #075B75, #078FB5);
+  color: white;
+}
+
+.jj-mission-modal__pixel {
+  position: relative;
+  display: grid;
+  width: 92px;
+  height: 92px;
+  flex: 0 0 92px;
+  place-items: center;
+  border: 3px solid #F2C879;
+  border-radius: 13px;
+  background: #FFF4E2;
+  box-shadow: 4px 4px 0 rgba(3, 42, 53, .4);
+}
+
+.jj-pixel-landmark {
+  width: 72px;
+  height: 72px;
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 3px 0 rgba(6, 58, 74, .16));
+}
+
+.jj-pixel-spark {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  color: #D9A84F;
+  font-size: 18px;
+  text-shadow: 1px 1px 0 #805B30;
+}
+
+.jj-mission-modal__hero-copy {
+  min-width: 0;
+}
+
+.jj-mission-modal__eyebrow {
+  color: #F2D49C;
+  font-size: 8px;
+  font-weight: 1000;
+  letter-spacing: .18em;
+}
+
+.jj-mission-modal__hero h2 {
+  margin-top: 7px;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: clamp(23px, 5vw, 32px);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.jj-mission-modal__hero p {
+  margin-top: 7px;
+  color: rgba(255,255,255,.75);
+  font-size: 11px;
+}
+
+.jj-mission-modal__content {
+  display: grid;
+  gap: 13px;
+  padding: 17px;
+}
+
+.jj-mission-instruction {
+  padding: 13px 14px;
+  border: 1px solid #E8D7B8;
+  border-radius: 13px;
+  background: #FFFAF0;
+}
+
+.jj-mission-instruction__header,
+.jj-mission-capture__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.jj-mission-instruction__header > span:first-child,
+.jj-mission-capture__heading > div > span,
+.jj-mission-location__copy > span {
+  color: #8A6940;
+  font-size: 8px;
+  font-weight: 1000;
+  letter-spacing: .13em;
+}
+
+.jj-mission-type {
+  padding: 5px 8px;
+  border: 1px solid #B5DCD7;
+  border-radius: 6px;
+  background: #E3F5EF;
+  color: #287568;
+  font-size: 7px;
+  font-weight: 1000;
+}
+
+.jj-mission-instruction > p {
+  margin-top: 10px;
+  color: #183B45;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.65;
+}
+
+.jj-mission-instruction > small {
+  display: block;
+  margin-top: 6px;
+  color: #7D827A;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.jj-mission-capture {
+  padding: 14px;
+  border: 1px solid #D9E5D9;
+  border-radius: 14px;
+  background: #F6FAF1;
+}
+
+.jj-mission-capture__heading {
+  margin-bottom: 12px;
+  color: #075B75;
+}
+
+.jj-mission-capture__heading h3 {
+  margin-top: 4px;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.jj-photo-picker {
+  display: flex;
+  width: 100%;
+  min-height: 175px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 18px;
+  border: 2px dashed #91C5BD;
+  border-radius: 12px;
+  background:
+    linear-gradient(rgba(255,255,255,.7), rgba(255,255,255,.7)),
+    repeating-linear-gradient(0deg, transparent 0 9px, rgba(7,91,117,.035) 9px 10px);
+  text-align: center;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.jj-photo-picker:hover {
+  border-color: #078FB5;
+  background-color: #EAF8F2;
+}
+
+.jj-photo-picker__icon {
+  display: grid;
+  width: 45px;
+  height: 45px;
+  place-items: center;
+  border: 2px solid #F2C879;
+  border-radius: 12px;
+  background: #FFF0CE;
+  color: #075B75;
+  box-shadow: 3px 3px 0 #D8B979;
+}
+
+.jj-photo-picker > strong {
+  color: #183B45;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.jj-photo-picker > small {
+  color: #78847D;
+  font-size: 9px;
+}
+
+.jj-photo-picker__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+  padding: 8px 13px;
+  border-radius: 8px;
+  background: #075B75;
+  color: white;
+  font-size: 8px;
+  font-weight: 1000;
+  letter-spacing: .08em;
+}
+
+.jj-photo-preview {
+  position: relative;
+  height: 230px;
+  overflow: hidden;
+  border: 3px solid #F2C879;
+  border-radius: 12px;
+  background: #DDE8DE;
+  box-shadow: 4px 4px 0 #B9D3C7;
+}
+
+.jj-photo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.jj-photo-preview button {
+  position: absolute;
+  right: 9px;
+  bottom: 9px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255,255,255,.5);
+  border-radius: 8px;
+  background: rgba(6,58,74,.9);
+  color: white;
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.jj-mission-location {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px;
+  border: 1px solid #D9E5D9;
+  border-radius: 12px;
+  background: white;
+}
+
+.jj-mission-location__copy {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.jj-mission-location__copy strong {
+  color: #183B45;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.jj-mission-location__copy small {
+  color: #7D827A;
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.jj-mission-location > button {
+  display: inline-flex;
+  min-height: 35px;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: #E4F3F0;
+  color: #075B75;
+  font-size: 8px;
+  font-weight: 1000;
+}
+
+.jj-mission-location > button:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+.jj-mission-error {
+  padding: 10px 12px;
+  border: 1px solid #F3B6A8;
+  border-radius: 9px;
+  background: #FFF0EC;
+  color: #A54232;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.jj-mission-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.jj-mission-status strong,
+.jj-mission-status small {
+  display: block;
+}
+
+.jj-mission-status strong {
+  font-size: 10px;
+  font-weight: 1000;
+}
+
+.jj-mission-status small {
+  margin-top: 3px;
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.jj-mission-status--pending {
+  border: 1px solid #EBD69F;
+  background: #FFF7DF;
+  color: #8B6624;
+}
+
+.jj-mission-status--complete {
+  border: 1px solid #A9D9B7;
+  background: #EAF8EC;
+  color: #31794A;
+}
+
+.jj-mission-modal__notice {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #7A827B;
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.jj-mission-modal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 17px;
+  border-top: 1px solid #E8D7B8;
+  background: #FCF2DF;
+}
+
+.jj-mission-modal__footer button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 15px;
+  border-radius: 9px;
+  font-size: 9px;
+  font-weight: 1000;
+}
+
+.jj-mission-modal__cancel {
+  border: 1px solid #D8C6A7;
+  color: #6D705F;
+}
+
+.jj-mission-modal__submit {
+  background: #075B75;
+  color: white;
+  box-shadow: 3px 3px 0 #043E52;
+}
+
+.jj-mission-modal__submit:disabled {
+  cursor: not-allowed;
+  opacity: .45;
+  box-shadow: none;
+}
+
+@media (max-width: 520px) {
+  .jj-mission-overlay {
+    align-items: end;
+    padding: 8px;
+  }
+
+  .jj-mission-modal {
+    max-height: 94svh;
+    border-width: 4px;
+    border-radius: 20px;
+  }
+
+  .jj-mission-modal__hero {
+    gap: 12px;
+    padding: 17px 14px;
+  }
+
+  .jj-mission-modal__pixel {
+    width: 76px;
+    height: 76px;
+    flex-basis: 76px;
+  }
+
+  .jj-pixel-landmark {
+    width: 62px;
+    height: 62px;
+  }
+
+  .jj-mission-modal__content {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .jj-mission-location {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .jj-mission-location > button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .jj-mission-modal__footer button {
+    flex: 1;
+  }
+}

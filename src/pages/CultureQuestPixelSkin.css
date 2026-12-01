@@ -1,0 +1,425 @@
+@layer components {
+  /* =========================================================
+     THEME
+  ========================================================= */
+
+  .culture-quest {
+    --cq-ink: #063a4a;
+    --cq-ocean: #075b75;
+    --cq-ocean-light: #75d9e8;
+    --cq-gold: #d9b47c;
+    --cq-gold-dark: #a66a36;
+    --cq-coral: #ec7955;
+    --cq-cream: #fff4e2;
+    --cq-paper: #fffaf0;
+    --cq-muted: #698084;
+    --cq-border: #d8c6a7;
+
+    background:
+      radial-gradient(circle at 8% 12%, rgba(217, 180, 124, .14), transparent 24%),
+      radial-gradient(circle at 94% 42%, rgba(117, 217, 232, .12), transparent 27%),
+      #fff4e2;
+
+    color: var(--cq-ink);
+    font-family: "Nunito Sans", sans-serif;
+  }
+
+  .culture-quest::before {
+    position: fixed;
+    z-index: 0;
+    inset: 0;
+
+    background-image:
+      linear-gradient(rgba(6, 58, 74, .025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(6, 58, 74, .025) 1px, transparent 1px);
+
+    background-size: 22px 22px;
+    content: "";
+    pointer-events: none;
+  }
+
+  /* =========================================================
+     HEADER
+  ========================================================= */
+
+  .cq-header {
+    border: 2px solid var(--cq-ocean);
+    border-radius: 6px;
+    background: var(--cq-paper);
+
+    box-shadow:
+      4px 4px 0 var(--cq-gold),
+      8px 8px 0 rgba(6, 58, 74, .07);
+  }
+
+  .cq-brand-mark {
+    border: 2px solid var(--cq-ocean);
+    border-radius: 4px;
+    background: #f5e4c4;
+    color: var(--cq-ocean);
+    box-shadow: 3px 3px 0 var(--cq-gold);
+  }
+
+  .cq-music-toggle {
+    border: 2px solid var(--cq-ocean);
+    border-radius: 3px;
+    background: var(--cq-coral);
+    color: #fff;
+
+    box-shadow: 3px 3px 0 #a84f36;
+
+    transition:
+      transform 180ms ease,
+      box-shadow 180ms ease,
+      background 180ms ease;
+  }
+
+  .cq-music-toggle:hover,
+  .cq-music-toggle.is-playing {
+    background: #d96645;
+    transform: translateY(-2px);
+  }
+
+  .cq-music-toggle:active {
+    box-shadow: none;
+    transform: translate(3px, 3px);
+  }
+
+  /* =========================================================
+     HERO
+  ========================================================= */
+
+  .cq-hero h1,
+  .cq-section-heading h2,
+  .cq-intro-content h1,
+  .cq-question-card h1,
+  .cq-result-page > h1 {
+    color: var(--cq-ocean);
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 900;
+  }
+
+  .cq-hero h1 span {
+    color: var(--cq-coral);
+  }
+
+  .cq-hero-guide {
+    border: 3px solid var(--cq-ocean);
+    border-radius: 5px;
+
+    background: linear-gradient(
+      145deg,
+      #fff9eb,
+      #f3e6c9
+    );
+
+    box-shadow:
+      6px 6px 0 var(--cq-gold),
+      12px 12px 0 rgba(6, 58, 74, .07);
+  }
+
+  .cq-hero-guide::before,
+  .cq-hero-guide::after {
+    position: absolute;
+    width: 12px;
+    height: 8px;
+    content: "";
+    pointer-events: none;
+  }
+
+  .cq-hero-guide::before {
+    top: 0;
+    right: 0;
+    background: var(--cq-coral);
+    box-shadow: -12px 0 0 var(--cq-gold);
+  }
+
+  .cq-hero-guide::after {
+    bottom: 0;
+    left: 0;
+    background: var(--cq-ocean-light);
+    box-shadow: 12px 0 0 var(--cq-gold);
+  }
+
+  .cq-guide-topline,
+  .cq-guide-name {
+    color: var(--cq-ocean);
+  }
+
+  .cq-guide-caption {
+    border-top: 2px dashed var(--cq-border);
+  }
+
+  /* =========================================================
+     MISSION CARD
+  ========================================================= */
+
+  .cq-mission-card {
+    position: relative;
+
+    border: 2px solid var(--cq-ocean);
+    border-radius: 4px;
+    background: var(--cq-paper);
+
+    box-shadow: 5px 5px 0 var(--cq-gold);
+
+    transition:
+      border-color 200ms ease,
+      box-shadow 200ms ease,
+      transform 200ms ease;
+  }
+
+  .cq-mission-card::before,
+  .cq-mission-card::after {
+    position: absolute;
+    z-index: 4;
+    width: 10px;
+    height: 8px;
+    content: "";
+    pointer-events: none;
+  }
+
+  .cq-mission-card::before {
+    top: 0;
+    right: 0;
+    background: var(--cq-coral);
+    box-shadow: -10px 0 0 var(--cq-gold);
+  }
+
+  .cq-mission-card::after {
+    right: 0;
+    bottom: 0;
+    background: var(--cq-gold);
+  }
+
+  .cq-mission-card:hover {
+    border-color: var(--cq-coral);
+    box-shadow: 8px 8px 0 var(--cq-gold);
+  }
+
+  /* IMAGE */
+
+  .cq-card-image {
+    border-bottom: 2px solid var(--cq-ocean);
+    background: #dce8df;
+  }
+
+  .cq-card-image::before {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+
+    background-image:
+      linear-gradient(rgba(255, 255, 255, .1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, .1) 1px, transparent 1px);
+
+    background-size: 12px 12px;
+    content: "";
+    opacity: .24;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+  }
+
+  .cq-card-number {
+    border: 2px solid #fff4e2;
+    border-radius: 2px;
+    background: var(--cq-ocean);
+    color: #fff;
+
+    box-shadow: 3px 3px 0 rgba(3, 42, 53, .3);
+
+    font-family: monospace;
+    backdrop-filter: none;
+  }
+
+  .cq-card-category {
+    border: 1px solid var(--cq-gold);
+    border-radius: 2px;
+    background: var(--cq-ocean);
+    color: #fff;
+
+    box-shadow: 3px 3px 0 rgba(3, 42, 53, .25);
+  }
+
+  .cq-card-location,
+  .cq-card-content h3 {
+    color: var(--cq-ocean);
+  }
+
+  .cq-card-content {
+    background: var(--cq-paper);
+  }
+
+  .cq-card-footer {
+    border-top: 2px dashed #e4d5b8;
+  }
+
+  /* =========================================================
+     BUTTONS
+  ========================================================= */
+
+  .cq-start-button,
+  .cq-primary-button {
+    border: 2px solid #063a4a;
+    border-radius: 3px;
+    background: var(--cq-coral);
+    color: #fff;
+
+    box-shadow: 3px 3px 0 #a84f36;
+
+    transition:
+      transform 180ms ease,
+      box-shadow 180ms ease,
+      background 180ms ease;
+  }
+
+  .cq-start-button:hover,
+  .cq-primary-button:hover:not(:disabled) {
+    border-color: #063a4a;
+    background: #d96645;
+    box-shadow: 1px 1px 0 #a84f36;
+    transform: translate(2px, 2px);
+  }
+
+  .cq-start-button:active,
+  .cq-primary-button:active:not(:disabled) {
+    box-shadow: none;
+    transform: translate(3px, 3px);
+  }
+
+  .cq-primary-button:disabled {
+    cursor: not-allowed;
+    opacity: .45;
+    box-shadow: none;
+  }
+
+  .cq-secondary-button {
+    border: 2px solid var(--cq-ocean);
+    border-radius: 3px;
+    background: var(--cq-paper);
+    color: var(--cq-ocean);
+
+    box-shadow: 3px 3px 0 var(--cq-gold);
+  }
+
+  /* =========================================================
+     QUESTION & RESULT
+  ========================================================= */
+
+  .cq-question-card,
+  .cq-result-score > div,
+  .cq-result-archive {
+    border: 3px solid var(--cq-ocean);
+    border-radius: 4px;
+    background: var(--cq-paper);
+
+    box-shadow: 5px 5px 0 var(--cq-gold);
+  }
+
+  .cq-progress-track {
+    border: 2px solid var(--cq-ocean);
+    border-radius: 2px;
+    background: #e8dfcb;
+    box-shadow: 2px 2px 0 var(--cq-gold);
+  }
+
+  .cq-progress-fill {
+    background: repeating-linear-gradient(
+      90deg,
+      #078fb5 0,
+      #078fb5 12px,
+      #20b8d5 12px,
+      #20b8d5 19px
+    );
+  }
+
+  /* ANSWER OPTIONS */
+
+  .cq-answer-option {
+    border: 2px solid #d8cbb4;
+    border-radius: 3px;
+    background: #fffdf6;
+
+    box-shadow: 3px 3px 0 rgba(217, 180, 124, .6);
+
+    transition:
+      border-color 180ms ease,
+      background 180ms ease,
+      transform 180ms ease;
+  }
+
+  .cq-answer-option:hover:not(:disabled) {
+    border-color: var(--cq-ocean);
+    background: #edf7f4;
+    transform: translate(1px, 1px);
+  }
+
+  .cq-answer-letter {
+    border: 2px solid var(--cq-ocean);
+    border-radius: 2px;
+    background: #e8f3f0;
+    color: var(--cq-ocean);
+
+    font-family: monospace;
+    font-weight: 900;
+  }
+
+  .cq-answer-option.is-selected {
+    border-color: var(--cq-ocean);
+    background: #e6f3ef;
+    box-shadow: 3px 3px 0 var(--cq-ocean);
+  }
+
+  .cq-answer-option.is-correct {
+    border-color: #579b75;
+    background: #eaf6e9;
+    box-shadow: 3px 3px 0 #9cc8a8;
+  }
+
+  .cq-answer-option.is-wrong {
+    border-color: var(--cq-coral);
+    background: #fff0e9;
+    box-shadow: 3px 3px 0 #e9ad98;
+  }
+
+  /* EXPLANATION */
+
+  .cq-explanation,
+  .cq-learning-note {
+    border: 2px solid #b8d8c4;
+    border-left: 6px solid #579b75;
+    border-radius: 3px;
+    background: #edf6eb;
+  }
+
+  .cq-explanation-label,
+  .cq-learning-note > span {
+    color: #397a59;
+  }
+
+  /* =========================================================
+     FOCUS & ACCESSIBILITY
+  ========================================================= */
+
+  .cq-text-back:focus-visible,
+  .cq-mission-card:focus-visible,
+  .cq-answer-option:focus-visible,
+  .cq-primary-button:focus-visible,
+  .cq-secondary-button:focus-visible,
+  .cq-start-button:focus-visible,
+  .cq-music-toggle:focus-visible {
+    outline: 3px solid var(--cq-coral);
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cq-mission-card,
+    .cq-card-image img,
+    .cq-start-button,
+    .cq-primary-button,
+    .cq-answer-option {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}

@@ -1,10 +1,10 @@
-import { matchScenario } from "./matchScenario";
-import { LARA_FALLBACK } from "../../data/lara/fallback";
-import { LARA_SOURCES } from "../../data/lara/sources";
-import { LARA_SCENARIOS } from "../../data/lara";
+import { matchScenario } from "../data/lara/matchScenario";
+import { LARA_FALLBACK } from "../data/lara/fallback";
+import { LARA_SOURCES } from "../data/lara/sources";
+import { DESTINATION_SCENARIOS } from "../data/lara/scenarios/destinations";
 
 export function getLaraResponse(question) {
-  const result = matchScenario(question, LARA_SCENARIOS);
+  const result = matchScenario(question, DESTINATION_SCENARIOS);
 
   if (!result) {
     return {
@@ -30,7 +30,7 @@ export function getLaraResponse(question) {
 
   return {
     type: "answer",
-    answer: scenario.answer,
+    answer: scenario.answer.trim(),
     category: scenario.category,
     title: scenario.title,
     sources,

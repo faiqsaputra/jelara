@@ -16,12 +16,9 @@ import {
   X,
 } from "lucide-react";
 
-import { getLaraResponse } from "../../services/lara/getLaraResponse";
+import { getLaraResponse } from "../../services/getLaraResponse";
 import "./lara-guide.css";
 
-/* =========================================
-   KONFIGURASI LARA
-========================================= */
 
 const QUICK_QUESTIONS = [
   {
